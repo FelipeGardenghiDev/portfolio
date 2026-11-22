@@ -173,7 +173,7 @@ function getItems() {
       keywords: 'download baixar pdf cv curriculo',
       run: () => {
         const link = document.createElement('a');
-        link.href = './resume/felipe-gardenghi-cv.pdf';
+        link.href = '/resume/felipe-gardenghi-cv.pdf';
         link.download = 'felipe-gardenghi-cv.pdf';
         link.click();
       }

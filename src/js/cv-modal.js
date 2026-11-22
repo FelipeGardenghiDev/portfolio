@@ -190,10 +190,10 @@ function updateModalView() {
   // 3. Download link destination & filename
   if (downloadLink) {
     if (isDev) {
-      downloadLink.setAttribute('href', './resume/felipe-gardenghi-cv.pdf');
+      downloadLink.setAttribute('href', '/resume/felipe-gardenghi-cv.pdf');
       downloadLink.setAttribute('download', 'felipe-gardenghi-cv.pdf');
     } else {
-      downloadLink.setAttribute('href', './resume/felipe-gardenghi-suporte.pdf');
+      downloadLink.setAttribute('href', '/resume/felipe-gardenghi-suporte.pdf');
       downloadLink.setAttribute('download', 'felipe-gardenghi-suporte-n2.pdf');
     }
   }
@@ -219,25 +219,25 @@ function updateModalView() {
   }
 
   if (isDev) {
-    if (page1Webp) page1Webp.setAttribute('srcset', './resume/page-1.webp');
+    if (page1Webp) page1Webp.setAttribute('srcset', '/resume/page-1.webp');
     if (page1Img) {
-      page1Img.setAttribute('src', './resume/page-1.png');
+      page1Img.setAttribute('src', '/resume/page-1.png');
       page1Img.setAttribute('alt', isEn ? "Page 1 of Felipe Gardenghi's Developer CV" : 'Página 1 do Currículo de Desenvolvedor de Felipe Gardenghi');
     }
-    if (page2Webp) page2Webp.setAttribute('srcset', './resume/page-2.webp');
+    if (page2Webp) page2Webp.setAttribute('srcset', '/resume/page-2.webp');
     if (page2Img) {
-      page2Img.setAttribute('src', './resume/page-2.png');
+      page2Img.setAttribute('src', '/resume/page-2.png');
       page2Img.setAttribute('alt', isEn ? "Page 2 of Felipe Gardenghi's Developer CV" : 'Página 2 do Currículo de Desenvolvedor de Felipe Gardenghi');
     }
   } else {
-    if (page1Webp) page1Webp.setAttribute('srcset', './resume/suporte-page-1.webp');
+    if (page1Webp) page1Webp.setAttribute('srcset', '/resume/suporte-page-1.webp');
     if (page1Img) {
-      page1Img.setAttribute('src', './resume/suporte-page-1.png');
+      page1Img.setAttribute('src', '/resume/suporte-page-1.png');
       page1Img.setAttribute('alt', isEn ? "Page 1 of Felipe Gardenghi's IT Support CV" : 'Página 1 do Currículo de Suporte Técnico de Felipe Gardenghi');
     }
-    if (page2Webp) page2Webp.setAttribute('srcset', './resume/suporte-page-2.webp');
+    if (page2Webp) page2Webp.setAttribute('srcset', '/resume/suporte-page-2.webp');
     if (page2Img) {
-      page2Img.setAttribute('src', './resume/suporte-page-2.png');
+      page2Img.setAttribute('src', '/resume/suporte-page-2.png');
       page2Img.setAttribute('alt', isEn ? "Page 2 of Felipe Gardenghi's IT Support CV" : 'Página 2 do Currículo de Suporte Técnico de Felipe Gardenghi');
     }
   }

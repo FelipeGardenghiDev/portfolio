@@ -29,8 +29,8 @@
   <meta name="twitter:image" content="https://felipegardenghi.com.br/og-image.png" />
 
   <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <link rel="manifest" href="./site.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
   <meta name="theme-color" content="#0a0a0f" />
 
   <!-- Fonts -->
@@ -67,7 +67,7 @@
     }
   </script>
 
-  <!-- Inline theme & dual persona init (default: 'split' on root) -->
+  <!-- Inline theme & dual persona init (default: 'split' on '/') -->
   <script>
     (function () {
       try {
@@ -75,12 +75,13 @@
         var theme = savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         document.documentElement.setAttribute('data-theme', theme);
 
+        var path = window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
         var params = new URLSearchParams(window.location.search);
         var hash = window.location.hash.toLowerCase();
-        var mode = 'split'; // Default landing page on felipegardenghi.com.br is the Split Gateway!
-        if (params.get('mode') === 'tech' || hash === '#tech') {
+        var mode = 'split'; // Default landing page on felipegardenghi.com.br/ is the Split Gateway!
+        if (path === '/tech' || path === '/tech.html' || params.get('mode') === 'tech' || hash === '#tech') {
           mode = 'tech';
-        } else if (params.get('mode') === 'music' || hash.startsWith('#music')) {
+        } else if (path === '/music' || path === '/music.html' || params.get('mode') === 'music' || hash.startsWith('#music')) {
           mode = 'music';
         }
         document.documentElement.setAttribute('data-persona', mode);
@@ -89,10 +90,10 @@
   </script>
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="./src/styles/index.css" />
+  <link rel="stylesheet" href="/src/styles/index.css" />
 
   <!-- Main JS -->
-  <script type="module" src="./src/main.js"></script>
+  <script type="module" src="/src/main.js"></script>
 </head>
 <body>
 
@@ -152,7 +153,7 @@
   </aside>
 
   <!-- Botão Flutuante Voltar ao Início (ativo apenas dentro de Tech e Música) -->
-  <a href="./" class="figma-floating-back" data-persona-btn="split" aria-label="Voltar para a tela inicial dividida">
+  <a href="/" class="figma-floating-back" data-persona-btn="split" aria-label="Voltar para a tela inicial dividida">
     <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
     <span data-i18n-pt="Voltar ao Início" data-i18n-en="Back to Home" data-i18n-es="Volver al Inicio" data-i18n-de="Zurück zur Startseite">Voltar ao Início</span>
   </a>
@@ -246,8 +247,8 @@
           <div class="figma-hero-card">
             <div class="figma-avatar-wrapper">
               <picture>
-                <source srcset="./images/felipe-dev.webp" type="image/webp" />
-                <img src="./images/felipe-dev.png" alt="Felipe Gardenghi - Desenvolvedor" class="figma-avatar-img" />
+                <source srcset="/images/felipe-dev.webp" type="image/webp" />
+                <img src="/images/felipe-dev.png" alt="Felipe Gardenghi - Desenvolvedor" class="figma-avatar-img" />
               </picture>
             </div>
             <div>
@@ -471,7 +472,7 @@
             <a href="https://wa.me/5516993733667?text=Ol%C3%A1%20Felipe!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." class="figma-social-pill" target="_blank" rel="noopener noreferrer">
               <span>WhatsApp</span> &rarr;
             </a>
-            <a href="./resume/felipe-gardenghi-cv.pdf" download="felipe-gardenghi-cv.pdf" class="figma-social-pill">
+            <a href="/resume/felipe-gardenghi-cv.pdf" download="felipe-gardenghi-cv.pdf" class="figma-social-pill">
               <span data-i18n-pt="Baixar CV (PDF)" data-i18n-en="Download Resume (PDF)">Baixar CV (PDF)</span> &darr;
             </a>
           </div>
@@ -568,8 +569,8 @@
             <div class="epk-hero-stripes" aria-hidden="true"></div>
             <div class="epk-hero-portrait-frame">
               <picture>
-                <source srcset="./images/music/felipe-stage.webp" type="image/webp" />
-                <img src="./images/music/felipe-stage.jpg" alt="Felipe Gardenghi — Músico, Produtor, Professor e Streamer" class="epk-hero-img" />
+                <source srcset="/images/music/felipe-stage.webp" type="image/webp" />
+                <img src="/images/music/felipe-stage.jpg" alt="Felipe Gardenghi — Músico, Produtor, Professor e Streamer" class="epk-hero-img" />
               </picture>
               <div class="epk-hero-fade-bottom" aria-hidden="true"></div>
             </div>
@@ -958,7 +959,7 @@
               </p>
 
               <div class="epk-photo-frame">
-                <img src="./images/music/revanche-band.webp" alt="Felipe Gardenghi em performance ao vivo" class="epk-img-16-9" />
+                <img src="/images/music/revanche-band.webp" alt="Felipe Gardenghi em performance ao vivo" class="epk-img-16-9" />
               </div>
               <p class="epk-photo-caption" data-i18n-pt="Foto: Banda Revanche" data-i18n-en="Photo: Banda Revanche" data-i18n-es="Foto: Banda Revanche" data-i18n-de="Foto: Banda Revanche">Foto: Banda Revanche</p>
             </div>
@@ -1142,7 +1143,7 @@
           <span class="text-muted font-mono" style="font-size: 0.85rem;">DESENVOLVEDOR BACKEND / FULL-STACK | ENGENHARIA DE SOFTWARE, CIÊNCIA DE DADOS &amp; IA</span>
         </div>
         <div style="display: flex; align-items: center; gap: 0.5rem;">
-          <a href="./resume/felipe-gardenghi-cv.pdf" download="felipe-gardenghi-cv.pdf" class="btn btn-primary" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;">
+          <a href="/resume/felipe-gardenghi-cv.pdf" download="felipe-gardenghi-cv.pdf" class="btn btn-primary" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" style="margin-right: 4px;"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
             <span id="cv-modal-download-text">Baixar PDF</span>
           </a>
@@ -1169,15 +1170,15 @@
           <div class="cv-page-wrapper">
             <span class="cv-page-label" id="cv-page-1-label">// PÁGINA 1 — PERFIL, HABILIDADES &amp; EXPERIÊNCIA</span>
             <picture>
-              <source id="cv-page-1-webp" srcset="./resume/page-1.webp" type="image/webp" />
-              <img id="cv-page-1-img" src="./resume/page-1.png" alt="Página 1 do Currículo de Felipe Gardenghi" class="cv-page-img" loading="lazy" />
+              <source id="cv-page-1-webp" srcset="/resume/page-1.webp" type="image/webp" />
+              <img id="cv-page-1-img" src="/resume/page-1.png" alt="Página 1 do Currículo de Felipe Gardenghi" class="cv-page-img" loading="lazy" />
             </picture>
           </div>
           <div class="cv-page-wrapper">
             <span class="cv-page-label" id="cv-page-2-label">// PÁGINA 2 — PROJETOS, FORMAÇÃO &amp; CURSOS</span>
             <picture>
-              <source id="cv-page-2-webp" srcset="./resume/page-2.webp" type="image/webp" />
-              <img id="cv-page-2-img" src="./resume/page-2.png" alt="Página 2 do Currículo de Felipe Gardenghi" class="cv-page-img" loading="lazy" />
+              <source id="cv-page-2-webp" srcset="/resume/page-2.webp" type="image/webp" />
+              <img id="cv-page-2-img" src="/resume/page-2.png" alt="Página 2 do Currículo de Felipe Gardenghi" class="cv-page-img" loading="lazy" />
             </picture>
           </div>
         </div>

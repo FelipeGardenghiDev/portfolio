@@ -1,21 +1,44 @@
 /**
  * Dual Persona Controller (Split Gateway / Tech / Musician)
- * Defaults to 'split' for root visits (felipegardenghi.com.br).
- * Supports deep linking (?mode=tech, ?mode=music, ?mode=split).
+ * Defaults to 'split' on root (felipegardenghi.com.br/).
+ * Routes cleanly via pathname: '/', '/tech', and '/music'.
  */
 
-export function initPersona() {
+const PERSONA_PATHS = {
+  split: '/',
+  tech: '/tech',
+  music: '/music',
+};
+
+function resolvePersonaFromLocation() {
+  const path = window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
+  if (path === '/tech' || path === '/tech.html') return 'tech';
+  if (path === '/music' || path === '/music.html') return 'music';
+
+  // Legacy query/hash deep-link compatibility
   const params = new URLSearchParams(window.location.search);
   const hash = window.location.hash.toLowerCase();
-  
-  // Default to 'split' when visiting felipegardenghi.com.br directly
-  let initialPersona = 'split';
-  if (params.get('mode') === 'tech' || hash === '#tech') {
-    initialPersona = 'tech';
-  } else if (params.get('mode') === 'music' || hash.startsWith('#music')) {
-    initialPersona = 'music';
-  } else if (params.get('mode') === 'split' || hash === '#split') {
-    initialPersona = 'split';
+  if (params.get('mode') === 'tech' || hash === '#tech') return 'tech';
+  if (params.get('mode') === 'music' || hash.startsWith('#music')) return 'music';
+
+  return 'split';
+}
+
+export function initPersona() {
+  const initialPersona = resolvePersonaFromLocation();
+  const currentPath = window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
+  const desiredPath = PERSONA_PATHS[initialPersona];
+
+  // Normalize legacy ?mode= / #hash / trailing slashes to clean route path without adding history entry
+  const cleanUrl = new URL(window.location.href);
+  const hadLegacyMode = cleanUrl.searchParams.has('mode') || cleanUrl.hash === '#tech' || cleanUrl.hash.startsWith('#music') || cleanUrl.hash === '#split';
+  if (currentPath !== desiredPath || hadLegacyMode) {
+    cleanUrl.pathname = desiredPath;
+    cleanUrl.searchParams.delete('mode');
+    if (cleanUrl.hash === '#tech' || cleanUrl.hash.startsWith('#music') || cleanUrl.hash === '#split') {
+      cleanUrl.hash = '';
+    }
+    window.history.replaceState({ persona: initialPersona }, '', cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
   }
 
   setPersona(initialPersona, false);
@@ -35,19 +58,9 @@ export function initPersona() {
     }
   });
 
-  // Handle browser back/forward navigation
+  // Handle browser back/forward navigation across /, /tech, /music
   window.addEventListener('popstate', () => {
-    const currentParams = new URLSearchParams(window.location.search);
-    const currentHash = window.location.hash.toLowerCase();
-    let mode = 'split';
-    if (currentParams.get('mode') === 'tech' || currentHash === '#tech') {
-      mode = 'tech';
-    } else if (currentParams.get('mode') === 'music' || currentHash.startsWith('#music')) {
-      mode = 'music';
-    } else if (currentParams.get('mode') === 'split' || currentHash === '#split') {
-      mode = 'split';
-    }
-    setPersona(mode, false);
+    setPersona(resolvePersonaFromLocation(), false);
   });
 }
 
@@ -63,18 +76,17 @@ export function setPersona(persona, updateUrl = true) {
     btn.setAttribute('aria-checked', isActive ? 'true' : 'false');
   });
 
-  // URL synchronization
+  // URL synchronization using clean path routes (/, /tech, /music)
   if (updateUrl) {
+    const targetPath = PERSONA_PATHS[validPersona];
     const url = new URL(window.location.href);
-    if (validPersona === 'tech') {
-      url.searchParams.set('mode', 'tech');
-    } else if (validPersona === 'music') {
-      url.searchParams.set('mode', 'music');
-    } else {
-      url.searchParams.delete('mode'); // Clean URL on root for split mode
-    }
+    url.searchParams.delete('mode');
     url.hash = '';
-    window.history.replaceState({}, '', url.pathname + (url.searchParams.toString() ? '?' + url.searchParams.toString() : ''));
+    const targetUrl = targetPath + (url.searchParams.toString() ? '?' + url.searchParams.toString() : '');
+    const currentNorm = (window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/') + window.location.search;
+    if (currentNorm !== targetUrl) {
+      window.history.pushState({ persona: validPersona }, '', targetUrl);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 

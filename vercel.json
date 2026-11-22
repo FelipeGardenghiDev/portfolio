@@ -50,6 +50,14 @@
   ],
   "rewrites": [
     {
+      "source": "/tech",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/music",
+      "destination": "/index.html"
+    },
+    {
       "source": "/resume/felipe-gardenghi-cv.pdf",
       "destination": "/felipe-gardenghi-cv.pdf"
     },
