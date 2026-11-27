@@ -126,7 +126,7 @@ def generate_dev_html():
   <div class="role">DESENVOLVEDOR BACKEND / FULL-STACK | ENGENHARIA DE SOFTWARE, CI&Ecirc;NCIA DE DADOS &amp; IA</div>
   <div class="contact-info">
     Sert&atilde;ozinho, S&atilde;o Paulo | (16) 99373-3667 | <a href="mailto:felipegg.dev@gmail.com">felipegg.dev@gmail.com</a><br>
-    <a href="https://linkedin.com/in/felipegardenghi">linkedin.com/in/felipegardenghi</a> | <a href="https://github.com/felipegardenghidev">github.com/felipegardenghidev</a> | <a href="https://felipegardenghi.com.br">felipegardenghi.com.br</a>
+    <a href="https://linkedin.com/in/felipegardenghi">linkedin.com/in/felipegardenghi</a> | <a href="https://github.com/felipegardenghidev">github.com/felipegardenghidev</a> | <a href="https://felipegardenghi.com.br/tech">felipegardenghi.com.br/tech</a>
   </div>
 </div>
 
@@ -269,7 +269,7 @@ def generate_suporte_html():
   <div class="role">ANALISTA DE SUPORTE T&Eacute;CNICO &amp; SUSTENTA&Ccedil;&Atilde;O DE SISTEMAS (TI / N2)</div>
   <div class="contact-info">
     Sert&atilde;ozinho, S&atilde;o Paulo | (16) 99373-3667 | <a href="mailto:felipegg.dev@gmail.com">felipegg.dev@gmail.com</a><br>
-    <a href="https://linkedin.com/in/felipegardenghi">linkedin.com/in/felipegardenghi</a> | <a href="https://github.com/felipegardenghidev">github.com/felipegardenghidev</a> | <a href="https://felipegardenghidev.github.io/portfolio/">felipegardenghidev.github.io/portfolio</a>
+    <a href="https://linkedin.com/in/felipegardenghi">linkedin.com/in/felipegardenghi</a> | <a href="https://github.com/felipegardenghidev">github.com/felipegardenghidev</a> | <a href="https://felipegardenghi.com.br/tech">felipegardenghi.com.br/tech</a>
   </div>
 </div>
 
@@ -475,3 +475,10 @@ if __name__ == '__main__':
         with open(dest, 'wb') as f:
             f.write(dev_bytes)
         print(f"Synced -> {dest}")
+
+    suporte_bytes = open(suporte_pdf, 'rb').read()
+    suporte_dest = os.path.join(BASE_DIR, 'public', 'resume', 'felipe-gardenghi-suporte.pdf')
+    os.makedirs(os.path.dirname(suporte_dest), exist_ok=True)
+    with open(suporte_dest, 'wb') as f:
+        f.write(suporte_bytes)
+    print(f"Synced -> {suporte_dest}")
