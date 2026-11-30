@@ -58,6 +58,20 @@ export function initPersona() {
     }
   });
 
+  // Keyboard accessibility (Enter / Space) for role="button" persona panels
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const active = document.activeElement;
+    if (!active || active.tagName === 'A' || active.tagName === 'BUTTON') return;
+    const tab = active.closest('[data-persona-btn]');
+    if (!tab) return;
+    e.preventDefault();
+    const targetPersona = tab.getAttribute('data-persona-btn');
+    if (targetPersona) {
+      setPersona(targetPersona, true);
+    }
+  });
+
   // Handle browser back/forward navigation across /, /tech, /music
   window.addEventListener('popstate', () => {
     setPersona(resolvePersonaFromLocation(), false);

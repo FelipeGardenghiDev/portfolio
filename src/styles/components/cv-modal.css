@@ -61,11 +61,29 @@
 
 .cv-pages-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
   gap: 1.5rem;
   width: 100%;
   max-width: 980px;
   justify-content: center;
+}
+
+@media (max-width: 600px) {
+  .cv-modal-container {
+    width: 96vw;
+    max-height: 94vh;
+  }
+  .cv-profile-tabs {
+    padding: 0.6rem 0.9rem;
+  }
+  .cv-tab-btn {
+    min-height: 36px;
+    padding: 0.45rem 0.85rem;
+  }
+  .cv-modal-body {
+    padding: 0.9rem;
+    gap: 1.25rem;
+  }
 }
 
 .cv-page-wrapper {

@@ -945,16 +945,17 @@
     gap: 8px;
   }
   .figma-split-social-icon {
-    width: 28px;
-    height: 28px;
-    border-radius: 6px;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
   }
   .figma-split-social-icon svg {
-    width: 14px;
-    height: 14px;
+    width: 16px;
+    height: 16px;
   }
   .figma-split-btn {
-    padding: 7px 18px;
+    padding: 9px 18px;
+    min-height: 38px;
     font-size: 0.78rem;
     gap: 6px;
     align-self: flex-start;
@@ -1176,23 +1177,36 @@
     left: 50%;
     transform: translateX(-50%);
     right: auto;
-    padding: 6px;
+    padding: 4px;
+  }
+  /* In Tech mode, dock flags to top-right so they never collide with Back button on narrow screens */
+  [data-persona="tech"] .figma-floating-nav {
+    left: auto;
+    right: 10px;
+    top: 8px;
+    transform: none;
+    padding: 0;
   }
   .figma-floating-nav .lang-selector-group {
     padding: 3px;
     gap: 2px;
   }
   .figma-floating-nav .lang-btn {
-    min-width: 42px;
-    min-height: 34px;
-    padding: 6px 10px;
+    min-width: 36px;
+    min-height: 36px;
+    padding: 6px;
     font-size: 0.8rem;
   }
   .figma-floating-back {
     top: 8px;
     left: 10px;
+    min-height: 40px;
     padding: 6px 12px;
-    font-size: 0.78rem;
+    font-size: 0.75rem;
+    gap: 5px;
+  }
+  .figma-hero-section {
+    padding-top: 72px;
   }
 }
 
@@ -2396,39 +2410,60 @@
 }
 
 @media (max-width: 768px) {
+  .epk-navbar {
+    height: auto;
+  }
   .epk-nav-inner {
-    padding: 0 12px;
-    gap: 8px;
+    flex-wrap: wrap;
+    padding: 8px 14px 4px;
+    gap: 6px 12px;
   }
-  .epk-brand-tag {
-    display: none;
-  }
-  .epk-brand-sep {
-    display: none;
-  }
-  .epk-nav-links {
-    flex: 1;
-    min-width: 0;
-    gap: 12px;
-    overflow-x: auto;
-    padding: 0 4px;
-  }
-  .epk-nav-link {
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    white-space: nowrap;
+  .epk-brand-group {
+    order: 1;
   }
   .epk-lang-flags {
-    gap: 2px;
+    order: 2;
+    gap: 3px;
     padding: 3px;
   }
   .epk-lang-flag-btn {
-    width: 26px;
-    height: 22px;
+    min-width: 36px;
+    min-height: 34px;
+    width: 36px;
+    height: 34px;
   }
   .epk-lang-flag-btn svg {
-    width: 18px;
-    height: 13px;
+    width: 20px;
+    height: 14px;
+  }
+  .epk-nav-links {
+    order: 3;
+    flex: 0 0 100%;
+    width: 100%;
+    gap: 16px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 6px 0 4px;
+    border-top: 1px solid var(--epk-border-subtle);
+  }
+  .epk-nav-links::-webkit-scrollbar {
+    display: none;
+  }
+  .epk-nav-link {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 2px;
+  }
+  .epk-hero {
+    padding-top: 100px;
+  }
+  .epk-hero-media {
+    padding-top: 4.5rem;
   }
   .epk-section {
     padding: 4.5rem 0;
@@ -2445,9 +2480,10 @@
     grid-column: span 1 / span 1;
   }
   [data-persona="music"] .figma-floating-back {
-    top: 72px;
-    left: 12px;
-    padding: 6px 12px;
-    font-size: 0.65rem;
+    top: 108px;
+    left: 14px;
+    min-height: 36px;
+    padding: 7px 14px;
+    font-size: 0.68rem;
   }
 }
