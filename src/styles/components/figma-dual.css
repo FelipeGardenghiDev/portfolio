@@ -222,10 +222,10 @@
   content: '';
   position: absolute;
   inset: 0;
-  background-image: url('/images/music/revanche-band.webp');
+  background-image: url('/images/music/felipe-stage.webp');
   background-size: cover;
-  background-position: center;
-  opacity: 0.18;
+  background-position: center 20%;
+  opacity: 0.22;
   filter: blur(2px) grayscale(15%);
   pointer-events: none;
 }
