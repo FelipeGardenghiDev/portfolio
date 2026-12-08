@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T21:33:06.947Z",
+  "updatedAt": "2026-12-08T21:46:35.118Z",
   "github": {
     "username": "felipegardenghidev",
     "followers": 8,
@@ -9,12 +9,12 @@
   },
   "twitch": {
     "username": "felipegardenghi",
-    "followers": null,
+    "followers": 481,
     "isLive": false,
     "streamTitle": null,
     "gameName": null,
     "viewerCount": 0,
-    "source": "unconfigured"
+    "source": "api"
   },
   "instagram": {
     "username": "felipegardenghi",
