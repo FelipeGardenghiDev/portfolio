@@ -5,7 +5,7 @@
     "avatar": "/images/music/felipe-stage.webp",
     "tagline": "Vocalista & Multi-instrumentista • Banda Revanche • Full-Stack & IA",
     "location": "Ribeirão Preto / Sertãozinho, SP",
-    "availabilityBadge": "Agenda aberta para shows & freelas"
+    "availabilityBadge": "Agenda aberta para shows e freelance"
   },
   "socials": {
     "instagram": {
@@ -22,10 +22,10 @@
       "fallbackMetric": null,
       "metricLabel": "seguidores"
     },
-    "github": {
-      "label": "GitHub",
-      "handle": "felipegardenghidev",
-      "url": "https://github.com/felipegardenghidev",
+    "twitter": {
+      "label": "Twitter / X",
+      "handle": "@felipegardenghi",
+      "url": "https://twitter.com/felipegardenghi",
       "fallbackMetric": null,
       "metricLabel": "seguidores"
     },
@@ -35,6 +35,28 @@
       "url": "https://linkedin.com/in/felipegardenghi",
       "fallbackMetric": "Conectar",
       "metricLabel": "rede profissional"
+    },
+    "tiktok": {
+      "label": "TikTok",
+      "handle": "@felipe.gardenghi",
+      "url": "https://www.tiktok.com/@felipe.gardenghi",
+      "fallbackMetric": null,
+      "metricLabel": "seguidores"
+    },
+    "discord": {
+      "label": "Discord",
+      "handle": "Servidor das lives",
+      "inviteCode": "g6u3KjB",
+      "url": "https://discord.gg/g6u3KjB",
+      "fallbackMetric": null,
+      "metricLabel": "membros"
+    },
+    "github": {
+      "label": "GitHub",
+      "handle": "felipegardenghidev",
+      "url": "https://github.com/felipegardenghidev",
+      "fallbackMetric": null,
+      "metricLabel": "seguidores"
     }
   },
   "events": [
@@ -55,7 +77,7 @@
     }
   ],
   "emptyEventsCta": {
-    "title": "Quer levar a Revanche ou me chamar pra um show/freela?",
+    "title": "Quer contratar a Revanche, ou me chamar pra um freelance?",
     "subtitle": "Agenda aberta para casas de show, festivais, eventos e freelas de guitarra, baixo ou voz.",
     "primaryLabel": "Chamar no WhatsApp",
     "primaryUrl": "https://wa.me/5516993733667?text=Ol%C3%A1%20Felipe!%20Vim%20pelo%20link%20na%20bio%20e%20queria%20falar%20sobre%20shows%2Fagenda.",
@@ -79,15 +101,8 @@
       "icon": "instagram"
     },
     {
-      "id": "revanche-spotify",
-      "title": "Playlist Oficial Emo & Revanche",
-      "subtitle": "Ouça o repertório no Spotify",
-      "url": "https://open.spotify.com/playlist/3uoiG5vPNcJg1i81Dlv5Ae?si=e4ea4917f46c40c7",
-      "icon": "music"
-    },
-    {
       "id": "music-epk",
-      "title": "Portfólio Musical & EPK Completo",
+      "title": "Portfólio Musical Completo",
       "subtitle": "Linha do tempo, rider técnico, setup e fotos de palco",
       "url": "/music",
       "icon": "mic"
@@ -107,6 +122,13 @@
       "subtitle": "Full-Stack (.NET 8, Java 21, React/Next, IA & Dados)",
       "url": "/tech",
       "icon": "code"
+    },
+    {
+      "id": "github-profile",
+      "title": "GitHub — Código & Projetos",
+      "subtitle": "felipegardenghidev • Repositórios open-source",
+      "url": "https://github.com/felipegardenghidev",
+      "icon": "github"
     },
     {
       "id": "beamsoft",

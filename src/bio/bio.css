@@ -280,17 +280,17 @@ button {
 }
 
 .bio-status-pill {
-  background: rgba(228, 46, 46, 0.14);
-  border: 1px solid rgba(228, 46, 46, 0.34);
-  color: #ffd0d0;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.38);
+  color: #a7f3d0;
 }
 
 .bio-status-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--bio-music-bright);
-  box-shadow: 0 0 8px var(--bio-music-bright);
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
 }
 
 /* ── Twitch Live Banner ── */
@@ -443,8 +443,10 @@ button {
 
 .bio-social-card--instagram:hover { border-color: rgba(244, 63, 94, 0.45); }
 .bio-social-card--twitch:hover { border-color: rgba(145, 70, 255, 0.5); }
-.bio-social-card--github:hover { border-color: rgba(226, 232, 240, 0.35); }
+.bio-social-card--twitter:hover { border-color: rgba(226, 232, 240, 0.4); }
 .bio-social-card--linkedin:hover { border-color: rgba(56, 189, 248, 0.45); }
+.bio-social-card--tiktok:hover { border-color: rgba(254, 44, 85, 0.45); }
+.bio-social-card--discord:hover { border-color: rgba(88, 101, 242, 0.55); }
 
 .bio-social-top {
   display: flex;
@@ -473,7 +475,7 @@ button {
   background: rgba(145, 70, 255, 0.16);
 }
 
-.bio-social-card--github .bio-social-icon {
+.bio-social-card--twitter .bio-social-icon {
   color: #f8fafc;
   background: rgba(255, 255, 255, 0.09);
 }
@@ -481,6 +483,16 @@ button {
 .bio-social-card--linkedin .bio-social-icon {
   color: #38bdf8;
   background: rgba(56, 189, 248, 0.14);
+}
+
+.bio-social-card--tiktok .bio-social-icon {
+  color: #25f4ee;
+  background: rgba(254, 44, 85, 0.14);
+}
+
+.bio-social-card--discord .bio-social-icon {
+  color: #818cf8;
+  background: rgba(88, 101, 242, 0.18);
 }
 
 .bio-social-arrow {

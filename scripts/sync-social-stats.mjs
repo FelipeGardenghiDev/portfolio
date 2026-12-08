@@ -200,6 +200,40 @@ async function fetchInstagram(username, previous) {
   }
 }
 
+async function fetchDiscord(inviteCode, previous) {
+  if (!inviteCode) {
+    return previous;
+  }
+
+  try {
+    const res = await fetch(
+      `https://discord.com/api/v10/invites/${encodeURIComponent(inviteCode)}?with_counts=true`,
+      {
+        headers: { 'User-Agent': 'felipegardenghi-portfolio-bio-sync' },
+      }
+    );
+    if (!res.ok) throw new Error(`Discord invite HTTP ${res.status}`);
+    const data = await res.json();
+
+    const members = Number(data.approximate_member_count ?? 0);
+    const online = Number(data.approximate_presence_count ?? 0);
+    const serverName = data.guild?.name || previous?.serverName || 'Servidor das lives';
+
+    console.log(`✓ Discord (${serverName}): ${members} members, ${online} online`);
+
+    return {
+      inviteCode,
+      serverName,
+      members,
+      online,
+      source: 'api',
+    };
+  } catch (err) {
+    console.warn(`⚠ Discord sync skipped: ${err.message}`);
+    return previous;
+  }
+}
+
 async function main() {
   const config = readJsonSafe(configPath, {});
   const previous = readJsonSafe(statsPath, {
@@ -207,17 +241,20 @@ async function main() {
     github: { username: 'felipegardenghidev', followers: null, publicRepos: null, totalStars: null, source: 'pending' },
     twitch: { username: 'felipegardenghi', followers: null, isLive: false, streamTitle: null, gameName: null, viewerCount: 0, source: 'unconfigured' },
     instagram: { username: 'felipegardenghi', followers: null, mediaCount: null, source: 'unconfigured' },
+    discord: { inviteCode: 'g6u3KjB', serverName: 'Servidor do Fe', members: null, online: null, source: 'pending' },
     linkedin: { username: 'felipegardenghi', followers: null, source: 'manual' },
   });
 
   const ghUser = config.socials?.github?.handle || previous.github?.username || 'felipegardenghidev';
   const twUser = config.socials?.twitch?.handle || previous.twitch?.username || 'felipegardenghi';
   const igUser = (config.socials?.instagram?.handle || previous.instagram?.username || 'felipegardenghi').replace(/^@/, '');
+  const discordInvite = config.socials?.discord?.inviteCode || previous.discord?.inviteCode || 'g6u3KjB';
 
-  const [github, twitch, instagram] = await Promise.all([
+  const [github, twitch, instagram, discord] = await Promise.all([
     fetchGitHub(ghUser, previous.github),
     fetchTwitch(twUser, previous.twitch),
     fetchInstagram(igUser, previous.instagram),
+    fetchDiscord(discordInvite, previous.discord),
   ]);
 
   const nextData = {
@@ -225,6 +262,7 @@ async function main() {
     github,
     twitch,
     instagram,
+    discord,
     linkedin: previous.linkedin || {
       username: 'felipegardenghi',
       followers: null,

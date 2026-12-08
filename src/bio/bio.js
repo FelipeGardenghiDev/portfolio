@@ -3,11 +3,15 @@ import QRCode from 'qrcode';
 
 const BIO_CANONICAL_URL = 'https://felipegardenghi.com.br/bio';
 const GH_CACHE_KEY = 'felipe_bio_github_cache_v1';
-const GH_CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes
+const DISCORD_CACHE_KEY = 'felipe_bio_discord_cache_v1';
+const CLIENT_CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes
 
 const ICONS = {
   instagram: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>`,
   twitch: `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4.265 3 3 6.236v13.223h4.502V22l2.531-2.54h3.938l5.063-5.063V3H4.265Zm13.222 10.688-2.812 2.812h-4.5l-2.531 2.531V16.5H4.969V4.688h12.518v9ZM14.672 7.5h1.687v5.063h-1.687V7.5Zm-4.5 0h1.687v5.063h-1.687V7.5Z"/></svg>`,
+  twitter: `<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`,
+  tiktok: `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>`,
+  discord: `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/></svg>`,
   github: `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>`,
   linkedin: `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>`,
   flame: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`,
@@ -93,7 +97,7 @@ async function fetchLiveGitHub(username) {
     const cachedRaw = localStorage.getItem(GH_CACHE_KEY);
     if (cachedRaw) {
       const cached = JSON.parse(cachedRaw);
-      if (Date.now() - cached.ts < GH_CACHE_TTL_MS && cached.data) {
+      if (Date.now() - cached.ts < CLIENT_CACHE_TTL_MS && cached.data) {
         return cached.data;
       }
     }
@@ -113,6 +117,41 @@ async function fetchLiveGitHub(username) {
     };
     try {
       localStorage.setItem(GH_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: result }));
+    } catch {
+      // Ignore storage quota errors
+    }
+    return result;
+  } catch {
+    return null;
+  }
+}
+
+async function fetchLiveDiscord(inviteCode) {
+  try {
+    const cachedRaw = localStorage.getItem(DISCORD_CACHE_KEY);
+    if (cachedRaw) {
+      const cached = JSON.parse(cachedRaw);
+      if (Date.now() - cached.ts < CLIENT_CACHE_TTL_MS && cached.data) {
+        return cached.data;
+      }
+    }
+  } catch {
+    // Ignore storage errors
+  }
+
+  try {
+    const res = await fetch(
+      `https://discord.com/api/v10/invites/${encodeURIComponent(inviteCode)}?with_counts=true`
+    );
+    if (!res.ok) return null;
+    const data = await res.json();
+    const result = {
+      serverName: data.guild?.name || null,
+      members: Number(data.approximate_member_count ?? 0),
+      online: Number(data.approximate_presence_count ?? 0),
+    };
+    try {
+      localStorage.setItem(DISCORD_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: result }));
     } catch {
       // Ignore storage quota errors
     }
@@ -180,14 +219,36 @@ function renderTwitchLive(twitchStats) {
 function resolveMetricDisplay(key, socialCfg, stats) {
   const platformStats = stats?.[key];
 
-  if (key === 'github') {
-    const followers = platformStats?.followers ?? socialCfg.fallbackMetric;
-    const repos = platformStats?.publicRepos;
-    if (typeof followers === 'number') {
-      const sub = typeof repos === 'number' ? `${followers === 1 ? 'seguidor' : 'seguidores'} • ${repos} repos` : socialCfg.metricLabel;
-      return { value: formatCompactNumber(followers), sub, isText: false };
+  if (key === 'discord') {
+    const members = platformStats?.members ?? socialCfg.fallbackMetric;
+    const online = platformStats?.online;
+    if (typeof members === 'number' && members > 0) {
+      const sub = typeof online === 'number' ? `membros • ${online} online` : socialCfg.metricLabel || 'membros';
+      return { value: formatCompactNumber(members), sub, isText: false };
     }
-    return { value: 'Ver código', sub: socialCfg.handle, isText: true };
+    return { value: 'Entrar', sub: platformStats?.serverName || socialCfg.handle, isText: true };
+  }
+
+  if (key === 'twitter') {
+    const followers = platformStats?.followers ?? socialCfg.fallbackMetric;
+    if (typeof followers === 'number') {
+      return { value: formatCompactNumber(followers), sub: socialCfg.metricLabel || 'seguidores', isText: false };
+    }
+    if (typeof followers === 'string' && followers.trim()) {
+      return { value: followers, sub: socialCfg.metricLabel || 'seguidores', isText: false };
+    }
+    return { value: 'Seguir', sub: socialCfg.handle, isText: true };
+  }
+
+  if (key === 'tiktok') {
+    const followers = platformStats?.followers ?? socialCfg.fallbackMetric;
+    if (typeof followers === 'number') {
+      return { value: formatCompactNumber(followers), sub: socialCfg.metricLabel || 'seguidores', isText: false };
+    }
+    if (typeof followers === 'string' && followers.trim()) {
+      return { value: followers, sub: socialCfg.metricLabel || 'seguidores', isText: false };
+    }
+    return { value: 'Vídeos', sub: socialCfg.handle, isText: true };
   }
 
   if (key === 'twitch') {
@@ -230,12 +291,13 @@ function renderSocialGrid(config, stats) {
   const container = document.getElementById('bio-social-grid');
   if (!container) return;
 
-  const order = ['instagram', 'twitch', 'github', 'linkedin'];
+  const order = ['instagram', 'twitch', 'twitter', 'linkedin', 'tiktok', 'discord'];
   const cards = order
     .filter((key) => config.socials?.[key])
     .map((key) => {
       const cfg = config.socials[key];
       const metric = resolveMetricDisplay(key, cfg, stats);
+      const label = key === 'discord' && stats?.discord?.serverName ? `Discord • ${stats.discord.serverName}` : cfg.label;
       return `
         <a href="${escapeHtml(cfg.url)}" target="_blank" rel="noopener noreferrer" class="bio-social-card bio-social-card--${key}">
           <div class="bio-social-top">
@@ -246,7 +308,7 @@ function renderSocialGrid(config, stats) {
             <div class="bio-social-metric ${metric.isText ? 'bio-social-metric--text' : ''}">${escapeHtml(metric.value)}</div>
             <div class="bio-social-sub">${escapeHtml(metric.sub)}</div>
           </div>
-          <div class="bio-social-label">${escapeHtml(cfg.label)}</div>
+          <div class="bio-social-label">${escapeHtml(label)}</div>
         </a>
       `;
     });
@@ -275,7 +337,7 @@ function renderEvents(config) {
     container.innerHTML = `
       <div class="bio-booking-card">
         <div>
-          <h3 class="bio-booking-title">${escapeHtml(cta.title || 'Agenda aberta para shows & freelas')}</h3>
+          <h3 class="bio-booking-title">${escapeHtml(cta.title || 'Quer contratar a Revanche, ou me chamar pra um freelance?')}</h3>
           <p class="bio-booking-sub">${escapeHtml(cta.subtitle || 'Entre em contato para levar a Banda Revanche ou projetos musicais ao seu evento.')}</p>
         </div>
         <div class="bio-booking-actions">
@@ -459,6 +521,24 @@ async function setupQrAndShare() {
   });
 }
 
+function enrichTechLinks(techLinks, stats) {
+  if (!Array.isArray(techLinks)) return [];
+  const gh = stats?.github;
+  return techLinks.map((item) => {
+    if (item.id === 'github-profile' && typeof gh?.followers === 'number') {
+      const parts = [
+        gh.username || 'felipegardenghidev',
+        `${formatCompactNumber(gh.followers)} ${gh.followers === 1 ? 'seguidor' : 'seguidores'}`,
+      ];
+      if (typeof gh.publicRepos === 'number') {
+        parts.push(`${gh.publicRepos} repos`);
+      }
+      return { ...item, subtitle: parts.join(' • ') };
+    }
+    return item;
+  });
+}
+
 async function initBio() {
   const yearEl = document.getElementById('bio-year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
@@ -470,25 +550,39 @@ async function initBio() {
     fetchJson('/data/social-stats.json').catch(() => ({})),
   ]);
 
+  let currentStats = { ...(stats || {}) };
+
   renderProfile(config);
-  renderTwitchLive(stats?.twitch);
-  renderSocialGrid(config, stats);
+  renderTwitchLive(currentStats.twitch);
+  renderSocialGrid(config, currentStats);
   renderEvents(config);
   renderLinkList('bio-music-links', config.musicLinks);
-  renderLinkList('bio-tech-links', config.techLinks);
-  renderSyncTimestamp(stats);
+  renderLinkList('bio-tech-links', enrichTechLinks(config.techLinks, currentStats));
+  renderSyncTimestamp(currentStats);
 
-  // Opportunistic live GitHub refresh (public API, 15-min client cache)
-  const ghUser = config.socials?.github?.handle || stats?.github?.username;
-  if (ghUser) {
-    const liveGh = await fetchLiveGitHub(ghUser);
-    if (liveGh) {
-      const mergedStats = {
-        ...stats,
-        github: { ...(stats?.github || {}), ...liveGh, source: 'live-api' },
-      };
-      renderSocialGrid(config, mergedStats);
-    }
+  // Opportunistic live refreshes (public APIs, 15-min client cache)
+  const ghUser = config.socials?.github?.handle || currentStats.github?.username;
+  const discordInvite = config.socials?.discord?.inviteCode || currentStats.discord?.inviteCode;
+
+  const [liveGh, liveDiscord] = await Promise.all([
+    ghUser ? fetchLiveGitHub(ghUser) : Promise.resolve(null),
+    discordInvite ? fetchLiveDiscord(discordInvite) : Promise.resolve(null),
+  ]);
+
+  if (liveGh) {
+    currentStats = {
+      ...currentStats,
+      github: { ...(currentStats.github || {}), ...liveGh, source: 'live-api' },
+    };
+    renderLinkList('bio-tech-links', enrichTechLinks(config.techLinks, currentStats));
+  }
+
+  if (liveDiscord) {
+    currentStats = {
+      ...currentStats,
+      discord: { ...(currentStats.discord || {}), ...liveDiscord, source: 'live-api' },
+    };
+    renderSocialGrid(config, currentStats);
   }
 }
 

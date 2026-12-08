@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T21:46:35.118Z",
+  "updatedAt": "2026-12-08T22:02:00.714Z",
   "github": {
     "username": "felipegardenghidev",
     "followers": 8,
@@ -21,6 +21,13 @@
     "followers": null,
     "mediaCount": null,
     "source": "unconfigured"
+  },
+  "discord": {
+    "inviteCode": "g6u3KjB",
+    "serverName": "Servidor do Fe",
+    "members": 58,
+    "online": 8,
+    "source": "api"
   },
   "linkedin": {
     "username": "felipegardenghi",
