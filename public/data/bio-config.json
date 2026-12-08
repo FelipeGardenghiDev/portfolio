@@ -3,7 +3,7 @@
     "name": "Felipe Gardenghi",
     "handle": "@felipegardenghi",
     "avatar": "/images/music/felipe-stage.webp",
-    "tagline": "Vocalista & Multi-instrumentista • Banda Revanche • Full-Stack & IA",
+    "tagline": "Vocalista & Multi-instrumentista • Professor de Música • Desenvolvedor / Cientista de Dados & IA",
     "location": "Ribeirão Preto / Sertãozinho, SP",
     "availabilityBadge": "Agenda aberta para shows e freelance"
   },
@@ -87,7 +87,7 @@
   "musicLinks": [
     {
       "id": "revanche-site",
-      "title": "Banda Revanche — Site & Agenda",
+      "title": "Banda Revanche",
       "subtitle": "Tributo Fresno & Emo Anos 2000 • Fotos, vídeos e shows",
       "url": "https://bandarevanche.com.br",
       "icon": "flame",
@@ -103,14 +103,14 @@
     {
       "id": "music-epk",
       "title": "Portfólio Musical Completo",
-      "subtitle": "Linha do tempo, rider técnico, setup e fotos de palco",
+      "subtitle": "Linha do tempo, setup e outras mídias",
       "url": "/music",
       "icon": "mic"
     },
     {
       "id": "aulas-gcstudio",
       "title": "Aulas de Música & Garden Creative Studio",
-      "subtitle": "Guitarra, violão, baixo, produção musical e técnica vocal",
+      "subtitle": "Técnica vocal, guitarra, violão e baixo",
       "url": "https://wa.me/5516993733667?text=Ol%C3%A1%20Felipe!%20Vim%20pelo%20link%20na%20bio%20e%20tenho%20interesse%20em%20aulas%20de%20m%C3%BAsica%20ou%20produ%C3%A7%C3%A3o.",
       "icon": "guitar"
     }
@@ -132,7 +132,7 @@
     },
     {
       "id": "beamsoft",
-      "title": "BeamSoft — Sistemas & Soluções Sob Medida",
+      "title": "BeamSoft",
       "subtitle": "Orçamentos de sites, apps, automações e software",
       "url": "https://wa.me/5516993733667?text=Ol%C3%A1%20Felipe!%20Vim%20pelo%20link%20na%20bio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto%20de%20tecnologia%2FBeamSoft.",
       "icon": "sparkles"

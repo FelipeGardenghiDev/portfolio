@@ -69,11 +69,31 @@
   --accent-solid: var(--figma-music-accent-solid);
   --text-primary: var(--figma-music-text);
   --text-secondary: var(--figma-music-text-muted);
+  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 [data-persona="music"] body {
   background-color: var(--figma-music-bg);
   background-image: radial-gradient(circle at 50% -5%, rgba(228, 46, 46, 0.22) 0%, rgba(180, 20, 20, 0.08) 35%, transparent 600px);
+  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
+  overscroll-behavior-x: none;
+}
+
+.persona-view--music,
+[data-persona="music"] #main-content,
+.epk-hero {
+  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.epk-navbar {
+  max-width: 100vw;
+  overflow-x: clip;
 }
 
 [data-persona="split"] body {
@@ -1677,6 +1697,9 @@
   padding: 7.5rem 0;
   border-top: 1px solid var(--epk-border);
   background: var(--epk-bg);
+  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 .epk-section--alt {
@@ -1693,6 +1716,17 @@
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 4.5rem;
+}
+
+.epk-grid-12 > *,
+.epk-hero-grid > *,
+.epk-contact-grid > *,
+.epk-about-subgrid > *,
+.epk-tech-grid-2 > *,
+.epk-tech-subgrid-2 > *,
+.epk-exp-header-grid > *,
+.epk-exp-grid-3 > * {
+  min-width: 0;
 }
 
 .epk-col-4 { grid-column: span 4 / span 4; }
@@ -1913,6 +1947,7 @@
 
 .epk-journey-card {
   flex: 1;
+  min-width: 0;
   padding-top: 0.35rem;
 }
 
@@ -2249,7 +2284,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
   margin-bottom: 1rem;
 }
 
@@ -2424,6 +2460,15 @@
   }
   .epk-brand-group {
     order: 1;
+    min-width: 0;
+    gap: 8px;
+  }
+  .epk-brand {
+    gap: 8px;
+  }
+  .epk-brand-tag {
+    letter-spacing: 0.14em;
+    font-size: 0.66rem;
   }
   .epk-lang-flags {
     order: 2;
@@ -2468,6 +2513,12 @@
   }
   .epk-hero-media {
     padding-top: 4.5rem;
+  }
+  .epk-hero-content {
+    padding: 2.75rem 1.25rem;
+  }
+  .epk-hero-title {
+    font-size: clamp(2.25rem, 11vw, 3.25rem);
   }
   .epk-section {
     padding: 4.5rem 0;
