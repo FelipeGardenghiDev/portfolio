@@ -1,0 +1,130 @@
+{
+  "profile": {
+    "name": "Felipe Gardenghi",
+    "handle": "@felipegardenghi",
+    "avatar": "/images/music/felipe-stage.webp",
+    "tagline": "Vocalista & Multi-instrumentista • Banda Revanche • Full-Stack & IA",
+    "location": "Ribeirão Preto / Sertãozinho, SP",
+    "availabilityBadge": "Agenda aberta para shows & freelas"
+  },
+  "socials": {
+    "instagram": {
+      "label": "Instagram",
+      "handle": "@felipegardenghi",
+      "url": "https://instagram.com/felipegardenghi",
+      "fallbackMetric": null,
+      "metricLabel": "seguidores"
+    },
+    "twitch": {
+      "label": "Twitch",
+      "handle": "felipegardenghi",
+      "url": "https://www.twitch.tv/felipegardenghi",
+      "fallbackMetric": null,
+      "metricLabel": "seguidores"
+    },
+    "github": {
+      "label": "GitHub",
+      "handle": "felipegardenghidev",
+      "url": "https://github.com/felipegardenghidev",
+      "fallbackMetric": null,
+      "metricLabel": "seguidores"
+    },
+    "linkedin": {
+      "label": "LinkedIn",
+      "handle": "in/felipegardenghi",
+      "url": "https://linkedin.com/in/felipegardenghi",
+      "fallbackMetric": "Conectar",
+      "metricLabel": "rede profissional"
+    }
+  },
+  "events": [
+    {
+      "id": "exemplo-show-revanche",
+      "active": false,
+      "featured": true,
+      "date": "2027-02-20",
+      "time": "21:00",
+      "project": "Banda Revanche",
+      "projectType": "revanche",
+      "title": "Noite Emo — Tributo Fresno & Clássicos 2000",
+      "venue": "GOA Pub",
+      "city": "Ribeirão Preto / SP",
+      "badge": "1º Lote",
+      "ticketUrl": "https://bandarevanche.com.br/agenda",
+      "ticketLabel": "Garantir Ingresso"
+    }
+  ],
+  "emptyEventsCta": {
+    "title": "Quer levar a Revanche ou me chamar pra um show/freela?",
+    "subtitle": "Agenda aberta para casas de show, festivais, eventos e freelas de guitarra, baixo ou voz.",
+    "primaryLabel": "Chamar no WhatsApp",
+    "primaryUrl": "https://wa.me/5516993733667?text=Ol%C3%A1%20Felipe!%20Vim%20pelo%20link%20na%20bio%20e%20queria%20falar%20sobre%20shows%2Fagenda.",
+    "secondaryLabel": "Agenda Revanche",
+    "secondaryUrl": "https://bandarevanche.com.br/agenda"
+  },
+  "musicLinks": [
+    {
+      "id": "revanche-site",
+      "title": "Banda Revanche — Site & Agenda",
+      "subtitle": "Tributo Fresno & Emo Anos 2000 • Fotos, vídeos e shows",
+      "url": "https://bandarevanche.com.br",
+      "icon": "flame",
+      "highlight": true
+    },
+    {
+      "id": "revanche-ig",
+      "title": "@banda.revanche no Instagram",
+      "subtitle": "Bastidores, cortes de show e novidades da banda",
+      "url": "https://www.instagram.com/banda.revanche",
+      "icon": "instagram"
+    },
+    {
+      "id": "revanche-spotify",
+      "title": "Playlist Oficial Emo & Revanche",
+      "subtitle": "Ouça o repertório no Spotify",
+      "url": "https://open.spotify.com/playlist/3uoiG5vPNcJg1i81Dlv5Ae?si=e4ea4917f46c40c7",
+      "icon": "music"
+    },
+    {
+      "id": "music-epk",
+      "title": "Portfólio Musical & EPK Completo",
+      "subtitle": "Linha do tempo, rider técnico, setup e fotos de palco",
+      "url": "/music",
+      "icon": "mic"
+    },
+    {
+      "id": "aulas-gcstudio",
+      "title": "Aulas de Música & Garden Creative Studio",
+      "subtitle": "Guitarra, violão, baixo, produção musical e técnica vocal",
+      "url": "https://wa.me/5516993733667?text=Ol%C3%A1%20Felipe!%20Vim%20pelo%20link%20na%20bio%20e%20tenho%20interesse%20em%20aulas%20de%20m%C3%BAsica%20ou%20produ%C3%A7%C3%A3o.",
+      "icon": "guitar"
+    }
+  ],
+  "techLinks": [
+    {
+      "id": "portfolio-tech",
+      "title": "Portfólio Tech & Ciência de Dados",
+      "subtitle": "Full-Stack (.NET 8, Java 21, React/Next, IA & Dados)",
+      "url": "/tech",
+      "icon": "code"
+    },
+    {
+      "id": "beamsoft",
+      "title": "BeamSoft — Sistemas & Soluções Sob Medida",
+      "subtitle": "Orçamentos de sites, apps, automações e software",
+      "url": "https://wa.me/5516993733667?text=Ol%C3%A1%20Felipe!%20Vim%20pelo%20link%20na%20bio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto%20de%20tecnologia%2FBeamSoft.",
+      "icon": "sparkles"
+    },
+    {
+      "id": "cv-pdf",
+      "title": "Currículo Profissional (PDF)",
+      "subtitle": "Visualizar ou baixar versão atualizada",
+      "url": "/cv",
+      "icon": "file"
+    }
+  ],
+  "contact": {
+    "whatsappUrl": "https://wa.me/5516993733667?text=Ol%C3%A1%20Felipe!%20Vim%20pelo%20link%20na%20bio.",
+    "email": "felipegg.dev@gmail.com"
+  }
+}

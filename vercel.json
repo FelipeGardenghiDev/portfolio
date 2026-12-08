@@ -58,6 +58,14 @@
       "destination": "/index.html"
     },
     {
+      "source": "/bio",
+      "destination": "/bio/index.html"
+    },
+    {
+      "source": "/bio/",
+      "destination": "/bio/index.html"
+    },
+    {
       "source": "/resume/felipe-gardenghi-cv.pdf",
       "destination": "/felipe-gardenghi-cv.pdf"
     },

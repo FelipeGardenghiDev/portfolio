@@ -1,0 +1,1107 @@
+/* ==========================================================================
+   FELIPE GARDENGHI — /bio (Mobile-First Link in Bio Hub)
+   Music-first crimson aesthetic + subtle electric-blue Tech/BeamSoft accents
+   ========================================================================== */
+
+:root {
+  --bio-bg: #090506;
+  --bio-surface: #140c0e;
+  --bio-surface-elevated: #1c1014;
+  --bio-border: rgba(255, 255, 255, 0.08);
+  --bio-border-music: rgba(228, 46, 46, 0.28);
+  --bio-border-tech: rgba(56, 189, 248, 0.24);
+
+  --bio-text: #ffffff;
+  --bio-text-muted: #b9aeb2;
+  --bio-text-soft: #8a7f83;
+
+  --bio-music: #e42e2e;
+  --bio-music-bright: #ff4c4c;
+  --bio-music-glow: rgba(228, 46, 46, 0.32);
+
+  --bio-tech: #38bdf8;
+  --bio-tech-surface: #0b1323;
+  --bio-tech-surface-hover: #101c34;
+
+  --bio-twitch: #9146ff;
+  --bio-instagram: #f43f5e;
+  --bio-github: #e2e8f0;
+  --bio-linkedin: #38bdf8;
+
+  --bio-radius-lg: 20px;
+  --bio-radius-md: 16px;
+  --bio-radius-sm: 12px;
+  --bio-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --bio-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--bio-bg);
+  color: var(--bio-text);
+  font-family: var(--bio-font);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── Ambient Stage Glow ── */
+.bio-ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 90% 48% at 50% -10%, rgba(228, 46, 46, 0.28) 0%, rgba(150, 18, 28, 0.1) 42%, transparent 72%),
+    radial-gradient(circle at 88% 85%, rgba(56, 189, 248, 0.1) 0%, transparent 45%);
+}
+
+/* ── Main Mobile Shell ── */
+.bio-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 468px;
+  margin: 0 auto;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) 16px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* ── Top Utility Bar ── */
+.bio-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bio-domain-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--bio-border);
+  font-family: var(--bio-mono);
+  font-size: 0.75rem;
+  color: var(--bio-text-muted);
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.bio-domain-pill:hover {
+  border-color: var(--bio-border-music);
+  color: var(--bio-text);
+  background: rgba(228, 46, 46, 0.1);
+}
+
+.bio-domain-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bio-music);
+  box-shadow: 0 0 10px var(--bio-music);
+}
+
+.bio-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bio-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: 1px solid var(--bio-border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--bio-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.bio-icon-btn:hover {
+  background: rgba(228, 46, 46, 0.14);
+  border-color: var(--bio-border-music);
+}
+
+.bio-icon-btn:active {
+  transform: scale(0.95);
+}
+
+/* ── Profile Hero ── */
+.bio-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 4px 6px 2px;
+}
+
+.bio-avatar-wrap {
+  position: relative;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(145deg, var(--bio-music-bright), rgba(228, 46, 46, 0.35), rgba(56, 189, 248, 0.4));
+  box-shadow: 0 12px 34px rgba(228, 46, 46, 0.34);
+  margin-bottom: 14px;
+}
+
+.bio-avatar-wrap.is-live {
+  background: linear-gradient(145deg, #ff385c, var(--bio-twitch), #ff385c);
+  animation: bioLiveRing 2.2s ease-in-out infinite;
+}
+
+@keyframes bioLiveRing {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(145, 70, 255, 0.55), 0 12px 34px rgba(228, 46, 46, 0.38);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(145, 70, 255, 0), 0 12px 38px rgba(145, 70, 255, 0.45);
+  }
+}
+
+.bio-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  border: 3px solid var(--bio-bg);
+  background: var(--bio-surface);
+}
+
+.bio-live-avatar-pill {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #e91916;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 2px solid var(--bio-bg);
+  white-space: nowrap;
+}
+
+.bio-name-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.bio-name {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.bio-verified {
+  color: var(--bio-music-bright);
+  display: inline-flex;
+  align-items: center;
+}
+
+.bio-handle {
+  margin: 4px 0 8px;
+  font-family: var(--bio-mono);
+  font-size: 0.82rem;
+  color: var(--bio-text-muted);
+}
+
+.bio-tagline {
+  margin: 0 0 14px;
+  font-size: 0.92rem;
+  color: #e8dfe2;
+  max-width: 360px;
+  line-height: 1.48;
+}
+
+.bio-meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.bio-meta-pill,
+.bio-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 500;
+}
+
+.bio-meta-pill {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--bio-border);
+  color: var(--bio-text-muted);
+}
+
+.bio-status-pill {
+  background: rgba(228, 46, 46, 0.14);
+  border: 1px solid rgba(228, 46, 46, 0.34);
+  color: #ffd0d0;
+}
+
+.bio-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--bio-music-bright);
+  box-shadow: 0 0 8px var(--bio-music-bright);
+}
+
+/* ── Twitch Live Banner ── */
+.bio-live-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--bio-radius-md);
+  background: linear-gradient(135deg, rgba(145, 70, 255, 0.24), rgba(228, 46, 46, 0.2));
+  border: 1px solid rgba(169, 112, 255, 0.5);
+  box-shadow: 0 10px 30px rgba(145, 70, 255, 0.22);
+  transition: transform 0.18s ease, border-color 0.2s ease;
+}
+
+.bio-live-card:hover {
+  transform: translateY(-1px);
+  border-color: #b78bfa;
+}
+
+.bio-live-left {
+  min-width: 0;
+}
+
+.bio-live-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #f3e8ff;
+  margin-bottom: 4px;
+}
+
+.bio-live-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff2e4c;
+  box-shadow: 0 0 10px #ff2e4c;
+  animation: bioPulse 1.4s infinite;
+}
+
+@keyframes bioPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+.bio-live-viewers {
+  color: #d8b4fe;
+  font-weight: 600;
+}
+
+.bio-live-title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bio-live-game {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: #e9d5ff;
+}
+
+.bio-live-cta {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--bio-twitch);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* ── Section Headings ── */
+.bio-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bio-section-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 4px;
+}
+
+.bio-section-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.bio-section-dot--music {
+  background: var(--bio-music);
+  box-shadow: 0 0 10px var(--bio-music);
+}
+
+.bio-section-dot--tech {
+  background: var(--bio-tech);
+  box-shadow: 0 0 10px var(--bio-tech);
+}
+
+.bio-section-title {
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--bio-text-muted);
+}
+
+/* ── Social Metrics Bento Grid (2x2) ── */
+.bio-social-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.bio-social-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px;
+  border-radius: var(--bio-radius-md);
+  background: var(--bio-surface);
+  border: 1px solid var(--bio-border);
+  transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+  overflow: hidden;
+}
+
+.bio-social-card:hover {
+  transform: translateY(-2px);
+  background: var(--bio-surface-elevated);
+}
+
+.bio-social-card:active {
+  transform: scale(0.98);
+}
+
+.bio-social-card--instagram:hover { border-color: rgba(244, 63, 94, 0.45); }
+.bio-social-card--twitch:hover { border-color: rgba(145, 70, 255, 0.5); }
+.bio-social-card--github:hover { border-color: rgba(226, 232, 240, 0.35); }
+.bio-social-card--linkedin:hover { border-color: rgba(56, 189, 248, 0.45); }
+
+.bio-social-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bio-social-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.bio-social-card--instagram .bio-social-icon {
+  color: #fb7185;
+  background: rgba(244, 63, 94, 0.14);
+}
+
+.bio-social-card--twitch .bio-social-icon {
+  color: #c084fc;
+  background: rgba(145, 70, 255, 0.16);
+}
+
+.bio-social-card--github .bio-social-icon {
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.bio-social-card--linkedin .bio-social-icon {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.bio-social-arrow {
+  color: var(--bio-text-soft);
+  font-size: 0.9rem;
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.bio-social-card:hover .bio-social-arrow {
+  transform: translate(2px, -2px);
+  color: var(--bio-text);
+}
+
+.bio-social-metric {
+  font-size: 1.18rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--bio-text);
+}
+
+.bio-social-metric--text {
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.bio-social-sub {
+  margin-top: 2px;
+  font-size: 0.72rem;
+  color: var(--bio-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bio-social-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--bio-text-soft);
+}
+
+/* ── Concert Ticket Event Cards ── */
+.bio-events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bio-ticket {
+  position: relative;
+  border-radius: var(--bio-radius-lg);
+  background: linear-gradient(160deg, #1b0e12 0%, #12090b 100%);
+  border: 1px solid var(--bio-border-music);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), 0 0 28px rgba(228, 46, 46, 0.12);
+  overflow: hidden;
+}
+
+.bio-ticket--featured {
+  border-color: rgba(228, 46, 46, 0.58);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.48), 0 0 36px rgba(228, 46, 46, 0.22);
+}
+
+.bio-ticket-top {
+  padding: 16px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bio-ticket-badges {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bio-project-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.bio-project-chip--revanche {
+  background: rgba(228, 46, 46, 0.2);
+  border: 1px solid rgba(228, 46, 46, 0.45);
+  color: #ffc2c2;
+}
+
+.bio-project-chip--freela {
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.42);
+  color: #fde68a;
+}
+
+.bio-project-chip--acustico {
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #a7f3d0;
+}
+
+.bio-project-chip--banda {
+  background: rgba(168, 85, 247, 0.16);
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  color: #e9d5ff;
+}
+
+.bio-ticket-lot {
+  font-family: var(--bio-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.bio-ticket-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.bio-date-stub {
+  flex-shrink: 0;
+  width: 58px;
+  padding: 8px 6px;
+  border-radius: 13px;
+  background: rgba(228, 46, 46, 0.15);
+  border: 1px solid rgba(228, 46, 46, 0.34);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+
+.bio-date-weekday {
+  font-family: var(--bio-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #ff8f8f;
+}
+
+.bio-date-day {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 2px 0;
+}
+
+.bio-date-month {
+  font-family: var(--bio-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--bio-text-muted);
+}
+
+.bio-ticket-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.bio-ticket-title {
+  margin: 0 0 6px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.bio-ticket-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 0.78rem;
+  color: var(--bio-text-muted);
+}
+
+.bio-ticket-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Perforated Ticket Divider */
+.bio-ticket-divider {
+  position: relative;
+  height: 1px;
+  margin: 0 14px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.16);
+}
+
+.bio-ticket-divider::before,
+.bio-ticket-divider::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bio-bg);
+}
+
+.bio-ticket-divider::before {
+  left: -22px;
+}
+
+.bio-ticket-divider::after {
+  right: -22px;
+}
+
+.bio-ticket-footer {
+  padding: 12px 16px 15px;
+}
+
+.bio-ticket-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, var(--bio-music), #c81e1e);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 8px 22px rgba(228, 46, 46, 0.34);
+  transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bio-ticket-cta:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 10px 26px rgba(228, 46, 46, 0.45);
+}
+
+.bio-ticket-cta:active {
+  transform: scale(0.98);
+}
+
+/* Empty Events / Booking CTA Card */
+.bio-booking-card {
+  padding: 18px 16px;
+  border-radius: var(--bio-radius-lg);
+  background: linear-gradient(155deg, rgba(228, 46, 46, 0.13) 0%, var(--bio-surface) 70%);
+  border: 1px solid var(--bio-border-music);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bio-booking-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.bio-booking-sub {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--bio-text-muted);
+  line-height: 1.5;
+}
+
+.bio-booking-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.bio-btn-primary,
+.bio-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: center;
+  transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.bio-btn-primary {
+  background: var(--bio-music);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(228, 46, 46, 0.3);
+}
+
+.bio-btn-primary:hover {
+  background: var(--bio-music-bright);
+}
+
+.bio-btn-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--bio-border);
+  color: #ffffff;
+}
+
+.bio-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.bio-btn-primary:active,
+.bio-btn-secondary:active {
+  transform: scale(0.97);
+}
+
+/* ── Link Stack Cards ── */
+.bio-links-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bio-link-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 15px;
+  min-height: 64px;
+  border-radius: var(--bio-radius-md);
+  background: var(--bio-surface);
+  border: 1px solid var(--bio-border);
+  transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bio-link-card:hover {
+  transform: translateY(-1px);
+  background: var(--bio-surface-elevated);
+  border-color: var(--bio-border-music);
+}
+
+.bio-link-card:active {
+  transform: scale(0.985);
+}
+
+.bio-link-card--highlight {
+  background: linear-gradient(135deg, rgba(228, 46, 46, 0.2), rgba(20, 12, 14, 0.95));
+  border-color: rgba(228, 46, 46, 0.45);
+  box-shadow: 0 8px 26px rgba(228, 46, 46, 0.16);
+}
+
+.bio-link-card--highlight:hover {
+  border-color: var(--bio-music-bright);
+}
+
+.bio-link-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(228, 46, 46, 0.14);
+  color: #ff7a7a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bio-link-card--highlight .bio-link-icon {
+  background: var(--bio-music);
+  color: #ffffff;
+}
+
+.bio-link-body {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.bio-link-title {
+  display: block;
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+.bio-link-sub {
+  display: block;
+  margin: 2px 0 0;
+  font-size: 0.76rem;
+  color: var(--bio-text-muted);
+  line-height: 1.35;
+}
+
+.bio-link-chevron {
+  flex-shrink: 0;
+  color: var(--bio-text-soft);
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.bio-link-card:hover .bio-link-chevron {
+  transform: translateX(3px);
+  color: #ffffff;
+}
+
+/* ── Tech & BeamSoft Section Accent ── */
+.bio-section--tech {
+  padding-top: 6px;
+}
+
+.bio-section--tech .bio-link-card {
+  background: var(--bio-tech-surface);
+  border-color: rgba(56, 189, 248, 0.16);
+}
+
+.bio-section--tech .bio-link-card:hover {
+  background: var(--bio-tech-surface-hover);
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.bio-section--tech .bio-link-icon {
+  background: rgba(56, 189, 248, 0.13);
+  color: var(--bio-tech);
+}
+
+/* ── Footer ── */
+.bio-footer {
+  margin-top: 8px;
+  padding-top: 18px;
+  border-top: 1px solid var(--bio-border);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.bio-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.bio-footer-pill {
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--bio-border);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--bio-text-muted);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.bio-footer-pill:hover {
+  border-color: var(--bio-border-music);
+  color: #ffffff;
+}
+
+.bio-sync-note {
+  margin: 2px 0 0;
+  font-family: var(--bio-mono);
+  font-size: 0.68rem;
+  color: var(--bio-text-soft);
+}
+
+.bio-copyright {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--bio-text-soft);
+}
+
+/* ── QR Code Modal ── */
+.bio-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(5, 3, 4, 0.82);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.bio-modal-backdrop[hidden] {
+  display: none;
+}
+
+.bio-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  padding: 24px 22px 22px;
+  border-radius: 24px;
+  background: #140c0f;
+  border: 1px solid var(--bio-border-music);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  text-align: center;
+}
+
+.bio-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--bio-border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--bio-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bio-modal-close:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.bio-modal-eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #ff8f8f;
+  font-weight: 700;
+}
+
+.bio-modal-title {
+  margin: 0 0 16px;
+  font-size: 1.18rem;
+  font-weight: 800;
+}
+
+.bio-qr-frame {
+  width: 216px;
+  height: 216px;
+  margin: 0 auto 12px;
+  padding: 12px;
+  border-radius: 18px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bio-qr-frame svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.bio-qr-url {
+  margin: 0 0 14px;
+  font-family: var(--bio-mono);
+  font-size: 0.78rem;
+  color: var(--bio-text-muted);
+}
+
+.bio-modal-copy {
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 12px;
+  border: none;
+  background: var(--bio-music);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.bio-modal-copy:hover {
+  background: var(--bio-music-bright);
+}
+
+/* ── Toast ── */
+.bio-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 60;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #1f1417;
+  border: 1px solid var(--bio-border-music);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+}
+
+.bio-toast[hidden] {
+  display: none;
+}
+
+@media (max-width: 360px) {
+  .bio-booking-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bio-avatar-wrap.is-live,
+  .bio-live-pulse {
+    animation: none;
+  }
+  .bio-social-card,
+  .bio-link-card,
+  .bio-ticket-cta {
+    transition: none;
+  }
+}

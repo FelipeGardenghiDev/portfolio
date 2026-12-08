@@ -1,0 +1,30 @@
+{
+  "updatedAt": "2026-12-08T21:33:06.947Z",
+  "github": {
+    "username": "felipegardenghidev",
+    "followers": 8,
+    "publicRepos": 38,
+    "totalStars": 1,
+    "source": "api"
+  },
+  "twitch": {
+    "username": "felipegardenghi",
+    "followers": null,
+    "isLive": false,
+    "streamTitle": null,
+    "gameName": null,
+    "viewerCount": 0,
+    "source": "unconfigured"
+  },
+  "instagram": {
+    "username": "felipegardenghi",
+    "followers": null,
+    "mediaCount": null,
+    "source": "unconfigured"
+  },
+  "linkedin": {
+    "username": "felipegardenghi",
+    "followers": null,
+    "source": "manual"
+  }
+}

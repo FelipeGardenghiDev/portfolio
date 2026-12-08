@@ -26,6 +26,12 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     emptyOutDir: true,
+    rollupOptions: {
+      input: {
+        main: resolve(__dirname, 'index.html'),
+        bio: resolve(__dirname, 'bio/index.html'),
+      },
+    },
   },
   resolve: {
     alias: {

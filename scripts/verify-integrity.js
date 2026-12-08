@@ -142,6 +142,29 @@ async function verifyCodebaseData() {
     assert(indexCss.includes('./components/print.css'), 'print.css not imported in index.css');
   });
 
+  test('/bio page and JSON data files are valid', () => {
+    const bioHtmlPath = path.join(rootDir, 'bio/index.html');
+    const bioConfigPath = path.join(rootDir, 'public/data/bio-config.json');
+    const socialStatsPath = path.join(rootDir, 'public/data/social-stats.json');
+
+    assert(fs.existsSync(bioHtmlPath), 'bio/index.html missing');
+    assert(fs.existsSync(bioConfigPath), 'public/data/bio-config.json missing');
+    assert(fs.existsSync(socialStatsPath), 'public/data/social-stats.json missing');
+
+    const bioHtml = fs.readFileSync(bioHtmlPath, 'utf-8');
+    assert(bioHtml.includes('id="bio-qr-modal"'), 'bio QR modal missing');
+    assert(bioHtml.includes('role="dialog"'), 'bio QR modal missing dialog role');
+
+    const bioConfig = JSON.parse(fs.readFileSync(bioConfigPath, 'utf-8'));
+    assert(bioConfig.profile?.name, 'bio-config missing profile.name');
+    assert(Array.isArray(bioConfig.events), 'bio-config events must be an array');
+    assert(Array.isArray(bioConfig.musicLinks) && bioConfig.musicLinks.length > 0, 'bio-config missing musicLinks');
+    assert(Array.isArray(bioConfig.techLinks) && bioConfig.techLinks.length > 0, 'bio-config missing techLinks');
+
+    const socialStats = JSON.parse(fs.readFileSync(socialStatsPath, 'utf-8'));
+    assert(socialStats.github && socialStats.twitch && socialStats.instagram, 'social-stats missing required platforms');
+  });
+
   console.log(`\n🎉 Verification Completed: ${passedChecks}/${totalChecks} checks passed cleanly!\n`);
 }
 
