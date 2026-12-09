@@ -102,30 +102,37 @@
     },
     {
       "id": "music-epk",
-      "title": "Portfólio Musical Completo",
+      "title": "Portfólio Artístico",
       "subtitle": "Linha do tempo, setup e outras mídias",
       "url": "/music",
       "icon": "mic"
     },
     {
-      "id": "aulas-gcstudio",
-      "title": "Aulas de Música & Garden Creative Studio",
+      "id": "aulas-musica",
+      "title": "Aulas de Música",
       "subtitle": "Técnica vocal, guitarra, violão e baixo",
-      "url": "https://wa.me/5516993733667?text=Ol%C3%A1%20Felipe!%20Vim%20pelo%20link%20na%20bio%20e%20tenho%20interesse%20em%20aulas%20de%20m%C3%BAsica%20ou%20produ%C3%A7%C3%A3o.",
+      "url": "https://wa.me/5516993733667?text=Ol%C3%A1%20Felipe!%20Vim%20pelo%20link%20na%20bio%20e%20tenho%20interesse%20em%20aulas%20de%20m%C3%BAsica.",
       "icon": "guitar"
+    },
+    {
+      "id": "garden-creative-studio",
+      "title": "Garden Creative Studio",
+      "subtitle": "Produção musical, gravação, mixagem e ferramentas de áudio",
+      "url": "https://wa.me/5516993733667?text=Ol%C3%A1%20Felipe!%20Vim%20pelo%20link%20na%20bio%20e%20gostaria%20de%20conversar%20sobre%20o%20Garden%20Creative%20Studio.",
+      "icon": "music"
     }
   ],
   "techLinks": [
     {
       "id": "portfolio-tech",
-      "title": "Portfólio Tech & Ciência de Dados",
+      "title": "Portfólio Tech",
       "subtitle": "Full-Stack (.NET 8, Java 21, React/Next, IA & Dados)",
       "url": "/tech",
       "icon": "code"
     },
     {
       "id": "github-profile",
-      "title": "GitHub — Código & Projetos",
+      "title": "GitHub",
       "subtitle": "felipegardenghidev • Repositórios open-source",
       "url": "https://github.com/felipegardenghidev",
       "icon": "github"
@@ -139,7 +146,7 @@
     },
     {
       "id": "cv-pdf",
-      "title": "Currículo Profissional (PDF)",
+      "title": "Currículo TI (PDF)",
       "subtitle": "Visualizar ou baixar versão atualizada",
       "url": "/cv",
       "icon": "file"
