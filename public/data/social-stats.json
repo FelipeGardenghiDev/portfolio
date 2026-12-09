@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T15:57:01.675Z",
+  "updatedAt": "2026-12-09T23:54:19.980Z",
   "github": {
     "username": "felipegardenghidev",
     "followers": 8,
@@ -24,16 +24,16 @@
   },
   "tiktok": {
     "username": "felipe.gardenghi",
-    "followers": null,
-    "likesCount": null,
-    "videoCount": null,
-    "source": "unconfigured"
+    "followers": 247,
+    "likesCount": 450,
+    "videoCount": 2,
+    "source": "api"
   },
   "discord": {
     "inviteCode": "g6u3KjB",
     "serverName": "Servidor do Fe",
     "members": 58,
-    "online": 6,
+    "online": 8,
     "source": "api"
   },
   "linkedin": {
