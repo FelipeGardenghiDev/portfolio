@@ -263,9 +263,9 @@ async function fetchTikTok(username, previous) {
       throw new Error(tokenData.error_description || tokenData.error || 'TikTok access_token missing');
     }
 
-    // 2. Fetch user stats (requires user.info.stats scope)
+    // 2. Fetch user stats (requires user.info.basic + user.info.stats)
     const userRes = await fetch(
-      'https://open.tiktokapis.com/v2/user/info/?fields=username,follower_count,likes_count,video_count',
+      'https://open.tiktokapis.com/v2/user/info/?fields=display_name,follower_count,likes_count,video_count',
       {
         headers: {
           Authorization: `Bearer ${accessToken}`,
@@ -279,10 +279,10 @@ async function fetchTikTok(username, previous) {
       throw new Error(userJson.error?.message || 'follower_count missing from TikTok response');
     }
 
-    console.log(`✓ TikTok (@${user.username || username}): ${user.follower_count} followers`);
+    console.log(`✓ TikTok (@${username}): ${user.follower_count} followers`);
 
     return {
-      username: user.username || username,
+      username,
       followers: Number(user.follower_count),
       likesCount: typeof user.likes_count === 'number' ? Number(user.likes_count) : previous?.likesCount ?? null,
       videoCount: typeof user.video_count === 'number' ? Number(user.video_count) : previous?.videoCount ?? null,

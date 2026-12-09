@@ -101,6 +101,13 @@
       "icon": "instagram"
     },
     {
+      "id": "garden-creative-studio",
+      "title": "Garden Creative Studio",
+      "subtitle": "Produção musical, gravação, mixagem e ferramentas de áudio",
+      "url": "https://wa.me/5516993733667?text=Ol%C3%A1%20Felipe!%20Vim%20pelo%20link%20na%20bio%20e%20gostaria%20de%20conversar%20sobre%20o%20Garden%20Creative%20Studio.",
+      "icon": "music"
+    },
+    {
       "id": "music-epk",
       "title": "Portfólio Artístico",
       "subtitle": "Linha do tempo, setup e outras mídias",
@@ -113,16 +120,16 @@
       "subtitle": "Técnica vocal, guitarra, violão e baixo",
       "url": "https://wa.me/5516993733667?text=Ol%C3%A1%20Felipe!%20Vim%20pelo%20link%20na%20bio%20e%20tenho%20interesse%20em%20aulas%20de%20m%C3%BAsica.",
       "icon": "guitar"
-    },
-    {
-      "id": "garden-creative-studio",
-      "title": "Garden Creative Studio",
-      "subtitle": "Produção musical, gravação, mixagem e ferramentas de áudio",
-      "url": "https://wa.me/5516993733667?text=Ol%C3%A1%20Felipe!%20Vim%20pelo%20link%20na%20bio%20e%20gostaria%20de%20conversar%20sobre%20o%20Garden%20Creative%20Studio.",
-      "icon": "music"
     }
   ],
   "techLinks": [
+    {
+      "id": "beamsoft",
+      "title": "BeamSoft",
+      "subtitle": "Orçamentos de sites, apps, automações e software",
+      "url": "https://wa.me/5516993733667?text=Ol%C3%A1%20Felipe!%20Vim%20pelo%20link%20na%20bio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto%20de%20tecnologia%2FBeamSoft.",
+      "icon": "sparkles"
+    },
     {
       "id": "portfolio-tech",
       "title": "Portfólio Tech",
@@ -136,13 +143,6 @@
       "subtitle": "felipegardenghidev • Repositórios open-source",
       "url": "https://github.com/felipegardenghidev",
       "icon": "github"
-    },
-    {
-      "id": "beamsoft",
-      "title": "BeamSoft",
-      "subtitle": "Orçamentos de sites, apps, automações e software",
-      "url": "https://wa.me/5516993733667?text=Ol%C3%A1%20Felipe!%20Vim%20pelo%20link%20na%20bio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto%20de%20tecnologia%2FBeamSoft.",
-      "icon": "sparkles"
     },
     {
       "id": "cv-pdf",
