@@ -234,6 +234,66 @@ async function fetchDiscord(inviteCode, previous) {
   }
 }
 
+async function fetchTikTok(username, previous) {
+  const clientKey = process.env.TIKTOK_CLIENT_KEY;
+  const clientSecret = process.env.TIKTOK_CLIENT_SECRET;
+  const refreshToken = process.env.TIKTOK_REFRESH_TOKEN;
+
+  if (!clientKey || !clientSecret || !refreshToken) {
+    console.log('ℹ TikTok sync skipped (TIKTOK_CLIENT_KEY / TIKTOK_CLIENT_SECRET / TIKTOK_REFRESH_TOKEN not configured)');
+    return previous;
+  }
+
+  try {
+    // 1. Exchange refresh token for a fresh short-lived access token
+    const tokenRes = await fetch('https://open.tiktokapis.com/v2/oauth/token/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        client_key: clientKey,
+        client_secret: clientSecret,
+        grant_type: 'refresh_token',
+        refresh_token: refreshToken,
+      }),
+    });
+    if (!tokenRes.ok) throw new Error(`TikTok OAuth HTTP ${tokenRes.status}`);
+    const tokenData = await tokenRes.json();
+    const accessToken = tokenData.access_token;
+    if (!accessToken) {
+      throw new Error(tokenData.error_description || tokenData.error || 'TikTok access_token missing');
+    }
+
+    // 2. Fetch user stats (requires user.info.stats scope)
+    const userRes = await fetch(
+      'https://open.tiktokapis.com/v2/user/info/?fields=username,follower_count,likes_count,video_count',
+      {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+      }
+    );
+    if (!userRes.ok) throw new Error(`TikTok user/info HTTP ${userRes.status}`);
+    const userJson = await userRes.json();
+    const user = userJson.data?.user;
+    if (!user || typeof user.follower_count !== 'number') {
+      throw new Error(userJson.error?.message || 'follower_count missing from TikTok response');
+    }
+
+    console.log(`✓ TikTok (@${user.username || username}): ${user.follower_count} followers`);
+
+    return {
+      username: user.username || username,
+      followers: Number(user.follower_count),
+      likesCount: typeof user.likes_count === 'number' ? Number(user.likes_count) : previous?.likesCount ?? null,
+      videoCount: typeof user.video_count === 'number' ? Number(user.video_count) : previous?.videoCount ?? null,
+      source: 'api',
+    };
+  } catch (err) {
+    console.warn(`⚠ TikTok sync failed: ${err.message}`);
+    return previous;
+  }
+}
+
 async function main() {
   const config = readJsonSafe(configPath, {});
   const previous = readJsonSafe(statsPath, {
@@ -241,6 +301,7 @@ async function main() {
     github: { username: 'felipegardenghidev', followers: null, publicRepos: null, totalStars: null, source: 'pending' },
     twitch: { username: 'felipegardenghi', followers: null, isLive: false, streamTitle: null, gameName: null, viewerCount: 0, source: 'unconfigured' },
     instagram: { username: 'felipegardenghi', followers: null, mediaCount: null, source: 'unconfigured' },
+    tiktok: { username: 'felipe.gardenghi', followers: null, likesCount: null, videoCount: null, source: 'unconfigured' },
     discord: { inviteCode: 'g6u3KjB', serverName: 'Servidor do Fe', members: null, online: null, source: 'pending' },
     linkedin: { username: 'felipegardenghi', followers: null, source: 'manual' },
   });
@@ -248,12 +309,14 @@ async function main() {
   const ghUser = config.socials?.github?.handle || previous.github?.username || 'felipegardenghidev';
   const twUser = config.socials?.twitch?.handle || previous.twitch?.username || 'felipegardenghi';
   const igUser = (config.socials?.instagram?.handle || previous.instagram?.username || 'felipegardenghi').replace(/^@/, '');
+  const ttUser = (config.socials?.tiktok?.handle || previous.tiktok?.username || 'felipe.gardenghi').replace(/^@/, '');
   const discordInvite = config.socials?.discord?.inviteCode || previous.discord?.inviteCode || 'g6u3KjB';
 
-  const [github, twitch, instagram, discord] = await Promise.all([
+  const [github, twitch, instagram, tiktok, discord] = await Promise.all([
     fetchGitHub(ghUser, previous.github),
     fetchTwitch(twUser, previous.twitch),
     fetchInstagram(igUser, previous.instagram),
+    fetchTikTok(ttUser, previous.tiktok || { username: ttUser, followers: null, likesCount: null, videoCount: null, source: 'unconfigured' }),
     fetchDiscord(discordInvite, previous.discord),
   ]);
 
@@ -262,6 +325,7 @@ async function main() {
     github,
     twitch,
     instagram,
+    tiktok,
     discord,
     linkedin: previous.linkedin || {
       username: 'felipegardenghi',

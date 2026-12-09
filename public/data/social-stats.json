@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T22:02:00.714Z",
+  "updatedAt": "2026-12-09T02:08:25.587Z",
   "github": {
     "username": "felipegardenghidev",
     "followers": 8,
@@ -20,6 +20,13 @@
     "username": "felipegardenghi",
     "followers": null,
     "mediaCount": null,
+    "source": "unconfigured"
+  },
+  "tiktok": {
+    "username": "felipe.gardenghi",
+    "followers": null,
+    "likesCount": null,
+    "videoCount": null,
     "source": "unconfigured"
   },
   "discord": {

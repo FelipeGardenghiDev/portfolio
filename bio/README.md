@@ -30,12 +30,16 @@ Edite `public/data/bio-config.json` (pode ser direto pelo app do GitHub no celul
 
 ## Sincronização automática de métricas
 
-O workflow `.github/workflows/sync-bio-stats.yml` roda a cada 6 horas (e pode ser acionado manualmente em **Actions → Sync Bio Social Stats**).
+O workflow `.github/workflows/sync-bio-stats.yml` roda **de hora em hora** (`0 * * * *`) e pode ser acionado manualmente em **Actions → Sync Bio Social Stats** (só faz commit se algum dado mudar).
 
-- **GitHub**: já funciona automaticamente (sem precisar de secret), além de atualizar em tempo real no navegador.
+- **GitHub & Discord**: já funcionam automaticamente (sem precisar de secret), além de atualizarem em tempo real no navegador.
 - **Twitch (seguidores + banner AO VIVO)**: adicione em *Settings → Secrets and variables → Actions*:
   - `TWITCH_CLIENT_ID`
   - `TWITCH_CLIENT_SECRET`
+- **TikTok (seguidores via Display API v2 — scope `user.info.stats`)**:
+  - `TIKTOK_CLIENT_KEY`
+  - `TIKTOK_CLIENT_SECRET`
+  - `TIKTOK_REFRESH_TOKEN`
 - **Instagram (seguidores via Graph API — conta Criador/Profissional vinculada a Página)**:
   - `IG_USER_ID`
   - `IG_ACCESS_TOKEN`
