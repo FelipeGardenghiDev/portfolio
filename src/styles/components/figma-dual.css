@@ -1503,20 +1503,26 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 3.5rem 2.5rem;
-  gap: 1.5rem;
+  padding: 2.5rem 2.5rem;
+  gap: 1.35rem;
 }
 
 .epk-hero-portrait-frame {
   position: relative;
-  width: 100%;
-  max-width: 330px;
+  width: min(100%, 560px, 38vw, calc((100vh - 210px) * 0.75));
+  max-width: 560px;
   aspect-ratio: 3 / 4;
   border: 1px solid var(--epk-border);
   background: var(--epk-surface);
   overflow: hidden;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
   z-index: 2;
+}
+
+.epk-hero-portrait-frame picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .epk-hero-img {
@@ -2424,6 +2430,7 @@
     border-bottom: 1px solid var(--epk-border);
   }
   .epk-hero-portrait-frame {
+    width: 100%;
     max-width: 280px;
   }
   .epk-hero-content {
