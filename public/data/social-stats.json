@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T06:09:31.406Z",
+  "updatedAt": "2026-12-10T23:45:03.484Z",
   "github": {
     "username": "felipegardenghidev",
     "followers": 8,
@@ -9,7 +9,7 @@
   },
   "twitch": {
     "username": "felipegardenghi",
-    "followers": 481,
+    "followers": 480,
     "isLive": false,
     "streamTitle": null,
     "gameName": null,
@@ -18,7 +18,7 @@
   },
   "instagram": {
     "username": "felipegardenghi",
-    "followers": 1985,
+    "followers": 1988,
     "mediaCount": 102,
     "tokenRefreshedAt": null,
     "source": "api"
@@ -34,7 +34,7 @@
     "inviteCode": "g6u3KjB",
     "serverName": "Servidor do Fe",
     "members": 58,
-    "online": 5,
+    "online": 7,
     "source": "api"
   },
   "linkedin": {
