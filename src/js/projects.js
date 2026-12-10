@@ -429,21 +429,23 @@ export const PROJECTS_DATA = [
       en: 'Progressive Web App · Vanilla JS (ES6+) · Service Worker · WebRTC Camera · Responsive Design System · Vercel'
     },
     shortDescription: {
-      pt: 'Progressive Web App funcional desenvolvido em parceria para projeto experimental (TCC de Publicidade e Propaganda) de reposicionamento do Novo Shopping Ribeirão Preto. Arquitetura zero-dependency em HTML5, CSS3 e JS ES6+, perfis familiares estilo Netflix, captura de notas fiscais via câmera WebRTC, motor duplo de pontuação gamificada e suporte offline.',
-      en: 'Production Progressive Web App co-developed for Novo Shopping Ribeirão Preto’s Advertising capstone repositioning project. Zero-dependency HTML5/CSS3/ES6+ architecture featuring Netflix-style family profile isolation, WebRTC camera receipt scanning, dual gamified loyalty point engines, and offline Service Worker caching.'
+      pt: 'Progressive Web App funcional desenvolvido em conjunto com Gabriel Selin (@gselin) para projeto experimental (TCC de Publicidade e Propaganda) de reposicionamento do Novo Shopping Ribeirão Preto. Arquitetura zero-dependency em HTML5, CSS3 e JS ES6+, perfis familiares estilo Netflix, captura de notas fiscais via câmera WebRTC, motor duplo de pontuação gamificada e suporte offline.',
+      en: 'Production Progressive Web App co-developed with Gabriel Selin (@gselin) for Novo Shopping Ribeirão Preto’s Advertising capstone repositioning project. Zero-dependency HTML5/CSS3/ES6+ architecture featuring Netflix-style family profile isolation, WebRTC camera receipt scanning, dual gamified loyalty point engines, and offline Service Worker caching.'
     },
     fullProblem: {
-      pt: 'Um grupo concluinte de Publicidade e Propaganda precisava tirar do papel um protótipo navegável e instalável de clube de fidelidade gamificado para o Novo Shopping Ribeirão Preto — capaz de rodar sem falhas em celulares, tablets/totens presenciais e desktop durante a banca de apresentação, simulando login familiar, leitura de notas fiscais e resgate de benefícios.',
-      en: 'An Advertising capstone team needed a production-grade, installable loyalty web app prototype for Novo Shopping Ribeirão Preto that could run reliably across smartphones, physical kiosk tablets, and desktops during their live thesis defense, supporting multi-profile families, receipt capture, and reward redemption.'
+      pt: 'Desenvolvido em conjunto com o desenvolvedor Gabriel Selin para um grupo concluinte de Publicidade e Propaganda que precisava tirar do papel um protótipo navegável e instalável de clube de fidelidade gamificado para o Novo Shopping Ribeirão Preto — capaz de rodar sem falhas em celulares, tablets/totens presenciais e desktop durante a banca de apresentação, simulando login familiar, leitura de notas fiscais e resgate de benefícios.',
+      en: 'Co-developed with fellow developer Gabriel Selin for an Advertising capstone team needing a production-grade, installable loyalty web app prototype for Novo Shopping Ribeirão Preto capable of running reliably across smartphones, physical kiosk tablets, and desktops during their live thesis defense.'
     },
     fullSolution: {
       pt: [
+        '<strong>Desenvolvimento Colaborativo:</strong> Construído em conjunto com <a href="https://github.com/gselin" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline;">Gabriel Selin (github.com/gselin)</a>, unindo arquitetura frontend limpa, fluxo gamificado e entrega pronta para apresentação em banca.',
         '<strong>Arquitetura PWA Zero-Dependency & Offline-First:</strong> Construído em HTML5, CSS3 e JavaScript ES6+ puro com <code>manifest.webmanifest</code> e Service Worker (<code>sw.js</code>) usando estratégia Network-First e cache offline.',
         '<strong>Perfis Familiares Isolados (Estilo Netflix):</strong> Suporte a múltiplos perfis sob a mesma conta de e-mail, mantendo pontuação, histórico de notas fiscais, resgates e coleção de Astros isolados por perfil em <code>localStorage</code>.',
         '<strong>Fluxo de Notas Fiscais via Câmera WebRTC:</strong> Captura direta pela câmera do dispositivo ou upload (<code>R$ 1,00 = 1 ponto</code>), alimentando simultaneamente <em>Pontos de Coleção</em> (acumulativos) e <em>Saldo de Benefícios</em> (resgatável).',
         '<strong>Design System Multi-Tela (Mobile, Totem & Desktop):</strong> 5 fluxos completos (Início, Como Funciona, Benefícios com busca/filtro instantâneo, Coleção dos 4 Astros e Painel de Perfil com KPIs) publicados em produção na Vercel.'
       ],
       en: [
+        '<strong>Collaborative Engineering:</strong> Co-developed alongside <a href="https://github.com/gselin" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline;">Gabriel Selin (github.com/gselin)</a>, combining clean frontend architecture, gamified UX, and live-defense reliability.',
         '<strong>Zero-Dependency Offline-First PWA:</strong> Engineered in pure HTML5, CSS3, and ES6+ JavaScript with <code>manifest.webmanifest</code> and a Network-First caching Service Worker (<code>sw.js</code>).',
         '<strong>Netflix-Style Isolated Family Profiles:</strong> Multiple family profiles per account with independent points, receipt logs, redemptions, and collectible progress persisted locally.',
         '<strong>WebRTC Camera Receipt Capture:</strong> In-browser camera capture and file upload (<code>R$ 1.00 = 1 point</code>) updating both permanent Collection Points and redeemable Benefit Balance in real time.',
@@ -455,6 +457,10 @@ export const PROJECTS_DATA = [
     isPrivate: false,
     links: {
       github: 'https://github.com/FelipeGardenghiDev/novo-clube-pwa',
+      collaborator: {
+        name: 'Gabriel Selin',
+        url: 'https://github.com/gselin'
+      },
       demo: 'https://projetotcc-cyan.vercel.app'
     }
   },
@@ -771,6 +777,14 @@ export function initProjects() {
           <a href="${project.links.github}" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
             <span>${isEn ? 'View on GitHub' : 'Ver no GitHub'}</span>
+          </a>
+        `;
+      }
+      if (project.links.collaborator) {
+        linksHTML += `
+          <a href="${project.links.collaborator.url}" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            <span>Co-dev: ${project.links.collaborator.name}</span>
           </a>
         `;
       }

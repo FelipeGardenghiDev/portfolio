@@ -56,7 +56,7 @@
 
   /* ── Z-index ── */
   --z-navbar: 100;
-  --z-modal: 200;
+  --z-modal: 2000;
   --z-tooltip: 300;
   --z-skip-link: 400;
 

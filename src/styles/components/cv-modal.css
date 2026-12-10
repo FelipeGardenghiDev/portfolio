@@ -6,8 +6,28 @@
   max-width: 1040px;
   width: 95vw;
   max-height: 92vh;
+  max-height: 92dvh;
   display: flex;
   flex-direction: column;
+}
+
+.cv-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.cv-download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0.48rem 0.9rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1.1;
 }
 
 /* ── CV Profile Switcher Tabs ── */
@@ -72,6 +92,30 @@
   .cv-modal-container {
     width: 96vw;
     max-height: 94vh;
+    max-height: 94dvh;
+  }
+  #cv-modal .modal-header {
+    padding: 0.9rem 1rem;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+  #cv-modal .modal-title-group {
+    flex: 1 1 100%;
+    order: 2;
+  }
+  #cv-modal .modal-title {
+    font-size: 1.08rem;
+    line-height: 1.25;
+  }
+  #cv-modal .cv-header-actions {
+    order: 1;
+    width: 100%;
+    justify-content: space-between;
+  }
+  #cv-modal .modal-close-btn {
+    width: 2.5rem;
+    height: 2.5rem;
   }
   .cv-profile-tabs {
     padding: 0.6rem 0.9rem;

@@ -1058,22 +1058,26 @@
   .tech-brand-group {
     order: 1;
     gap: 8px;
+    flex: 1 1 auto;
+    min-width: 0;
   }
   .tech-brand {
     gap: 8px;
+    min-width: 0;
   }
   .tech-brand-tag {
-    font-size: 0.64rem;
-    letter-spacing: 0.14em;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .tech-nav-right {
     order: 2;
     gap: 6px;
   }
   .tech-nav-cv {
-    height: 32px;
-    padding: 0 10px;
-    font-size: 0.68rem;
+    display: none;
   }
   .tech-lang-flags {
     gap: 3px;
