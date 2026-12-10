@@ -372,6 +372,142 @@ Analista de suporte t&eacute;cnico com <strong>2 anos de experi&ecirc;ncia corpo
 </html>"""
 
 
+def generate_dados_html():
+    return f"""<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>CURRICULO - FELIPE GARDENGHI - ANALISTA E CIENTISTA DE DADOS</title>
+<style>{CSS_STYLES}</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="name">FELIPE GARDENGHI</div>
+  <div class="role">ANALISTA DE DADOS / CIENTISTA DE DADOS | PYTHON, SQL (ORACLE), POWER BI &amp; MACHINE LEARNING</div>
+  <div class="contact-info">
+    Sert&atilde;ozinho, S&atilde;o Paulo | (16) 99373-3667 | <a href="mailto:felipegg.dev@gmail.com">felipegg.dev@gmail.com</a><br>
+    <a href="https://linkedin.com/in/felipegardenghi">linkedin.com/in/felipegardenghi</a> | <a href="https://github.com/felipegardenghidev">github.com/felipegardenghidev</a> | <a href="https://felipegardenghi.com.br/tech">felipegardenghi.com.br/tech</a>
+  </div>
+</div>
+
+<div class="section-title">RESUMO PROFISSIONAL</div>
+<p>
+Graduando em <strong>Bacharelado em Ci&ecirc;ncia de Dados (UNIVESP)</strong> com <strong>2 anos de atua&ccedil;&atilde;o corporativa</strong> em dados, banco de dados relacional e sistemas anal&iacute;ticos na multinacional <strong>Nova Smar S/A</strong>. Experi&ecirc;ncia pr&aacute;tica em modelagem e consultas avan&ccedil;adas em <strong>Oracle Database (PL/SQL, triggers, procedures e otimiza&ccedil;&atilde;o)</strong> integradas ao ERP <strong>TOTVS Protheus</strong>, constru&ccedil;&atilde;o de dashboards gerenciais de controladoria e concilia&ccedil;&atilde;o de invent&aacute;rio corporativo. Desenvolve pipelines de <strong>Machine Learning e An&aacute;lise Preditiva em Python</strong> (Pandas, NumPy, Scikit-Learn, LightGBM, SHAP / Explainable AI), modelos estat&iacute;sticos de detec&ccedil;&atilde;o de anomalias (Z-Score, Monte Carlo) e pain&eacute;is de Business Intelligence com <strong>Power BI Avan&ccedil;ado (DAX / Power Query)</strong> e Streamlit. Bagagem pr&eacute;via de 5 anos em gest&atilde;o orientada a m&eacute;tricas no e-commerce (Mercadol&iacute;der), traduzindo dados t&eacute;cnicos em decis&otilde;es de neg&oacute;cio.
+</p>
+
+<div class="section-title">HABILIDADES T&Eacute;CNICAS</div>
+<div class="skills-list">
+  <p><span class="skills-label">Ci&ecirc;ncia de Dados &amp; ML:</span> Python 3.11, Pandas, NumPy, Scikit-Learn, LightGBM, XGBoost, SHAP (Explainable AI), Feature Engineering, Valida&ccedil;&atilde;o Cruzada, Estat&iacute;stica Aplicada (Z-Score, Simula&ccedil;&atilde;o Monte Carlo), Web Scraping.</p>
+  <p><span class="skills-label">Bancos de Dados &amp; Engenharia:</span> Oracle Database 12c (PL/SQL, Triggers, Procedures, Views, Otimiza&ccedil;&atilde;o &ndash; 82h Alura), PostgreSQL, MySQL, SQL Server, Redis, Integra&ccedil;&atilde;o ERP TOTVS Protheus, ETL e Automa&ccedil;&atilde;o de Rotinas de Dados.</p>
+  <p><span class="skills-label">BI &amp; Visualiza&ccedil;&atilde;o:</span> Power BI Avan&ccedil;ado (DAX, Power Query, Modelagem Star Schema &ndash; 32h SENAI), Streamlit, Dashboards Web Anal&iacute;ticos (PHP/JS, TypeScript, React, TradingView Canvas), Storytelling com Dados.</p>
+  <p><span class="skills-label">Engenharia &amp; Deploy de Modelos:</span> Git &amp; GitHub, Docker &amp; Compose, GitHub Actions (CI/CD), APIs REST (FastAPI, C# .NET 8, Java 21), Testes Automatizados, Linux, Windows, White Belt Six Sigma.</p>
+  <p><span class="skills-label">Idiomas:</span> Portugu&ecirc;s (Nativo), Ingl&ecirc;s (B2 &ndash; Intermedi&aacute;rio Avan&ccedil;ado), Alem&atilde;o (A1 &ndash; B&aacute;sico).</p>
+</div>
+
+<div class="section-title">EXPERI&Ecirc;NCIA PROFISSIONAL</div>
+
+<div class="job">
+  <div class="job-header">Desenvolvedor de Software &amp; Dados (Est&aacute;gio) | Nova Smar S/A | Sert&atilde;ozinho, SP</div>
+  <div class="job-period">12/2024 &ndash; 12/2026 (2 anos completos)</div>
+  <ul>
+    <li>Desenvolveu e implantou em produ&ccedil;&atilde;o dashboard anal&iacute;tico financeiro em intranet (Oracle PL/SQL, PHP OCI8, JavaScript) integrado ao ERP TOTVS Protheus, substituindo planilhas manuais por indicadores em tempo real de fluxo de caixa di&aacute;rio e mensal para a controladoria.</li>
+    <li>Construiu consultas SQL complexas, triggers e procedures PL/SQL em Oracle DB e MySQL para automa&ccedil;&atilde;o de valida&ccedil;&otilde;es, saneamento de base e integridade transacional de dados corporativos.</li>
+    <li>Criou relat&oacute;rios anal&iacute;ticos de contabilidade e concilia&ccedil;&atilde;o de estoque que viabilizaram a conclus&atilde;o do invent&aacute;rio corporativo anual da empresa em tempo recorde em 2025.</li>
+    <li>Atuou no diagn&oacute;stico de inconsist&ecirc;ncias em bancos de dados, levantamento de requisitos anal&iacute;ticos junto &agrave;s &aacute;reas de neg&oacute;cio e documenta&ccedil;&atilde;o t&eacute;cnica de processos.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-header">Assistente de E-commerce | Limiar Games Store | Sert&atilde;ozinho, SP</div>
+  <div class="job-period">09/2024 &ndash; 11/2024</div>
+  <ul>
+    <li>Acompanhou indicadores de convers&atilde;o, precifica&ccedil;&atilde;o e acuracidade de estoque f&iacute;sico integrado em m&uacute;ltiplos marketplaces (Mercado Livre, Shopee e Magalu).</li>
+  </ul>
+</div>
+
+<div class="page-break"></div>
+
+<div class="job">
+  <div class="job-header">Aut&ocirc;nomo em E-commerce | Canivete da Ro&ccedil;a | Sert&atilde;ozinho, SP</div>
+  <div class="job-period">09/2019 &ndash; 08/2024</div>
+  <ul>
+    <li>Conduziu an&aacute;lise de margem, precifica&ccedil;&atilde;o, giro de estoque e retorno sobre investimento (ROAS) em campanhas de tr&aacute;fego pago por 5 anos, alcan&ccedil;ando a qualifica&ccedil;&atilde;o <strong>Mercadol&iacute;der em menos de 1 ano</strong>.</li>
+  </ul>
+</div>
+
+<div class="section-title">PROJETOS DE DADOS, BI &amp; MACHINE LEARNING (GITHUB P&Uacute;BLICO)</div>
+
+<div class="job">
+  <div class="job-header">Im&oacute;veis Pricing ML &ndash; Intelig&ecirc;ncia Imobili&aacute;ria | Python 3.11 &middot; LightGBM &middot; SHAP &middot; Streamlit</div>
+  <ul>
+    <li>Pipeline End-to-End de Ci&ecirc;ncia de Dados cobrindo coleta automatizada (web scraping de +1.100 an&uacute;ncios reais), limpeza, an&aacute;lise explorat&oacute;ria (EDA) e engenharia de atributos espaciais.</li>
+    <li>Treinamento e valida&ccedil;&atilde;o cruzada com <strong>LightGBM atingindo R&sup2; = 0.835</strong>, combinado com explicabilidade de infer&ecirc;ncias em Reais via <strong>SHAP (Explainable AI)</strong> e simulador interativo em Streamlit.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-header">Fraud Detection &amp; Risk Engine | Estat&iacute;stica (Z-Score) &middot; Haversine &middot; Redis Lua &middot; Java 21</div>
+  <ul>
+    <li>Motor determin&iacute;stico e estat&iacute;stico de detec&ccedil;&atilde;o de fraudes em tempo real (<strong>&lt;10ms</strong>) com 7 regras anal&iacute;ticas, incluindo desvio de perfil comportamental via <strong>Z-Score (&ge; 3.0 desvios padr&atilde;o)</strong>, <em>Impossible Travel</em> via f&oacute;rmula de Haversine (&gt;800 km/h) e detec&ccedil;&atilde;o de <em>Smurfing/Structuring</em>.</li>
+    <li>Janela deslizante at&ocirc;mica em Redis ZSET + Lua, 46+ testes automatizados (Testcontainers / PostgreSQL) e 9 ADRs documentando trade-offs estat&iacute;sticos e arquiteturais.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-header">AgroFinance RWA Analytics Dashboard | Simula&ccedil;&atilde;o Monte Carlo &middot; Decimal.js &middot; 138 Testes</div>
+  <ul>
+    <li>Plataforma anal&iacute;tica de risco e cust&oacute;dia para o agroneg&oacute;cio com <strong>simula&ccedil;&atilde;o estoc&aacute;stica de Monte Carlo</strong> executada em Web Worker a 60 FPS e aritm&eacute;tica financeira de precis&atilde;o exata (Decimal.js).</li>
+    <li>Visualiza&ccedil;&atilde;o de s&eacute;ries temporais em TradingView Canvas e cobertura de 130 testes unit&aacute;rios Vitest + 8 su&iacute;tes E2E Playwright.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-header">FinRisk Operations Hub | Cockpit Anal&iacute;tico de Risco &middot; Angular 19 &middot; Web Workers &middot; Docker</div>
+  <ul>
+    <li>Cockpit executivo unificando telemetria de filas de pedidos e scoring de risco em tempo real, com simula&ccedil;&atilde;o Monte Carlo client-side e 24 testes automatizados.</li>
+  </ul>
+</div>
+
+<div class="section-title">FORMA&Ccedil;&Atilde;O ACAD&Ecirc;MICA</div>
+<div class="job">
+  <div class="job-header">Bacharelado em Ci&ecirc;ncia de Dados | UNIVESP &ndash; Universidade Virtual do Estado de S&atilde;o Paulo</div>
+  <div class="job-period">07/2024 &ndash; Previs&atilde;o de Conclus&atilde;o: Junho/2027 (1&ordm; Semestre) | Sert&atilde;ozinho, SP</div>
+  <p>Forma&ccedil;&atilde;o universit&aacute;ria p&uacute;blica com foco em probabilidade e estat&iacute;stica, modelagem de bancos de dados, minera&ccedil;&atilde;o de dados, aprendizado de m&aacute;quina, governan&ccedil;a de dados e projetos integradores aplicados.</p>
+</div>
+
+<div class="section-title">CERTIFICA&Ccedil;&Otilde;ES EM DADOS, BI &amp; ENGENHARIA (+400H CERTIFICADAS)</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6pt; font-size: 8.2pt;">
+  <div>
+    <div class="cert-category">Banco de Dados, SQL &amp; BI</div>
+    <ul>
+      <li>Trilha | Consultas com Oracle Database (82h) &ndash; Alura, 2025</li>
+      <li>Curso | Admin Oracle DB: Seguran&ccedil;a e Otimiza&ccedil;&atilde;o (14h) &ndash; Alura, 2025</li>
+      <li>Curso | Power BI Avan&ccedil;ado (32h) &ndash; SENAI, 2025</li>
+    </ul>
+    <div class="cert-category">Qualidade &amp; Melhoria Cont&iacute;nua</div>
+    <ul>
+      <li>White Belt Six Sigma (2h) &ndash; RL &amp; Associados / UNIVESP, 2026</li>
+      <li>Curso | QA: Plano de Testes e Gest&atilde;o de Bugs (8h) &ndash; Alura, 2025</li>
+      <li>Curso | Equipes &Aacute;geis: Pap&eacute;is e Processos (8h) &ndash; Alura, 2025</li>
+    </ul>
+  </div>
+  <div>
+    <div class="cert-category">Engenharia, APIs &amp; IA</div>
+    <ul>
+      <li>Curso | GitHub Copilot e ChatGPT para Produtividade (8h) &ndash; Alura, 2025</li>
+      <li>Curso | Swagger: Documentando APIs e Integra&ccedil;&otilde;es (8h) &ndash; Alura, 2025</li>
+      <li>Curso | Entrega Cont&iacute;nua e CI/CD (8h) &ndash; Alura, 2025</li>
+      <li>Curso | Git e GitHub: Controle de Vers&atilde;o (8h) &ndash; Alura, 2025</li>
+      <li>Trilha | PHP Web &amp; Desenvolvimento Front-end (112h) &ndash; Alura, 2025</li>
+    </ul>
+  </div>
+</div>
+
+</body>
+</html>"""
+
+
 def find_browser_cmd():
     import shutil
     # 1. Windows paths
@@ -441,33 +577,43 @@ def render_pdf(html_content, output_pdf):
 
 
 if __name__ == '__main__':
+    from PIL import Image
+
     dev_pdf = os.path.join(BASE_DIR, 'CURRICULO - FELIPE GARDENGHI - DESENVOLVEDOR.pdf')
+    dados_pdf = os.path.join(BASE_DIR, 'CURRICULO - FELIPE GARDENGHI - DADOS.pdf')
     suporte_pdf = os.path.join(BASE_DIR, 'CURRICULO - FELIPE GARDENGHI - SUPORTE TÉCNICO.pdf')
 
     doc_dev = render_pdf(generate_dev_html(), dev_pdf)
+    doc_dados = render_pdf(generate_dados_html(), dados_pdf)
     doc_suporte = render_pdf(generate_suporte_html(), suporte_pdf)
 
-    # Render pages to PNG to inspect visually
-    if doc_dev:
-        for i, p in enumerate(doc_dev):
-            p.get_pixmap(dpi=150).save(os.path.join(BASE_DIR, f'new_dev_page_{i+1}.png'))
-    else:
-        prefix_dev = os.path.join(BASE_DIR, 'new_dev_page')
-        subprocess.run(["pdftoppm", "-png", "-r", "150", dev_pdf, prefix_dev], check=False)
+    resume_pub = os.path.join(BASE_DIR, 'public', 'resume')
+    os.makedirs(resume_pub, exist_ok=True)
 
-    if doc_suporte:
-        for i, p in enumerate(doc_suporte):
-            p.get_pixmap(dpi=150).save(os.path.join(BASE_DIR, f'new_suporte_page_{i+1}.png'))
-    else:
-        prefix_sup = os.path.join(BASE_DIR, 'new_suporte_page')
-        subprocess.run(["pdftoppm", "-png", "-r", "150", suporte_pdf, prefix_sup], check=False)
+    def export_preview_pages(doc, pdf_path, root_prefix, pub_prefix):
+        if doc:
+            for i, p in enumerate(doc):
+                png_root = os.path.join(BASE_DIR, f'{root_prefix}-{i+1}.png')
+                png_pub = os.path.join(resume_pub, f'{pub_prefix}-{i+1}.png')
+                webp_pub = os.path.join(resume_pub, f'{pub_prefix}-{i+1}.webp')
+                pix = p.get_pixmap(dpi=150)
+                pix.save(png_root)
+                pix.save(png_pub)
+                with Image.open(png_pub) as im:
+                    im.convert('RGB').save(webp_pub, format='WEBP', quality=88, method=6)
+        else:
+            subprocess.run(["pdftoppm", "-png", "-r", "150", pdf_path, os.path.join(BASE_DIR, root_prefix)], check=False)
+
+    export_preview_pages(doc_dev, dev_pdf, 'new_dev_page', 'page')
+    export_preview_pages(doc_dados, dados_pdf, 'new_dados_page', 'dados-page')
+    export_preview_pages(doc_suporte, suporte_pdf, 'new_suporte_page', 'suporte-page')
 
     # Synchronize all developer CV copies in the repository
     dev_bytes = open(dev_pdf, 'rb').read()
     destinations = [
         os.path.join(BASE_DIR, 'felipe-gardenghi-cv.pdf'),
         os.path.join(BASE_DIR, 'public', 'felipe-gardenghi-cv.pdf'),
-        os.path.join(BASE_DIR, 'public', 'resume', 'felipe-gardenghi-cv.pdf'),
+        os.path.join(resume_pub, 'felipe-gardenghi-cv.pdf'),
         os.path.join(BASE_DIR, 'resume', 'felipe-gardenghi-cv.pdf'),
     ]
     for dest in destinations:
@@ -476,9 +622,14 @@ if __name__ == '__main__':
             f.write(dev_bytes)
         print(f"Synced -> {dest}")
 
+    dados_bytes = open(dados_pdf, 'rb').read()
+    dados_dest = os.path.join(resume_pub, 'felipe-gardenghi-dados.pdf')
+    with open(dados_dest, 'wb') as f:
+        f.write(dados_bytes)
+    print(f"Synced -> {dados_dest}")
+
     suporte_bytes = open(suporte_pdf, 'rb').read()
-    suporte_dest = os.path.join(BASE_DIR, 'public', 'resume', 'felipe-gardenghi-suporte.pdf')
-    os.makedirs(os.path.dirname(suporte_dest), exist_ok=True)
+    suporte_dest = os.path.join(resume_pub, 'felipe-gardenghi-suporte.pdf')
     with open(suporte_dest, 'wb') as f:
         f.write(suporte_bytes)
     print(f"Synced -> {suporte_dest}")

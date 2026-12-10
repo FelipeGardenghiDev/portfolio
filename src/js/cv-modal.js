@@ -1,15 +1,17 @@
 /**
  * CV Previewer Modal Controller
  * Features:
- * - Profile Switcher: Developer (Full-Stack/Backend) vs Systems Support & Operations (N2/ERP)
+ * - Profile Switcher: Developer (Backend/Full-Stack) vs Data Analyst/Scientist vs IT Support (N2/ERP)
  * - Modern WebP image rendering with PNG fallback
  * - Complete keyboard focus trapping (A11y)
  * - Bilingual PT/EN synchronization
  */
 import { getLang } from './i18n.js';
 
+const VALID_PROFILES = ['dev', 'dados', 'suporte'];
+
 let lastActiveElement = null;
-let currentProfile = 'dev'; // 'dev' | 'suporte'
+let currentProfile = 'dev'; // 'dev' | 'dados' | 'suporte'
 let activeOpenCvModalFn = null;
 
 export function openCvModal(profile = 'dev') {
@@ -43,7 +45,7 @@ export function initCvModal() {
   }
 
   activeOpenCvModalFn = (profile = 'dev') => {
-    if (profile && (profile === 'dev' || profile === 'suporte')) {
+    if (profile && VALID_PROFILES.includes(profile)) {
       currentProfile = profile;
       profileTabButtons.forEach((b) => {
         const isActive = b.getAttribute('data-cv-profile') === profile;
@@ -65,11 +67,11 @@ export function initCvModal() {
     closeBtn.addEventListener('click', closeModal);
   }
 
-  // Handle profile switching tabs (Dev vs Suporte)
+  // Handle profile switching tabs (Dev vs Dados vs Suporte)
   profileTabButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const targetProfile = btn.getAttribute('data-cv-profile');
-      if (targetProfile && (targetProfile === 'dev' || targetProfile === 'suporte')) {
+      if (targetProfile && VALID_PROFILES.includes(targetProfile)) {
         currentProfile = targetProfile;
         profileTabButtons.forEach((b) => {
           b.classList.remove('cv-tab-btn--active');
@@ -122,9 +124,79 @@ export function updateModalLang() {
   updateModalView();
 }
 
+const PROFILE_META = {
+  dev: {
+    title: {
+      pt: 'Currículo Profissional — Felipe Gardenghi (Desenvolvedor)',
+      en: 'Curriculum Vitae — Felipe Gardenghi (Developer)',
+    },
+    badge: {
+      pt: '2 Páginas Verificadas · Backend & Full-Stack',
+      en: '2-Page Verified PDF · Backend & Full-Stack',
+    },
+    subtitle: {
+      pt: 'DESENVOLVEDOR BACKEND / FULL-STACK | ENGENHARIA DE SOFTWARE, CIÊNCIA DE DADOS & IA',
+      en: 'BACKEND / FULL-STACK DEVELOPER | SOFTWARE ENGINEERING, DATA SCIENCE & AI',
+    },
+    pdfHref: '/resume/felipe-gardenghi-cv.pdf',
+    pdfDownload: 'felipe-gardenghi-cv.pdf',
+    p1Webp: '/resume/page-1.webp',
+    p1Png: '/resume/page-1.png',
+    p2Webp: '/resume/page-2.webp',
+    p2Png: '/resume/page-2.png',
+    altPt: 'Currículo de Desenvolvedor de Felipe Gardenghi',
+    altEn: "Felipe Gardenghi's Developer CV",
+  },
+  dados: {
+    title: {
+      pt: 'Currículo Profissional — Felipe Gardenghi (Dados & ML)',
+      en: 'Curriculum Vitae — Felipe Gardenghi (Data & ML)',
+    },
+    badge: {
+      pt: '2 Páginas Verificadas · Analista & Cientista de Dados',
+      en: '2-Page Verified PDF · Data Analyst & Scientist',
+    },
+    subtitle: {
+      pt: 'ANALISTA / CIENTISTA DE DADOS | PYTHON, SQL (ORACLE), POWER BI & MACHINE LEARNING',
+      en: 'DATA ANALYST / DATA SCIENTIST | PYTHON, SQL (ORACLE), POWER BI & MACHINE LEARNING',
+    },
+    pdfHref: '/resume/felipe-gardenghi-dados.pdf',
+    pdfDownload: 'felipe-gardenghi-dados.pdf',
+    p1Webp: '/resume/dados-page-1.webp',
+    p1Png: '/resume/dados-page-1.png',
+    p2Webp: '/resume/dados-page-2.webp',
+    p2Png: '/resume/dados-page-2.png',
+    altPt: 'Currículo de Analista e Cientista de Dados de Felipe Gardenghi',
+    altEn: "Felipe Gardenghi's Data Analyst & Scientist CV",
+  },
+  suporte: {
+    title: {
+      pt: 'Currículo Profissional — Felipe Gardenghi (Suporte N2 / TI)',
+      en: 'Curriculum Vitae — Felipe Gardenghi (IT Operations)',
+    },
+    badge: {
+      pt: '2 Páginas Verificadas · Suporte N2 & Sustentação ERP',
+      en: '2-Page Verified PDF · Systems Support & ERP',
+    },
+    subtitle: {
+      pt: 'ANALISTA DE SUPORTE TÉCNICO & SUSTENTAÇÃO DE SISTEMAS (TI / N2) | TOTVS PROTHEUS & ORACLE',
+      en: 'TECHNICAL SUPPORT ANALYST & SYSTEMS OPERATIONS (IT / L2) | TOTVS PROTHEUS & ORACLE DB',
+    },
+    pdfHref: '/resume/felipe-gardenghi-suporte.pdf',
+    pdfDownload: 'felipe-gardenghi-suporte-n2.pdf',
+    p1Webp: '/resume/suporte-page-1.webp',
+    p1Png: '/resume/suporte-page-1.png',
+    p2Webp: '/resume/suporte-page-2.webp',
+    p2Png: '/resume/suporte-page-2.png',
+    altPt: 'Currículo de Suporte Técnico de Felipe Gardenghi',
+    altEn: "Felipe Gardenghi's IT Support CV",
+  },
+};
+
 function updateModalView() {
   const isEn = getLang() === 'en';
-  const isDev = currentProfile === 'dev';
+  const langKey = isEn ? 'en' : 'pt';
+  const meta = PROFILE_META[currentProfile] || PROFILE_META.dev;
 
   const title = document.getElementById('cv-modal-title');
   const badge = document.getElementById('cv-modal-badge');
@@ -134,6 +206,7 @@ function updateModalView() {
   const subtitle = document.querySelector('#cv-modal .modal-title-group .text-muted');
 
   const tabDev = document.getElementById('cv-tab-dev');
+  const tabDados = document.getElementById('cv-tab-dados');
   const tabSuporte = document.getElementById('cv-tab-suporte');
 
   const page1Webp = document.getElementById('cv-page-1-webp');
@@ -150,6 +223,11 @@ function updateModalView() {
       ? '🚀 Backend / Full-Stack Engineer'
       : '🚀 Desenvolvedor Backend / Full-Stack';
   }
+  if (tabDados) {
+    tabDados.textContent = isEn
+      ? '📊 Data Analyst / Data Scientist'
+      : '📊 Analista / Cientista de Dados';
+  }
   if (tabSuporte) {
     tabSuporte.textContent = isEn
       ? '🛠️ IT Technical Support & Systems Operations (L2)'
@@ -157,45 +235,14 @@ function updateModalView() {
   }
 
   // 2. Titles, Badges & Subtitles
-  if (title) {
-    title.textContent = isEn
-      ? (isDev ? 'Curriculum Vitae — Felipe Gardenghi (Developer)' : 'Curriculum Vitae — Felipe Gardenghi (IT Operations)')
-      : (isDev ? 'Currículo Profissional — Felipe Gardenghi (Desenvolvedor)' : 'Currículo Profissional — Felipe Gardenghi (Suporte N2 / TI)');
-  }
-
-  if (badge) {
-    if (isDev) {
-      badge.textContent = isEn
-        ? '2-Page Verified PDF · Backend & Full-Stack'
-        : '2 Páginas Verificadas · Backend & Full-Stack';
-    } else {
-      badge.textContent = isEn
-        ? '2-Page Verified PDF · Systems Support & ERP'
-        : '2 Páginas Verificadas · Suporte N2 & Sustentação ERP';
-    }
-  }
-
-  if (subtitle) {
-    if (isDev) {
-      subtitle.textContent = isEn
-        ? 'BACKEND / FULL-STACK DEVELOPER | SOFTWARE ENGINEERING, DATA SCIENCE & AI'
-        : 'DESENVOLVEDOR BACKEND / FULL-STACK | ENGENHARIA DE SOFTWARE, CIÊNCIA DE DADOS & IA';
-    } else {
-      subtitle.textContent = isEn
-        ? 'TECHNICAL SUPPORT ANALYST & SYSTEMS OPERATIONS (IT / L2) | TOTVS PROTHEUS & ORACLE DB'
-        : 'ANALISTA DE SUPORTE TÉCNICO & SUSTENTAÇÃO DE SISTEMAS (TI / N2) | TOTVS PROTHEUS & ORACLE';
-    }
-  }
+  if (title) title.textContent = meta.title[langKey];
+  if (badge) badge.textContent = meta.badge[langKey];
+  if (subtitle) subtitle.textContent = meta.subtitle[langKey];
 
   // 3. Download link destination & filename
   if (downloadLink) {
-    if (isDev) {
-      downloadLink.setAttribute('href', '/resume/felipe-gardenghi-cv.pdf');
-      downloadLink.setAttribute('download', 'felipe-gardenghi-cv.pdf');
-    } else {
-      downloadLink.setAttribute('href', '/resume/felipe-gardenghi-suporte.pdf');
-      downloadLink.setAttribute('download', 'felipe-gardenghi-suporte-n2.pdf');
-    }
+    downloadLink.setAttribute('href', meta.pdfHref);
+    downloadLink.setAttribute('download', meta.pdfDownload);
   }
 
   if (downloadText) {
@@ -218,27 +265,14 @@ function updateModalView() {
       : '// PÁGINA 2 — PROJETOS, FORMAÇÃO & CURSOS';
   }
 
-  if (isDev) {
-    if (page1Webp) page1Webp.setAttribute('srcset', '/resume/page-1.webp');
-    if (page1Img) {
-      page1Img.setAttribute('src', '/resume/page-1.png');
-      page1Img.setAttribute('alt', isEn ? "Page 1 of Felipe Gardenghi's Developer CV" : 'Página 1 do Currículo de Desenvolvedor de Felipe Gardenghi');
-    }
-    if (page2Webp) page2Webp.setAttribute('srcset', '/resume/page-2.webp');
-    if (page2Img) {
-      page2Img.setAttribute('src', '/resume/page-2.png');
-      page2Img.setAttribute('alt', isEn ? "Page 2 of Felipe Gardenghi's Developer CV" : 'Página 2 do Currículo de Desenvolvedor de Felipe Gardenghi');
-    }
-  } else {
-    if (page1Webp) page1Webp.setAttribute('srcset', '/resume/suporte-page-1.webp');
-    if (page1Img) {
-      page1Img.setAttribute('src', '/resume/suporte-page-1.png');
-      page1Img.setAttribute('alt', isEn ? "Page 1 of Felipe Gardenghi's IT Support CV" : 'Página 1 do Currículo de Suporte Técnico de Felipe Gardenghi');
-    }
-    if (page2Webp) page2Webp.setAttribute('srcset', '/resume/suporte-page-2.webp');
-    if (page2Img) {
-      page2Img.setAttribute('src', '/resume/suporte-page-2.png');
-      page2Img.setAttribute('alt', isEn ? "Page 2 of Felipe Gardenghi's IT Support CV" : 'Página 2 do Currículo de Suporte Técnico de Felipe Gardenghi');
-    }
+  if (page1Webp) page1Webp.setAttribute('srcset', meta.p1Webp);
+  if (page1Img) {
+    page1Img.setAttribute('src', meta.p1Png);
+    page1Img.setAttribute('alt', isEn ? `Page 1 of ${meta.altEn}` : `Página 1 do ${meta.altPt}`);
+  }
+  if (page2Webp) page2Webp.setAttribute('srcset', meta.p2Webp);
+  if (page2Img) {
+    page2Img.setAttribute('src', meta.p2Png);
+    page2Img.setAttribute('alt', isEn ? `Page 2 of ${meta.altEn}` : `Página 2 do ${meta.altPt}`);
   }
 }

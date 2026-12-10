@@ -410,52 +410,52 @@ export const PROJECTS_DATA = [
     }
   },
   {
-    id: 'sertaozinho-digital',
-    featured: false,
+    id: 'novo-clube-pwa',
+    featured: true,
     title: {
-      pt: 'Sertãozinho Digital',
-      en: 'Sertãozinho Digital Civic Portal'
+      pt: 'Novo Clube — Novo Shopping Ribeirão Preto (PWA)',
+      en: 'Novo Clube — Novo Shopping Loyalty PWA'
     },
     subtitle: {
-      pt: 'Portal Cívico Municipal, Rotas GPS & PWA Android Nativo',
-      en: 'Municipal Civic Portal, GPS Routes & Native Android PWA'
+      pt: 'PWA de Fidelidade Gamificado, Perfis Familiares & Câmera WebRTC (TCC Publicidade)',
+      en: 'Gamified Loyalty PWA, Family Profiles & WebRTC Receipt Capture'
     },
     badge: {
-      pt: 'CIVIC TECH / REACT 19 & CAPACITOR 8',
-      en: 'CIVIC TECH / REACT 19 & CAPACITOR 8'
+      pt: 'PWA / ZERO-DEPENDENCY ES6+ & WEBRTC',
+      en: 'PWA / ZERO-DEPENDENCY ES6+ & WEBRTC'
     },
     type: {
-      pt: 'React 19 · TypeScript · Capacitor 8 (Android Nativo) · Leaflet GPS · Web Scraping · GitHub Actions CI/CD',
-      en: 'React 19 · TypeScript · Capacitor 8 (Native Android) · Leaflet GPS · Web Scraping · GitHub Actions CI/CD'
+      pt: 'Progressive Web App · Vanilla JS (ES6+) · Service Worker · WebRTC Camera · Design System Responsivo · Vercel',
+      en: 'Progressive Web App · Vanilla JS (ES6+) · Service Worker · WebRTC Camera · Responsive Design System · Vercel'
     },
     shortDescription: {
-      pt: 'Portal cívico municipal e aplicativo PWA/Android nativo para centralização de serviços públicos de Sertãozinho/SP. Web scraping dinâmico para ofertas de emprego do PAT e editais, mapa interativo geolocalizado com rotas GPS (UPAs, UBSs e Ecopontos), canal cidadão colaborativo e esteira de CI/CD no GitHub Actions com compilação de APK nativo.',
-      en: 'Municipal civic portal and native Android PWA unifying public services in Sertãozinho/SP. Dynamic web scraping for public jobs and municipal tenders, interactive map with turn-by-turn GPS routes to hospitals and recycling points, citizen feedback, and automated GitHub Actions CI/CD building native APKs.'
+      pt: 'Progressive Web App funcional desenvolvido em parceria para projeto experimental (TCC de Publicidade e Propaganda) de reposicionamento do Novo Shopping Ribeirão Preto. Arquitetura zero-dependency em HTML5, CSS3 e JS ES6+, perfis familiares estilo Netflix, captura de notas fiscais via câmera WebRTC, motor duplo de pontuação gamificada e suporte offline.',
+      en: 'Production Progressive Web App co-developed for Novo Shopping Ribeirão Preto’s Advertising capstone repositioning project. Zero-dependency HTML5/CSS3/ES6+ architecture featuring Netflix-style family profile isolation, WebRTC camera receipt scanning, dual gamified loyalty point engines, and offline Service Worker caching.'
     },
     fullProblem: {
-      pt: 'Cidadãos e comerciantes do município de Sertãozinho enfrentavam dispersão e lentidão no acesso a serviços públicos essenciais (vagas de emprego no PAT, rotas para descarte em ecopontos, unidades de pronto atendimento de saúde e notícias oficiais), distribuídos em portais desatualizados sem aplicativo unificado ou mapa interativo offline-first.',
-      en: 'Citizens and local business owners faced fragmented, outdated access to essential municipal public services (job openings, sustainable waste disposal sites, emergency healthcare units, and announcements) without a unified mobile app.'
+      pt: 'Um grupo concluinte de Publicidade e Propaganda precisava tirar do papel um protótipo navegável e instalável de clube de fidelidade gamificado para o Novo Shopping Ribeirão Preto — capaz de rodar sem falhas em celulares, tablets/totens presenciais e desktop durante a banca de apresentação, simulando login familiar, leitura de notas fiscais e resgate de benefícios.',
+      en: 'An Advertising capstone team needed a production-grade, installable loyalty web app prototype for Novo Shopping Ribeirão Preto that could run reliably across smartphones, physical kiosk tablets, and desktops during their live thesis defense, supporting multi-profile families, receipt capture, and reward redemption.'
     },
     fullSolution: {
       pt: [
-        '<strong>Interface Cívica Reativa & PWA Nativo:</strong> Desenvolvida em React 19, TypeScript e Tailwind CSS v4, empacotada com Capacitor 8 para Android nativo e PWA instalável com suporte offline.',
-        '<strong>Web Scraping Dinâmico & Atualização Diária:</strong> Automação diária via GitHub Actions que coleta e atualiza oportunidades de emprego do PAT e comunicados da prefeitura com zero intervenção manual.',
-        '<strong>Mapa Interativo com Rotas GPS:</strong> Integração com Leaflet e OpenStreetMap mapeando serviços de emergência (UPAs, Bombeiros, SAMU) e pontos de descarte sustentável (Ecopontos) com cálculo de rota direta via GPS do dispositivo.',
-        '<strong>Esteira CI/CD Automatizada:</strong> Pipeline completo no GitHub Actions executando linters, testes automatizados e compilação de APK Android release via Gradle.'
+        '<strong>Arquitetura PWA Zero-Dependency & Offline-First:</strong> Construído em HTML5, CSS3 e JavaScript ES6+ puro com <code>manifest.webmanifest</code> e Service Worker (<code>sw.js</code>) usando estratégia Network-First e cache offline.',
+        '<strong>Perfis Familiares Isolados (Estilo Netflix):</strong> Suporte a múltiplos perfis sob a mesma conta de e-mail, mantendo pontuação, histórico de notas fiscais, resgates e coleção de Astros isolados por perfil em <code>localStorage</code>.',
+        '<strong>Fluxo de Notas Fiscais via Câmera WebRTC:</strong> Captura direta pela câmera do dispositivo ou upload (<code>R$ 1,00 = 1 ponto</code>), alimentando simultaneamente <em>Pontos de Coleção</em> (acumulativos) e <em>Saldo de Benefícios</em> (resgatável).',
+        '<strong>Design System Multi-Tela (Mobile, Totem & Desktop):</strong> 5 fluxos completos (Início, Como Funciona, Benefícios com busca/filtro instantâneo, Coleção dos 4 Astros e Painel de Perfil com KPIs) publicados em produção na Vercel.'
       ],
       en: [
-        '<strong>Reactive Civic UI & Native PWA:</strong> Engineered with React 19, TypeScript, and Tailwind v4, wrapped with Capacitor 8 for Android and offline PWA capabilities.',
-        '<strong>Automated Daily Web Scraping:</strong> Daily GitHub Actions workflow that collects and synchronizes municipal job listings and official bulletins with zero manual intervention.',
-        '<strong>Interactive Map with GPS Routes:</strong> Leaflet and OpenStreetMap integration routing citizens directly to 24/7 emergency clinics, fire stations, and eco-disposal points.',
-        '<strong>CI/CD Pipeline:</strong> GitHub Actions pipeline running linting, unit tests, and compiling native Android release APKs with Gradle.'
+        '<strong>Zero-Dependency Offline-First PWA:</strong> Engineered in pure HTML5, CSS3, and ES6+ JavaScript with <code>manifest.webmanifest</code> and a Network-First caching Service Worker (<code>sw.js</code>).',
+        '<strong>Netflix-Style Isolated Family Profiles:</strong> Multiple family profiles per account with independent points, receipt logs, redemptions, and collectible progress persisted locally.',
+        '<strong>WebRTC Camera Receipt Capture:</strong> In-browser camera capture and file upload (<code>R$ 1.00 = 1 point</code>) updating both permanent Collection Points and redeemable Benefit Balance in real time.',
+        '<strong>Multi-Device Design System (Mobile, Kiosk & Desktop):</strong> Five complete responsive flows including instant catalog filtering, collectible tracking, and KPI profile dashboard deployed on Vercel.'
       ]
     },
-    tags: ['React 19', 'TypeScript', 'Capacitor 8', 'Android', 'Leaflet', 'OpenStreetMap', 'Web Scraping', 'Tailwind CSS v4', 'GitHub Actions', 'CI/CD'],
+    tags: ['PWA', 'JavaScript ES6+', 'Service Worker', 'WebRTC Camera', 'CSS3 Design System', 'Offline-First', 'Gamification', 'Vercel'],
     isProprietary: false,
     isPrivate: false,
     links: {
-      github: 'https://github.com/FelipeGardenghiDev/sertaozinho-digital',
-      demo: null
+      github: 'https://github.com/FelipeGardenghiDev/novo-clube-pwa',
+      demo: 'https://projetotcc-cyan.vercel.app'
     }
   },
   {

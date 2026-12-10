@@ -33,20 +33,26 @@ console.log('\n🔍 Running Portfolio Integrity & A11y Verification...\n');
 // ── 1. Check Public Assets ──
 console.log('📦 1. Verifying Public Production Assets...');
 
-test('Curriculum Vitae PDFs exist (Dev & Support)', () => {
+test('Curriculum Vitae PDFs exist (Dev, Data & Support)', () => {
   const devPdf = path.join(rootDir, 'public/resume/felipe-gardenghi-cv.pdf');
+  const dadosPdf = path.join(rootDir, 'public/resume/felipe-gardenghi-dados.pdf');
   const suportePdf = path.join(rootDir, 'public/resume/felipe-gardenghi-suporte.pdf');
   assert(fs.existsSync(devPdf), 'Dev CV PDF missing');
+  assert(fs.existsSync(dadosPdf), 'Data CV PDF missing');
   assert(fs.existsSync(suportePdf), 'Support CV PDF missing');
 });
 
 test('Curriculum Vitae WebP preview images exist with high quality', () => {
   const p1 = path.join(rootDir, 'public/resume/page-1.webp');
   const p2 = path.join(rootDir, 'public/resume/page-2.webp');
+  const dp1 = path.join(rootDir, 'public/resume/dados-page-1.webp');
+  const dp2 = path.join(rootDir, 'public/resume/dados-page-2.webp');
   const sp1 = path.join(rootDir, 'public/resume/suporte-page-1.webp');
   const sp2 = path.join(rootDir, 'public/resume/suporte-page-2.webp');
   assert(fs.existsSync(p1) && fs.statSync(p1).size > 50000, 'page-1.webp invalid');
   assert(fs.existsSync(p2) && fs.statSync(p2).size > 50000, 'page-2.webp invalid');
+  assert(fs.existsSync(dp1) && fs.statSync(dp1).size > 50000, 'dados-page-1.webp invalid');
+  assert(fs.existsSync(dp2) && fs.statSync(dp2).size > 50000, 'dados-page-2.webp invalid');
   assert(fs.existsSync(sp1) && fs.statSync(sp1).size > 50000, 'suporte-page-1.webp invalid');
   assert(fs.existsSync(sp2) && fs.statSync(sp2).size > 50000, 'suporte-page-2.webp invalid');
 });
