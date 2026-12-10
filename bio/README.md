@@ -40,6 +40,7 @@ O workflow `.github/workflows/sync-bio-stats.yml` roda **de hora em hora** (`0 *
   - `TIKTOK_CLIENT_KEY`
   - `TIKTOK_CLIENT_SECRET`
   - `TIKTOK_REFRESH_TOKEN`
+  - `GH_SECRETS_PAT` *(opcional, recomendado — Fine-grained Personal Access Token com permissão `Secrets: Read and write` apenas neste repositório, para atualizar `TIKTOK_REFRESH_TOKEN` automaticamente quando o TikTok rotacionar o token)*
 - **Instagram (seguidores via Graph API — conta Criador/Profissional vinculada a Página)**:
   - `IG_USER_ID`
   - `IG_ACCESS_TOKEN`

@@ -263,6 +263,18 @@ async function fetchTikTok(username, previous) {
       throw new Error(tokenData.error_description || tokenData.error || 'TikTok access_token missing');
     }
 
+    // Detect refresh token rotation (TikTok may issue a new refresh_token and invalidate the old one)
+    const rotatedToken = tokenData.refresh_token;
+    if (rotatedToken && rotatedToken !== refreshToken) {
+      const targetFile = process.env.TIKTOK_ROTATED_TOKEN_FILE;
+      if (targetFile) {
+        fs.writeFileSync(targetFile, rotatedToken, { encoding: 'utf-8', mode: 0o600 });
+        console.log('🔄 TikTok issued a rotated refresh_token (queued for secret update)');
+      } else {
+        console.warn('⚠ TikTok issued a rotated refresh_token, but TIKTOK_ROTATED_TOKEN_FILE is not set');
+      }
+    }
+
     // 2. Fetch user stats (requires user.info.basic + user.info.stats)
     const userRes = await fetch(
       'https://open.tiktokapis.com/v2/user/info/?fields=display_name,follower_count,likes_count,video_count',
