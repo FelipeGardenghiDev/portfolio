@@ -32,27 +32,40 @@ jobs:
           TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_REFRESHED_TOKEN_FILE: ${{ runner.temp }}/ig_access_token.txt
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
           TIKTOK_ROTATED_TOKEN_FILE: ${{ runner.temp }}/tiktok_refresh_token.txt
         run: node scripts/sync-social-stats.mjs
 
-      - name: Auto-update TIKTOK_REFRESH_TOKEN if rotated
+      - name: Auto-update rotated tokens in GitHub Secrets
         env:
           GH_TOKEN: ${{ secrets.GH_SECRETS_PAT }}
-          ROTATED_FILE: ${{ runner.temp }}/tiktok_refresh_token.txt
+          TIKTOK_FILE: ${{ runner.temp }}/tiktok_refresh_token.txt
+          IG_FILE: ${{ runner.temp }}/ig_access_token.txt
         run: |
-          if [ -f "$ROTATED_FILE" ]; then
-            NEW_TOKEN="$(cat "$ROTATED_FILE")"
+          if [ -f "$TIKTOK_FILE" ]; then
+            NEW_TOKEN="$(cat "$TIKTOK_FILE")"
             echo "::add-mask::$NEW_TOKEN"
             if [ -n "$GH_TOKEN" ]; then
               printf '%s' "$NEW_TOKEN" | gh secret set TIKTOK_REFRESH_TOKEN --repo "${{ github.repository }}"
               echo "✅ Updated GitHub Secret TIKTOK_REFRESH_TOKEN automatically."
             else
-              echo "⚠ TikTok rotated refresh_token, but GH_SECRETS_PAT secret is not configured. Configure GH_SECRETS_PAT (Fine-grained PAT with Secrets: Read and write) to enable auto-rotation."
+              echo "⚠ TikTok rotated refresh_token, but GH_SECRETS_PAT is not configured."
             fi
-            rm -f "$ROTATED_FILE"
+            rm -f "$TIKTOK_FILE"
+          fi
+          if [ -f "$IG_FILE" ]; then
+            NEW_IG_TOKEN="$(cat "$IG_FILE")"
+            echo "::add-mask::$NEW_IG_TOKEN"
+            if [ -n "$GH_TOKEN" ]; then
+              printf '%s' "$NEW_IG_TOKEN" | gh secret set IG_ACCESS_TOKEN --repo "${{ github.repository }}"
+              echo "✅ Updated GitHub Secret IG_ACCESS_TOKEN automatically."
+            else
+              echo "⚠ Instagram refreshed access_token, but GH_SECRETS_PAT is not configured."
+            fi
+            rm -f "$IG_FILE"
           fi
 
       - name: Commit updated stats if changed

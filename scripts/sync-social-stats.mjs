@@ -168,30 +168,82 @@ async function fetchInstagram(username, previous) {
   const igUserId = process.env.IG_USER_ID;
   const igAccessToken = process.env.IG_ACCESS_TOKEN;
 
-  if (!igUserId || !igAccessToken) {
-    console.log('ℹ Instagram sync skipped (IG_USER_ID / IG_ACCESS_TOKEN not configured)');
+  if (!igAccessToken) {
+    console.log('ℹ Instagram sync skipped (IG_ACCESS_TOKEN not configured)');
     return previous;
   }
 
+  // Instagram API with Instagram Login tokens typically start with "IG" (e.g. IGAA / IGQV)
+  // and work directly on graph.instagram.com/v21.0/me without requiring a Facebook Page or IG_USER_ID.
+  const useInstagramLoginApi = !igUserId || igAccessToken.startsWith('IG');
+
   try {
-    const url = new URL(`https://graph.facebook.com/v21.0/${encodeURIComponent(igUserId)}`);
+    let activeToken = igAccessToken;
+    let tokenRefreshedAt = previous?.tokenRefreshedAt || null;
+
+    // Auto-refresh Instagram Login 60-day token every 15 days (must be >=24h old and <60d old)
+    if (useInstagramLoginApi) {
+      const nowMs = Date.now();
+      const lastRefreshMs = tokenRefreshedAt ? Date.parse(tokenRefreshedAt) : NaN;
+      const daysSinceRefresh = Number.isFinite(lastRefreshMs)
+        ? (nowMs - lastRefreshMs) / (1000 * 60 * 60 * 24)
+        : 0;
+
+      if (!tokenRefreshedAt) {
+        tokenRefreshedAt = new Date(nowMs).toISOString();
+      } else if (daysSinceRefresh >= 15) {
+        try {
+          const refreshUrl = new URL('https://graph.instagram.com/refresh_access_token');
+          refreshUrl.searchParams.set('grant_type', 'ig_refresh_token');
+          refreshUrl.searchParams.set('access_token', igAccessToken);
+
+          const refreshRes = await fetch(refreshUrl);
+          if (refreshRes.ok) {
+            const refreshData = await refreshRes.json();
+            if (refreshData.access_token) {
+              activeToken = refreshData.access_token;
+              tokenRefreshedAt = new Date(nowMs).toISOString();
+              const targetFile = process.env.IG_REFRESHED_TOKEN_FILE;
+              if (targetFile) {
+                fs.writeFileSync(targetFile, activeToken, { encoding: 'utf-8', mode: 0o600 });
+                console.log('🔄 Instagram 60-day token refreshed (queued for secret update)');
+              }
+            }
+          } else {
+            console.warn(`⚠ Instagram token refresh skipped (HTTP ${refreshRes.status})`);
+          }
+        } catch (refreshErr) {
+          console.warn(`⚠ Instagram token refresh error: ${refreshErr.message}`);
+        }
+      }
+    }
+
+    const endpoint = useInstagramLoginApi
+      ? 'https://graph.instagram.com/v21.0/me'
+      : `https://graph.facebook.com/v21.0/${encodeURIComponent(igUserId)}`;
+
+    const url = new URL(endpoint);
     url.searchParams.set('fields', 'username,followers_count,media_count');
-    url.searchParams.set('access_token', igAccessToken);
+    url.searchParams.set('access_token', activeToken);
 
     const res = await fetch(url);
-    if (!res.ok) throw new Error(`Instagram Graph HTTP ${res.status}`);
+    if (!res.ok) {
+      const errText = await res.text().catch(() => '');
+      throw new Error(`Instagram API HTTP ${res.status}${errText ? `: ${errText.slice(0, 140)}` : ''}`);
+    }
     const data = await res.json();
 
     if (typeof data.followers_count !== 'number') {
-      throw new Error('followers_count missing from Instagram Graph response');
+      throw new Error('followers_count missing from Instagram API response');
     }
 
-    console.log(`✓ Instagram (${data.username || username}): ${data.followers_count} followers`);
+    console.log(`✓ Instagram (@${data.username || username}): ${data.followers_count} followers`);
 
     return {
       username: data.username || username,
       followers: Number(data.followers_count),
       mediaCount: typeof data.media_count === 'number' ? Number(data.media_count) : previous?.mediaCount ?? null,
+      tokenRefreshedAt,
       source: 'api',
     };
   } catch (err) {

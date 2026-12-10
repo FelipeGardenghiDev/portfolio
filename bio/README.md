@@ -41,7 +41,7 @@ O workflow `.github/workflows/sync-bio-stats.yml` roda **de hora em hora** (`0 *
   - `TIKTOK_CLIENT_SECRET`
   - `TIKTOK_REFRESH_TOKEN`
   - `GH_SECRETS_PAT` *(opcional, recomendado — Fine-grained Personal Access Token com permissão `Secrets: Read and write` apenas neste repositório, para atualizar `TIKTOK_REFRESH_TOKEN` automaticamente quando o TikTok rotacionar o token)*
-- **Instagram (seguidores via Graph API — conta Criador/Profissional vinculada a Página)**:
-  - `IG_USER_ID`
-  - `IG_ACCESS_TOKEN`
+- **Instagram (seguidores via Instagram API with Instagram Login — conta Criador/Profissional, sem precisar de Página do Facebook)**:
+  - `IG_ACCESS_TOKEN` *(o token de 60 dias é renovado automaticamente a cada 15 dias usando `GH_SECRETS_PAT`)*
+  - `IG_USER_ID` *(opcional — necessário apenas se usar o fluxo legado via Facebook Login)*
 - **Fallback manual**: se alguma rede ainda não tiver secret configurado, você pode preencher `"fallbackMetric"` em `public/data/bio-config.json` (ex.: `"2,4k"` ou `2400`).
