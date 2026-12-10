@@ -90,8 +90,7 @@
       "title": "Banda Revanche",
       "subtitle": "Tributo Fresno & Emo Anos 2000 • Fotos, vídeos e shows",
       "url": "https://bandarevanche.com.br",
-      "icon": "flame",
-      "highlight": true
+      "icon": "disc"
     },
     {
       "id": "revanche-ig",
@@ -102,9 +101,9 @@
     },
     {
       "id": "garden-creative-studio",
-      "title": "Garden Creative Studio",
-      "subtitle": "Produção musical, gravação, mixagem e ferramentas de áudio",
-      "url": "https://wa.me/5516993733667?text=Ol%C3%A1%20Felipe!%20Vim%20pelo%20link%20na%20bio%20e%20gostaria%20de%20conversar%20sobre%20o%20Garden%20Creative%20Studio.",
+      "title": "GC Studio (em construção)",
+      "subtitle": "Produção artística, musical, fotografia e game design",
+      "url": "https://wa.me/5516993733667?text=Ol%C3%A1%20Felipe!%20Vim%20pelo%20link%20na%20bio%20e%20gostaria%20de%20conversar%20sobre%20o%20GC%20Studio.",
       "icon": "music"
     },
     {
@@ -125,7 +124,7 @@
   "techLinks": [
     {
       "id": "beamsoft",
-      "title": "BeamSoft",
+      "title": "BeamSoft (em construção)",
       "subtitle": "Orçamentos de sites, apps, automações e software",
       "url": "https://wa.me/5516993733667?text=Ol%C3%A1%20Felipe!%20Vim%20pelo%20link%20na%20bio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto%20de%20tecnologia%2FBeamSoft.",
       "icon": "sparkles"
