@@ -2,16 +2,19 @@ import os
 import subprocess
 
 try:
-    import fitz
+    import pymupdf as fitz
 except ImportError:
-    fitz = None
+    try:
+        import fitz
+    except ImportError:
+        fitz = None
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 CSS_STYLES = """
   @page {
     size: A4;
-    margin: 13mm 15mm 13mm 15mm;
+    margin: 11mm 13mm 11mm 13mm;
   }
   * {
     box-sizing: border-box;
@@ -19,8 +22,8 @@ CSS_STYLES = """
   body {
     font-family: Arial, Helvetica, sans-serif;
     color: #111111;
-    font-size: 8.8pt;
-    line-height: 1.30;
+    font-size: 8.5pt;
+    line-height: 1.28;
     margin: 0;
     padding: 0;
   }
@@ -29,15 +32,15 @@ CSS_STYLES = """
     margin-bottom: 6pt;
   }
   .name {
-    font-size: 18pt;
+    font-size: 17pt;
     font-weight: bold;
     text-transform: uppercase;
-    letter-spacing: 0.5pt;
+    letter-spacing: 0.6pt;
     margin-bottom: 2pt;
     color: #000000;
   }
   .role {
-    font-size: 9.4pt;
+    font-size: 9pt;
     font-weight: bold;
     text-transform: uppercase;
     letter-spacing: 0.15pt;
@@ -45,28 +48,28 @@ CSS_STYLES = """
     color: #222222;
   }
   .contact-info {
-    font-size: 8.6pt;
+    font-size: 8.2pt;
     color: #333333;
-    line-height: 1.3;
+    line-height: 1.32;
   }
   .contact-info a {
     color: #1155cc;
     text-decoration: underline;
   }
   .section-title {
-    font-size: 9.8pt;
+    font-size: 9.3pt;
     font-weight: bold;
     text-transform: uppercase;
-    letter-spacing: 0.2pt;
-    margin-top: 6pt;
-    margin-bottom: 2.5pt;
+    letter-spacing: 0.25pt;
+    margin-top: 7pt;
+    margin-bottom: 3pt;
     color: #000000;
     border-bottom: 1px solid #222222;
-    padding-bottom: 1pt;
+    padding-bottom: 1.5pt;
   }
   p {
-    margin: 0 0 3.5pt 0;
-    text-align: justify;
+    margin: 0 0 3pt 0;
+    text-align: left;
   }
   .skills-list p {
     margin: 0 0 2pt 0;
@@ -77,39 +80,50 @@ CSS_STYLES = """
     color: #000000;
   }
   .job {
-    margin-bottom: 4pt;
+    margin-bottom: 4.5pt;
+  }
+  .job-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8pt;
+    margin-bottom: 1.5pt;
   }
   .job-header {
     font-weight: bold;
-    font-size: 9pt;
+    font-size: 8.7pt;
     color: #000000;
   }
   .job-period {
     font-weight: bold;
-    font-size: 8.5pt;
-    margin-bottom: 1.5pt;
+    font-size: 8.1pt;
     color: #333333;
+    white-space: nowrap;
   }
   ul {
-    margin: 0 0 3.5pt 0;
-    padding-left: 13pt;
+    margin: 0 0 3pt 0;
+    padding-left: 12pt;
   }
   li {
-    margin-bottom: 1.5pt;
-    text-align: justify;
+    margin-bottom: 1.8pt;
+    text-align: left;
   }
-  .page-break {
-    page-break-before: always;
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8pt;
+    font-size: 8.1pt;
   }
   .cert-category {
     font-weight: bold;
-    font-size: 8.6pt;
-    margin-top: 2pt;
-    margin-bottom: 1.5pt;
+    font-size: 7.9pt;
+    margin-top: 1.5pt;
+    margin-bottom: 1pt;
     text-transform: uppercase;
     color: #222222;
   }
 """
+
 
 def generate_dev_html():
     return f"""<!DOCTYPE html>
@@ -123,247 +137,113 @@ def generate_dev_html():
 
 <div class="header">
   <div class="name">FELIPE GARDENGHI</div>
-  <div class="role">DESENVOLVEDOR BACKEND / FULL-STACK | ENGENHARIA DE SOFTWARE, CI&Ecirc;NCIA DE DADOS &amp; IA</div>
+  <div class="role">DESENVOLVEDOR BACKEND / FULL-STACK | C# .NET 8, JAVA 21, ORACLE PL/SQL, REACT &amp; ANGULAR</div>
   <div class="contact-info">
-    Sert&atilde;ozinho, S&atilde;o Paulo | (16) 99373-3667 | <a href="mailto:felipegg.dev@gmail.com">felipegg.dev@gmail.com</a><br>
+    Sert&atilde;ozinho, SP | (16) 99373-3667 | <a href="mailto:felipegg.dev@gmail.com">felipegg.dev@gmail.com</a><br>
     <a href="https://linkedin.com/in/felipegardenghi">linkedin.com/in/felipegardenghi</a> | <a href="https://github.com/felipegardenghidev">github.com/felipegardenghidev</a> | <a href="https://felipegardenghi.com.br/tech">felipegardenghi.com.br/tech</a>
   </div>
 </div>
 
 <div class="section-title">RESUMO PROFISSIONAL</div>
 <p>
-Desenvolvedor com <strong>2 anos de experi&ecirc;ncia corporativa</strong> e graduando em <strong>Bacharelado em Ci&ecirc;ncia de Dados (UNIVESP)</strong> com atua&ccedil;&atilde;o s&oacute;lida em engenharia de software, microsservi&ccedil;os, banco de dados corporativo e solu&ccedil;&otilde;es anal&iacute;ticas. Atua nos ecossistemas <strong>C# / .NET 8</strong> (ASP.NET Core, EF Core, Dapper, Clean Architecture, CQRS) e <strong>Java 21 / Spring Boot 3</strong> aplicando <strong>Arquitetura Hexagonal</strong>, <strong>Virtual Threads (Loom)</strong>, <strong>Transactional Outbox</strong>, <strong>Circuit Breaker (Resilience4j)</strong>, mensageria ass&iacute;ncrona com <strong>RabbitMQ</strong> e cache com <strong>Redis Lua</strong>. Na camada frontend, desenvolve com <strong>React 19, Next.js 16, Angular 19 (Signals &amp; Web Workers), TypeScript e Tailwind CSS</strong> com ampla cobertura de testes automatizados (<strong>Vitest, Playwright E2E, xUnit, JUnit 5</strong>). Na <strong>Nova Smar S/A</strong>, desenvolveu dashboards corporativos em intranet (PHP, Oracle PL/SQL, OCI8) integrados ao ERP TOTVS Protheus, triggers transacionais e concilia&ccedil;&atilde;o de estoque e invent&aacute;rio corporativo. Bagagem pr&eacute;via de 5 anos como empreendedor no e-commerce (Mercadol&iacute;der), agregando vis&atilde;o estrat&eacute;gica de neg&oacute;cio e processos.
+Desenvolvedor com <strong>3+ anos de experi&ecirc;ncia e atua&ccedil;&atilde;o corporativa</strong> (incluindo 2 anos na multinacional <strong>Nova Smar S/A</strong>) e graduando em <strong>Ci&ecirc;ncia de Dados (UNIVESP)</strong>. Atua na engenharia de microsservi&ccedil;os em <strong>C# / .NET 8</strong> (Clean Architecture, CQRS, EF Core, Dapper) e <strong>Java 21 / Spring Boot 3</strong> (Arquitetura Hexagonal, Virtual Threads, Outbox ACID, RabbitMQ, Redis Lua), bancos corporativos (<strong>Oracle PL/SQL, TOTVS Protheus</strong>) e frontends modernos (<strong>React 19, Next.js 16, Angular 19, TypeScript</strong>) com ampla cobertura de testes automatizados e CI/CD.
 </p>
 
 <div class="section-title">HABILIDADES T&Eacute;CNICAS</div>
 <div class="skills-list">
-  <p><span class="skills-label">Linguagens:</span> C#, Java 21, TypeScript, JavaScript (ES6+), Python 3.11, PHP, SQL, Kotlin, C/C++, DAX.</p>
-  <p><span class="skills-label">Backend &amp; Microsservi&ccedil;os:</span> ASP.NET Core (.NET 8), Entity Framework Core, Dapper, Spring Boot 3, Domain-Driven Design (DDD), Clean Architecture, Hexagonal, RabbitMQ, Redis, REST APIs, Swagger / OpenAPI 3, FastAPI, Laravel.</p>
-  <p><span class="skills-label">Frontend &amp; Mobile:</span> React 19, Next.js 16, Angular 19, TypeScript, Capacitor (Android Nativo), Tailwind CSS, Decimal.js, TradingView Canvas, Web Workers, Vite, Zustand.</p>
-  <p><span class="skills-label">Cloud, DevOps &amp; Testes:</span> Docker &amp; Compose, Terraform (IaC / AWS), GitHub Actions (CI/CD Automatizado), Vitest, Playwright (E2E), xUnit, JUnit 5, JaCoCo, Testcontainers, Linux, Windows.</p>
-  <p><span class="skills-label">Banco de Dados:</span> Oracle Database (PL/SQL, Triggers, Procedures, Otimiza&ccedil;&atilde;o, Parametriza&ccedil;&atilde;o Segura), PostgreSQL, MySQL, SQL Server, Redis.</p>
-  <p><span class="skills-label">Ci&ecirc;ncia de Dados &amp; IA:</span> Machine Learning, LightGBM, SHAP (Explainable AI), Scikit-Learn, Pandas, NumPy, Streamlit, Web Scraping.</p>
-  <p><span class="skills-label">Idiomas:</span> Portugu&ecirc;s (Nativo), Ingl&ecirc;s (B2 &ndash; Intermedi&aacute;rio Avan&ccedil;ado), Alem&atilde;o (A1 &ndash; B&aacute;sico).</p>
+  <p><span class="skills-label">Backend &amp; Arquitetura:</span> C# 12 / .NET 8 (ASP.NET Core, EF Core, Dapper), Java 21 / Spring Boot 3, Python 3.11 (FastAPI), PHP (OCI8), Clean/Hexagonal Architecture, DDD, CQRS, REST APIs, RabbitMQ, Redis Lua.</p>
+  <p><span class="skills-label">Frontend &amp; Web:</span> TypeScript, React 19, Next.js 16, Angular 19 (Signals &amp; Web Workers), JavaScript ES6+, HTML5, CSS3, Tailwind CSS v4, PWA (Service Workers &amp; WebRTC).</p>
+  <p><span class="skills-label">Dados, Cloud &amp; Qualidade:</span> Oracle Database (PL/SQL, Triggers, Procedures), TOTVS Protheus, PostgreSQL, MySQL, Docker, Terraform (AWS), GitHub Actions (CI/CD), xUnit, JUnit 5, Vitest, Playwright E2E, Testcontainers.</p>
+  <p><span class="skills-label">Idiomas:</span> Portugu&ecirc;s (Nativo) &bull; Ingl&ecirc;s (B2 &ndash; Intermedi&aacute;rio Avan&ccedil;ado) &bull; Alem&atilde;o (A1 &ndash; B&aacute;sico).</p>
 </div>
 
 <div class="section-title">EXPERI&Ecirc;NCIA PROFISSIONAL</div>
 
 <div class="job">
-  <div class="job-header">Desenvolvedor de Software (Est&aacute;gio) | Nova Smar S/A | Sert&atilde;ozinho, SP</div>
-  <div class="job-period">12/2024 &ndash; 12/2026 (2 anos completos)</div>
+  <div class="job-row">
+    <div class="job-header">Desenvolvedor de Software (Est&aacute;gio) | Nova Smar S/A &ndash; Sert&atilde;ozinho, SP</div>
+    <div class="job-period">12/2024 &ndash; 12/2026 (2 anos)</div>
+  </div>
   <ul>
-    <li>Desenvolveu e implantou em produ&ccedil;&atilde;o dashboard financeiro em intranet (PHP, JavaScript, Oracle PL/SQL), substituindo controles manuais por sistema multiusu&aacute;rio audit&aacute;vel integrado ao ERP TOTVS Protheus, com fluxo de caixa di&aacute;rio/mensal e relat&oacute;rios em tempo real para tomada de decis&atilde;o executiva.</li>
-    <li>Implementou triggers, procedures e fun&ccedil;&otilde;es PL/SQL em Oracle DB e MySQL para automa&ccedil;&atilde;o de rotinas de banco de dados, eliminando retrabalho operacional e garantindo integridade transacional.</li>
-    <li>Desenvolveu relat&oacute;rios de contabilidade e controle de estoque que viabilizaram a conclus&atilde;o do invent&aacute;rio corporativo da empresa em tempo recorde em 2025.</li>
-    <li>Prestou suporte t&eacute;cnico sist&ecirc;mico a usu&aacute;rios (local e remoto), diagn&oacute;stico de falhas, documenta&ccedil;&atilde;o de processos corporativos e treinamento t&eacute;cnico.</li>
+    <li>Desenvolveu e implantou em produ&ccedil;&atilde;o dashboard financeiro em intranet (PHP OCI8 parametrizado, JS, Oracle PL/SQL) integrado ao ERP <strong>TOTVS Protheus</strong>, substituindo planilhas manuais por sistema multiusu&aacute;rio audit&aacute;vel de fluxo de caixa.</li>
+    <li>Implementou triggers, procedures e consultas otimizadas em Oracle 12c e MySQL, eliminando retrabalho operacional e garantindo integridade transacional.</li>
+    <li>Criou relat&oacute;rios cont&aacute;beis e de concilia&ccedil;&atilde;o de estoque que viabilizaram a conclus&atilde;o do <strong>invent&aacute;rio corporativo em tempo recorde em 2025</strong>, al&eacute;m de atuar em suporte N2 e documenta&ccedil;&atilde;o t&eacute;cnica.</li>
   </ul>
 </div>
 
 <div class="job">
-  <div class="job-header">Assistente de E-commerce | Limiar Games Store | Sert&atilde;ozinho, SP</div>
-  <div class="job-period">09/2024 &ndash; 11/2024</div>
+  <div class="job-row">
+    <div class="job-header">Opera&ccedil;&atilde;o Digital &amp; E-commerce | Canivete da Ro&ccedil;a (Pr&oacute;prio) &amp; Limiar Games Store</div>
+    <div class="job-period">09/2019 &ndash; 11/2024 (5 anos)</div>
+  </div>
   <ul>
-    <li>Criou e otimizou an&uacute;ncios em m&uacute;ltiplos marketplaces (Mercado Livre, Shopee, Magalu), gerenciando expedi&ccedil;&atilde;o e integra&ccedil;&atilde;o de estoque f&iacute;sico.</li>
+    <li>Gerenciou opera&ccedil;&atilde;o pr&oacute;pria de e-commerce em m&uacute;ltiplos marketplaces por 5 anos, alcan&ccedil;ando selo <strong>Mercadol&iacute;der em menos de 1 ano</strong>, agregando vis&atilde;o estrat&eacute;gica de produto, estoque, integra&ccedil;&otilde;es e convers&atilde;o.</li>
   </ul>
 </div>
 
-<div class="page-break"></div>
+<div class="section-title">PROJETOS EM DESTAQUE (PRODU&Ccedil;&Atilde;O &amp; GITHUB)</div>
 
 <div class="job">
-  <div class="job-header">Aut&ocirc;nomo em E-commerce | Canivete da Ro&ccedil;a | Sert&atilde;ozinho, SP</div>
-  <div class="job-period">09/2019 &ndash; 08/2024</div>
+  <div class="job-row">
+    <div class="job-header">Ecossistema FinRisk: Fraud API (Java 21), Order API (.NET 8) &amp; Cockpit (Angular 19)</div>
+    <div class="job-period">19 ADRs &bull; 98+ Testes</div>
+  </div>
   <ul>
-    <li>Gerenciou opera&ccedil;&atilde;o pr&oacute;pria em m&uacute;ltiplos marketplaces por 5 anos, conquistando a qualifica&ccedil;&atilde;o de <strong>Mercadol&iacute;der em menos de 1 ano</strong>, atuando em estrat&eacute;gias de tr&aacute;fego pago, an&aacute;lise de margem e atendimento.</li>
-  </ul>
-</div>
-
-<div class="section-title">PROJETOS P&Uacute;BLICOS EM DESTAQUE (GITHUB P&Uacute;BLICO)</div>
-
-<div class="job">
-  <div class="job-header">Ecossistema FinRisk: Fraud API (Java 21), Order API (.NET 8) &amp; Cockpit (Angular 19) | 19 ADRs</div>
-  <ul>
-    <li>Tr&iacute;ade corporativa distribu&iacute;da orquestrando microsservi&ccedil;os em <strong>Java 21</strong> e <strong>.NET 8</strong> com frontend <strong>Angular 19</strong> (19 ADRs formais e 98+ testes automatizados).</li>
-    <li><strong>Fraud Detection API (Java 21):</strong> Arquitetura Hexagonal, Virtual Threads, 7 regras antifraude em tempo real (Haversine, Z-Score), Redis Lua com Resilience4j, Transactional Outbox, RabbitMQ, Testcontainers e 46+ testes JaCoCo.</li>
-    <li><strong>Order Processing API (.NET 8):</strong> Clean Architecture, CQRS h&iacute;brido (EF Core + Dapper), enfileiramento com System.Threading.Channels e 28 testes xUnit.</li>
-    <li><strong>FinRisk Operations Hub (Angular 19):</strong> Reatividade com Signals, c&aacute;lculo de risco Monte Carlo em Web Worker a 60 FPS e Docker Nginx.</li>
+    <li><strong>Fraud Detection API (Java 21):</strong> Arquitetura Hexagonal, Virtual Threads, 7 regras antifraude em tempo real (<strong>&lt;10ms</strong>, Haversine, Z-Score), Redis Lua + Resilience4j, Outbox ACID, RabbitMQ e 46+ testes (Testcontainers/JaCoCo).</li>
+    <li><strong>Order Processing API (.NET 8) &amp; FinRisk Hub (Angular 19):</strong> Clean Architecture, CQRS h&iacute;brido (EF Core + Dapper), Channels ass&iacute;ncronos (28 testes xUnit) e cockpit com Signals, Monte Carlo Web Worker (60 FPS), 24 testes Vitest e Docker Nginx.</li>
   </ul>
 </div>
 
 <div class="job">
-  <div class="job-header">AgroFinance RWA Banking Dashboard | Next.js 16 &middot; React 19 &middot; TypeScript &middot; TradingView &middot; 138 Testes</div>
+  <div class="job-row">
+    <div class="job-header">AgroFinance RWA Dashboard | Next.js 16 &middot; React 19 &middot; TypeScript &middot; TradingView</div>
+    <div class="job-period">9 ADRs &bull; 138 Testes</div>
+  </div>
   <ul>
-    <li>Plataforma banc&aacute;ria de cust&oacute;dia de Real World Assets (RWA) e CPR Digital para o agroneg&oacute;cio, orientada por 9 Architecture Decision Records (ADRs).</li>
-    <li>Aritm&eacute;tica de precis&atilde;o arbitr&aacute;ria com <strong>Decimal.js</strong>, gr&aacute;ficos TradingView Canvas a 60 FPS, simula&ccedil;&atilde;o estoc&aacute;stica Monte Carlo em Web Worker e <strong>130 testes Vitest + 8 su&iacute;tes E2E no Playwright (100% passing)</strong>.</li>
+    <li>Plataforma de cust&oacute;dia de ativos (RWA/CPR) com aritm&eacute;tica exata (Decimal.js), simula&ccedil;&atilde;o Monte Carlo em Web Worker a 60 FPS e cobertura de <strong>130 testes Vitest + 8 su&iacute;tes E2E Playwright (100% passing)</strong>.</li>
   </ul>
 </div>
 
 <div class="job">
-  <div class="job-header">Sert&atilde;ozinho Digital | React 19 &middot; TypeScript &middot; Capacitor 8 (Android Nativo) &middot; CI/CD GitHub Actions</div>
+  <div class="job-row">
+    <div class="job-header">Novo Clube &ndash; Novo Shopping (PWA) | ES6+ Vanilla JS &middot; Service Worker &middot; WebRTC &middot; Vercel</div>
+    <div class="job-period">Co-desenvolvido em equipe</div>
+  </div>
   <ul>
-    <li>Portal c&iacute;vico municipal com web scraping din&acirc;mico em tempo real do portal da prefeitura de Sert&atilde;ozinho, mapa interativo de utilidade p&uacute;blica com rotas GPS (UPAs, Ecopontos) e canal colaborativo cidad&atilde;o.</li>
-    <li>Pipeline de CI/CD automatizado no GitHub Actions com testes automatizados, linters e compila&ccedil;&atilde;o de APK Android nativo via Gradle.</li>
+    <li>PWA de fidelidade gamificado desenvolvido em conjunto com <strong>Gabriel Selin (github.com/gselin)</strong> para TCC de Publicidade do Novo Shopping Ribeir&atilde;o Preto, em produ&ccedil;&atilde;o na Vercel: perfis familiares isolados, leitura de notas fiscais via c&acirc;mera WebRTC e modo offline.</li>
   </ul>
 </div>
 
 <div class="job">
-  <div class="job-header">Im&oacute;veis Pricing ML &ndash; Intelig&ecirc;ncia Imobili&aacute;ria | Python 3.11 &middot; LightGBM &middot; SHAP &middot; Streamlit</div>
+  <div class="job-row">
+    <div class="job-header">Im&oacute;veis Pricing ML | Python 3.11 &middot; LightGBM &middot; SHAP &middot; Streamlit</div>
+    <div class="job-period">R&sup2; = 0.835 (XAI)</div>
+  </div>
   <ul>
-    <li>Pipeline End-to-End de Ci&ecirc;ncia de Dados: web scraping de +1.100 an&uacute;ncios reais, engenharia de atributos espaciais, modelo LightGBM (R&sup2; = 0.835) e explicabilidade de vari&aacute;veis via SHAP (XAI) em Reais com simulador Streamlit.</li>
+    <li>Pipeline completo de ML com scraping de +1.100 an&uacute;ncios reais, engenharia de atributos espaciais, modelo LightGBM e explicabilidade em Reais via SHAP.</li>
   </ul>
 </div>
 
-<div class="section-title">FORMA&Ccedil;&Atilde;O ACAD&Ecirc;MICA</div>
+<div class="section-title">FORMA&Ccedil;&Atilde;O ACAD&Ecirc;MICA &amp; CERTIFICA&Ccedil;&Otilde;ES (+400H)</div>
 <div class="job">
-  <div class="job-header">Bacharelado em Ci&ecirc;ncia de Dados | UNIVESP &ndash; Universidade Virtual do Estado de S&atilde;o Paulo</div>
-  <div class="job-period">07/2024 &ndash; Previs&atilde;o de Conclus&atilde;o: Junho/2027 (1&ordm; Semestre) | Sert&atilde;ozinho, SP</div>
-  <p>Forma&ccedil;&atilde;o superior abrangendo algoritmos, estruturas de dados, modelagem estat&iacute;stica, bancos de dados, an&aacute;lise preditiva e aprendizado de m&aacute;quina.</p>
+  <div class="job-row">
+    <div class="job-header">Bacharelado em Ci&ecirc;ncia de Dados | UNIVESP &ndash; Universidade Virtual do Estado de S&atilde;o Paulo</div>
+    <div class="job-period">07/2024 &ndash; Prev. 06/2027</div>
+  </div>
 </div>
-
-<div class="section-title">CERTIFICA&Ccedil;&Otilde;ES T&Eacute;CNICAS (+400H CERTIFICADAS)</div>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6pt; font-size: 8.2pt;">
+<div class="two-col">
   <div>
-    <div class="cert-category">Front-End &amp; UI/UX</div>
     <ul>
-      <li>Trilha | UI Design para Devs (24h) &ndash; Alura, 2025</li>
-      <li>Trilha | React: JSX e Hooks (57h) &ndash; Alura, 2025</li>
-      <li>Trilha | Desenvolvimento Front-end (60h) &ndash; Alura, 2025</li>
-    </ul>
-    <div class="cert-category">Back-End &amp; APIs</div>
-    <ul>
-      <li>Trilha | PHP Web Completo (52h) &ndash; Alura, 2025</li>
-      <li>Curso | Laravel: MVC e APIs (8h) &ndash; Alura, 2025</li>
-      <li>Curso | QA: Testes e Gest&atilde;o de Bugs (8h) &ndash; Alura, 2025</li>
+      <li><strong>Oracle Database &amp; Admin SQL</strong> (96h) &ndash; Alura, 2025</li>
+      <li><strong>React, Front-end &amp; UI Design</strong> (141h) &ndash; Alura, 2025</li>
+      <li><strong>PHP Web &amp; Laravel APIs</strong> (60h) &ndash; Alura, 2025</li>
     </ul>
   </div>
   <div>
-    <div class="cert-category">DevOps, Cloud &amp; Infraestrutura</div>
     <ul>
-      <li>Curso | Git e GitHub: Controle de Vers&atilde;o (8h) &ndash; Alura, 2025</li>
-      <li>Curso | Entrega Cont&iacute;nua e CI/CD (8h) &ndash; Alura, 2025</li>
-      <li>Curso | Microsservi&ccedil;os: Padr&otilde;es de Projeto (6h) &ndash; Alura, 2025</li>
-    </ul>
-    <div class="cert-category">Banco de Dados &amp; BI</div>
-    <ul>
-      <li>Trilha | Consultas com Oracle Database (82h) &ndash; Alura, 2025</li>
-      <li>Curso | Power BI Avan&ccedil;ado (32h) &ndash; SENAI, 2025</li>
-      <li>White Belt Six Sigma (2h) &ndash; RL &amp; Associados / UNIVESP, 2026</li>
-    </ul>
-  </div>
-</div>
-
-</body>
-</html>"""
-
-def generate_suporte_html():
-    return f"""<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<title>CURRICULO - FELIPE GARDENGHI - SUPORTE TÉCNICO</title>
-<style>{CSS_STYLES}</style>
-</head>
-<body>
-
-<div class="header">
-  <div class="name">FELIPE GARDENGHI</div>
-  <div class="role">ANALISTA DE SUPORTE T&Eacute;CNICO &amp; SUSTENTA&Ccedil;&Atilde;O DE SISTEMAS (TI / N2)</div>
-  <div class="contact-info">
-    Sert&atilde;ozinho, S&atilde;o Paulo | (16) 99373-3667 | <a href="mailto:felipegg.dev@gmail.com">felipegg.dev@gmail.com</a><br>
-    <a href="https://linkedin.com/in/felipegardenghi">linkedin.com/in/felipegardenghi</a> | <a href="https://github.com/felipegardenghidev">github.com/felipegardenghidev</a> | <a href="https://felipegardenghi.com.br/tech">felipegardenghi.com.br/tech</a>
-  </div>
-</div>
-
-<div class="section-title">RESUMO PROFISSIONAL</div>
-<p>
-Analista de suporte t&eacute;cnico com <strong>2 anos de experi&ecirc;ncia corporativa</strong> e graduando em <strong>Bacharelado em Ci&ecirc;ncia de Dados (UNIVESP)</strong> com s&oacute;lida viv&ecirc;ncia em atendimento a usu&aacute;rios (presencial e remoto), suporte N1/N2, diagn&oacute;stico avan&ccedil;ado de falhas sist&ecirc;micas, documenta&ccedil;&atilde;o de processos corporativos e automa&ccedil;&atilde;o de rotinas de TI. Experi&ecirc;ncia comprovada na sustenta&ccedil;&atilde;o e integra&ccedil;&atilde;o com o ERP <strong>TOTVS Protheus</strong>, administra&ccedil;&atilde;o e consultas em bancos de dados relacionais (<strong>Oracle PL/SQL, MySQL, PostgreSQL</strong>), ambientes <strong>Windows e Linux (Ubuntu, Debian, Kali)</strong>, redes corporativas, <strong>VPN (OpenVPN)</strong> e ferramentas de acesso remoto (AnyDesk, TeamViewer, VNC). Possui bagagem t&eacute;cnica s&oacute;lida em desenvolvimento de software (PHP, JavaScript, Python, REST APIs, Postman, Git), viabilizando r&aacute;pida interlocu&ccedil;&atilde;o com squads de engenharia, an&aacute;lise profunda de logs de erro, resolu&ccedil;&atilde;o proativa de incidentes e constru&ccedil;&atilde;o de automa&ccedil;&otilde;es e scripts para mitigar retrabalho operacional.
-</p>
-
-<div class="section-title">HABILIDADES T&Eacute;CNICAS</div>
-<div class="skills-list">
-  <p><span class="skills-label">Suporte &amp; Service Desk:</span> Zendesk, JIRA Service Management, Confluence, SLA, Gest&atilde;o de Incidentes e Chamados, ITIL/Kanban/Scrum.</p>
-  <p><span class="skills-label">Redes &amp; Acesso Remoto:</span> VPN (OpenVPN), AnyDesk, TeamViewer, VNC, RDP, Protocolos TCP/IP, DNS, DHCP, Roteamento, Diagn&oacute;stico de Conectividade.</p>
-  <p><span class="skills-label">Sistemas Operacionais:</span> Linux (Ubuntu, Debian, Kali), Windows 10/11, Windows Server, Scripts de Automa&ccedil;&atilde;o (Bash, PowerShell).</p>
-  <p><span class="skills-label">Bancos de Dados:</span> Oracle PL/SQL (Triggers, Procedures, Functions, Diagn&oacute;stico de Travamentos e Otimiza&ccedil;&atilde;o), MySQL, PostgreSQL.</p>
-  <p><span class="skills-label">ERP &amp; Integra&ccedil;&atilde;o de Sistemas:</span> ERP TOTVS Protheus, Bling, REST APIs, Webhooks, Concilia&ccedil;&atilde;o de Dados Cont&aacute;beis e Estoque.</p>
-  <p><span class="skills-label">Ferramentas de An&aacute;lise &amp; Diagn&oacute;stico:</span> Postman, HTTPie, Swagger/OpenAPI, Git, GitHub, Docker (Containers b&aacute;sico), Power BI, Tableau.</p>
-  <p><span class="skills-label">Linguagens &amp; Automa&ccedil;&atilde;o:</span> SQL avan&ccedil;ado, Python (Scripts e automa&ccedil;&atilde;o), PHP, Angular, JavaScript/TypeScript, HTML5, CSS3, DAX.</p>
-  <p><span class="skills-label">Idiomas:</span> Portugu&ecirc;s (Nativo), Ingl&ecirc;s (B2 &ndash; Intermedi&aacute;rio Avan&ccedil;ado), Alem&atilde;o (A1 &ndash; B&aacute;sico).</p>
-</div>
-
-<div class="section-title">EXPERI&Ecirc;NCIA PROFISSIONAL</div>
-
-<div class="job">
-  <div class="job-header">Estagi&aacute;rio de T.I. / Suporte &amp; Sistemas | Nova Smar S/A | Sert&atilde;ozinho, SP</div>
-  <div class="job-period">12/2024 &ndash; 12/2026 (2 anos completos)</div>
-  <ul>
-    <li>Prestou suporte t&eacute;cnico presencial e remoto a colaboradores de diferentes departamentos da empresa, realizando triagem, diagn&oacute;stico e resolu&ccedil;&atilde;o de incidentes de hardware, software, rede e acessos com alto &iacute;ndice de resolu&ccedil;&atilde;o no primeiro contato.</li>
-    <li>Elaborou manuais de instru&ccedil;&atilde;o, documenta&ccedil;&atilde;o de procedimentos operacionais padr&atilde;o (POP) e guiou treinamentos para capacita&ccedil;&atilde;o de usu&aacute;rios em novas ferramentas corporativas.</li>
-    <li>Desenvolveu e manteve dashboard financeiro em intranet (PHP, JavaScript, Oracle PL/SQL), atuando na integra&ccedil;&atilde;o e sustenta&ccedil;&atilde;o de dados com o ERP TOTVS Protheus, eliminando controles manuais e permitindo gera&ccedil;&atilde;o de relat&oacute;rios din&acirc;micos e audit&aacute;veis.</li>
-    <li>Implementou triggers e procedures PL/SQL em Oracle DB e MySQL para automa&ccedil;&atilde;o de rotinas de banco de dados, prevenindo falhas de integridade e reduzindo chamados de suporte por inconsist&ecirc;ncia.</li>
-    <li>Desenvolveu relat&oacute;rios de contabilidade e de controle de estoque que viabilizaram a conclus&atilde;o do invent&aacute;rio f&iacute;sico da empresa em tempo recorde em 2025.</li>
-  </ul>
-</div>
-
-<div class="job">
-  <div class="job-header">Assistente de E-commerce &amp; Opera&ccedil;&otilde;es | Limiar Games Store | Sert&atilde;ozinho, SP</div>
-  <div class="job-period">09/2024 &ndash; 11/2024</div>
-  <ul>
-    <li>Realizou atendimento ao cliente presencial e via canais digitais, com resolu&ccedil;&atilde;o de d&uacute;vidas, trocas e p&oacute;s-venda com alta avalia&ccedil;&atilde;o de satisfa&ccedil;&atilde;o.</li>
-    <li>Gerenciou separa&ccedil;&atilde;o, confer&ecirc;ncia de pedidos, integra&ccedil;&atilde;o de sistemas de expedi&ccedil;&atilde;o com marketplaces e organiza&ccedil;&atilde;o de estoque f&iacute;sico.</li>
-  </ul>
-</div>
-
-<div class="page-break"></div>
-
-<div class="job">
-  <div class="job-header">Aut&ocirc;nomo em E-commerce &amp; Atendimento | Canivete da Ro&ccedil;a | Sert&atilde;ozinho, SP</div>
-  <div class="job-period">09/2019 &ndash; 08/2024</div>
-  <ul>
-    <li>Liderou atendimento ao cliente, suporte t&eacute;cnico a produtos, p&oacute;s-venda e gest&atilde;o de reclama&ccedil;&otilde;es em plataformas de marketplace por 5 anos.</li>
-    <li>Conquistou a medalha de <strong>Mercadol&iacute;der em menos de 1 ano de opera&ccedil;&atilde;o</strong>, mantendo &iacute;ndices m&aacute;ximos de reputa&ccedil;&atilde;o, resolu&ccedil;&atilde;o &aacute;gil de problemas e satisfa&ccedil;&atilde;o do consumidor.</li>
-  </ul>
-</div>
-
-<div class="section-title">FORMA&Ccedil;&Atilde;O ACAD&Ecirc;MICA</div>
-<div class="job">
-  <div class="job-header">Bacharelado em Ci&ecirc;ncia de Dados | UNIVESP &ndash; Universidade Virtual do Estado de S&atilde;o Paulo</div>
-  <div class="job-period">07/2024 &ndash; Previs&atilde;o de Conclus&atilde;o: Junho/2027 (1&ordm; Semestre) | Sert&atilde;ozinho, SP</div>
-  <p>Forma&ccedil;&atilde;o superior com foco em algoritmos, modelagem de dados, infraestrutura de banco de dados, seguran&ccedil;a da informa&ccedil;&atilde;o e resolu&ccedil;&atilde;o l&oacute;gica de problemas complexos.</p>
-</div>
-
-<div class="section-title">CERTIFICA&Ccedil;&Otilde;ES T&Eacute;CNICAS (+400H CERTIFICADAS)</div>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6pt; font-size: 8.2pt;">
-  <div>
-    <div class="cert-category">Banco de Dados, BI &amp; Infraestrutura</div>
-    <ul>
-      <li>Trilha | Consultas com Oracle Database (82h) &ndash; Alura, 2025</li>
-      <li>Curso | Admin Oracle DB: Seguran&ccedil;a e Otimiza&ccedil;&atilde;o (14h) &ndash; Alura, 2025</li>
-      <li>Curso | Power BI Avan&ccedil;ado (32h) &ndash; SENAI, 2025</li>
-      <li>Curso | Git e GitHub: Controle de Vers&atilde;o (8h) &ndash; Alura, 2025</li>
-      <li>Curso | Entrega Cont&iacute;nua e CI/CD (8h) &ndash; Alura, 2025</li>
-    </ul>
-    <div class="cert-category">Qualidade, Processos &amp; Testes</div>
-    <ul>
-      <li>Curso | Quality Assurance: Plano de Testes e Gest&atilde;o de Bugs (8h) &ndash; Alura, 2025</li>
-      <li>Curso | Swagger: Documentando APIs e Integra&ccedil;&otilde;es (8h) &ndash; Alura, 2025</li>
-      <li>Curso | JavaScript: Consumindo e Tratando Dados de API (6h) &ndash; Alura, 2025</li>
-    </ul>
-  </div>
-  <div>
-    <div class="cert-category">Gest&atilde;o &amp; Metodologias &Aacute;geis</div>
-    <ul>
-      <li>White Belt Six Sigma (2h) &ndash; RL &amp; Associados / UNIVESP, 2026</li>
-      <li>Curso | Equipes &Aacute;geis: Organizando Pap&eacute;is e Processos (8h) &ndash; Alura, 2025</li>
-    </ul>
-    <div class="cert-category">Desenvolvimento &amp; Automa&ccedil;&atilde;o de TI</div>
-    <ul>
-      <li>Trilha | PHP Web: Aplica&ccedil;&otilde;es e Rotinas Web (52h) &ndash; Alura, 2025</li>
-      <li>Trilha | Acessibilidade e Tecnologias Web (28h) &ndash; Alura, 2025</li>
-      <li>Trilha | Desenvolvimento Front-end (60h) &ndash; Alura, 2025</li>
-    </ul>
-    <div class="cert-category">Intelig&ecirc;ncia Artificial &amp; Produtividade</div>
-    <ul>
-      <li>Curso | GitHub Copilot e ChatGPT para Produtividade T&eacute;cnica (8h) &ndash; Alura, 2025</li>
+      <li><strong>Power BI Avan&ccedil;ado</strong> (32h) &ndash; SENAI, 2025</li>
+      <li><strong>Git, CI/CD, Microsservi&ccedil;os &amp; QA</strong> (30h) &ndash; Alura, 2025</li>
+      <li><strong>White Belt Six Sigma</strong> &ndash; RL / UNIVESP, 2026</li>
     </ul>
   </div>
 </div>
@@ -386,120 +266,218 @@ def generate_dados_html():
   <div class="name">FELIPE GARDENGHI</div>
   <div class="role">ANALISTA DE DADOS / CIENTISTA DE DADOS | PYTHON, SQL (ORACLE), POWER BI &amp; MACHINE LEARNING</div>
   <div class="contact-info">
-    Sert&atilde;ozinho, S&atilde;o Paulo | (16) 99373-3667 | <a href="mailto:felipegg.dev@gmail.com">felipegg.dev@gmail.com</a><br>
+    Sert&atilde;ozinho, SP | (16) 99373-3667 | <a href="mailto:felipegg.dev@gmail.com">felipegg.dev@gmail.com</a><br>
     <a href="https://linkedin.com/in/felipegardenghi">linkedin.com/in/felipegardenghi</a> | <a href="https://github.com/felipegardenghidev">github.com/felipegardenghidev</a> | <a href="https://felipegardenghi.com.br/tech">felipegardenghi.com.br/tech</a>
   </div>
 </div>
 
 <div class="section-title">RESUMO PROFISSIONAL</div>
 <p>
-Graduando em <strong>Bacharelado em Ci&ecirc;ncia de Dados (UNIVESP)</strong> com <strong>2 anos de atua&ccedil;&atilde;o corporativa</strong> em dados, banco de dados relacional e sistemas anal&iacute;ticos na multinacional <strong>Nova Smar S/A</strong>. Experi&ecirc;ncia pr&aacute;tica em modelagem e consultas avan&ccedil;adas em <strong>Oracle Database (PL/SQL, triggers, procedures e otimiza&ccedil;&atilde;o)</strong> integradas ao ERP <strong>TOTVS Protheus</strong>, constru&ccedil;&atilde;o de dashboards gerenciais de controladoria e concilia&ccedil;&atilde;o de invent&aacute;rio corporativo. Desenvolve pipelines de <strong>Machine Learning e An&aacute;lise Preditiva em Python</strong> (Pandas, NumPy, Scikit-Learn, LightGBM, SHAP / Explainable AI), modelos estat&iacute;sticos de detec&ccedil;&atilde;o de anomalias (Z-Score, Monte Carlo) e pain&eacute;is de Business Intelligence com <strong>Power BI Avan&ccedil;ado (DAX / Power Query)</strong> e Streamlit. Bagagem pr&eacute;via de 5 anos em gest&atilde;o orientada a m&eacute;tricas no e-commerce (Mercadol&iacute;der), traduzindo dados t&eacute;cnicos em decis&otilde;es de neg&oacute;cio.
+Graduando em <strong>Bacharelado em Ci&ecirc;ncia de Dados (UNIVESP)</strong> com <strong>2 anos de atua&ccedil;&atilde;o corporativa</strong> em dados, banco de dados relacional e sistemas anal&iacute;ticos na multinacional <strong>Nova Smar S/A</strong>. Experi&ecirc;ncia em modelagem e otimiza&ccedil;&atilde;o <strong>Oracle PL/SQL</strong> integrada ao ERP <strong>TOTVS Protheus</strong>, constru&ccedil;&atilde;o de dashboards gerenciais, pipelines de <strong>Machine Learning em Python</strong> (LightGBM, Scikit-Learn, SHAP / XAI), estat&iacute;stica aplicada (Z-Score, Monte Carlo) e <strong>Power BI Avan&ccedil;ado (DAX)</strong>. Vis&atilde;o de neg&oacute;cio consolidada por 5 anos de gest&atilde;o orientada a KPIs no e-commerce (Mercadol&iacute;der).
 </p>
 
 <div class="section-title">HABILIDADES T&Eacute;CNICAS</div>
 <div class="skills-list">
-  <p><span class="skills-label">Ci&ecirc;ncia de Dados &amp; ML:</span> Python 3.11, Pandas, NumPy, Scikit-Learn, LightGBM, XGBoost, SHAP (Explainable AI), Feature Engineering, Valida&ccedil;&atilde;o Cruzada, Estat&iacute;stica Aplicada (Z-Score, Simula&ccedil;&atilde;o Monte Carlo), Web Scraping.</p>
-  <p><span class="skills-label">Bancos de Dados &amp; Engenharia:</span> Oracle Database 12c (PL/SQL, Triggers, Procedures, Views, Otimiza&ccedil;&atilde;o &ndash; 82h Alura), PostgreSQL, MySQL, SQL Server, Redis, Integra&ccedil;&atilde;o ERP TOTVS Protheus, ETL e Automa&ccedil;&atilde;o de Rotinas de Dados.</p>
-  <p><span class="skills-label">BI &amp; Visualiza&ccedil;&atilde;o:</span> Power BI Avan&ccedil;ado (DAX, Power Query, Modelagem Star Schema &ndash; 32h SENAI), Streamlit, Dashboards Web Anal&iacute;ticos (PHP/JS, TypeScript, React, TradingView Canvas), Storytelling com Dados.</p>
-  <p><span class="skills-label">Engenharia &amp; Deploy de Modelos:</span> Git &amp; GitHub, Docker &amp; Compose, GitHub Actions (CI/CD), APIs REST (FastAPI, C# .NET 8, Java 21), Testes Automatizados, Linux, Windows, White Belt Six Sigma.</p>
-  <p><span class="skills-label">Idiomas:</span> Portugu&ecirc;s (Nativo), Ingl&ecirc;s (B2 &ndash; Intermedi&aacute;rio Avan&ccedil;ado), Alem&atilde;o (A1 &ndash; B&aacute;sico).</p>
+  <p><span class="skills-label">Ci&ecirc;ncia de Dados &amp; ML:</span> Python 3.11, Pandas, NumPy, Scikit-Learn, LightGBM, XGBoost, SHAP (Explainable AI), Feature Engineering, Valida&ccedil;&atilde;o Cruzada, Estat&iacute;stica (Z-Score, Simula&ccedil;&atilde;o Monte Carlo), Web Scraping.</p>
+  <p><span class="skills-label">SQL, Bancos &amp; ETL:</span> Oracle Database 12c (PL/SQL, Triggers, Procedures, Views, Otimiza&ccedil;&atilde;o &ndash; 96h Alura), PostgreSQL, MySQL, SQL Server, Redis, Integra&ccedil;&atilde;o ERP TOTVS Protheus, Saneamento e Concilia&ccedil;&atilde;o de Dados.</p>
+  <p><span class="skills-label">BI, Visualiza&ccedil;&atilde;o &amp; Engenharia:</span> Power BI Avan&ccedil;ado (DAX, Power Query, Star Schema &ndash; 32h SENAI), Streamlit, Dashboards Web (TypeScript, React, PHP/JS), Git, Docker, CI/CD, APIs REST (FastAPI, .NET 8, Java 21), White Belt Six Sigma.</p>
+  <p><span class="skills-label">Idiomas:</span> Portugu&ecirc;s (Nativo) &bull; Ingl&ecirc;s (B2 &ndash; Intermedi&aacute;rio Avan&ccedil;ado) &bull; Alem&atilde;o (A1 &ndash; B&aacute;sico).</p>
 </div>
 
 <div class="section-title">EXPERI&Ecirc;NCIA PROFISSIONAL</div>
 
 <div class="job">
-  <div class="job-header">Desenvolvedor de Software &amp; Dados (Est&aacute;gio) | Nova Smar S/A | Sert&atilde;ozinho, SP</div>
-  <div class="job-period">12/2024 &ndash; 12/2026 (2 anos completos)</div>
+  <div class="job-row">
+    <div class="job-header">Desenvolvedor de Software &amp; Dados (Est&aacute;gio) | Nova Smar S/A &ndash; Sert&atilde;ozinho, SP</div>
+    <div class="job-period">12/2024 &ndash; 12/2026 (2 anos)</div>
+  </div>
   <ul>
-    <li>Desenvolveu e implantou em produ&ccedil;&atilde;o dashboard anal&iacute;tico financeiro em intranet (Oracle PL/SQL, PHP OCI8, JavaScript) integrado ao ERP TOTVS Protheus, substituindo planilhas manuais por indicadores em tempo real de fluxo de caixa di&aacute;rio e mensal para a controladoria.</li>
-    <li>Construiu consultas SQL complexas, triggers e procedures PL/SQL em Oracle DB e MySQL para automa&ccedil;&atilde;o de valida&ccedil;&otilde;es, saneamento de base e integridade transacional de dados corporativos.</li>
-    <li>Criou relat&oacute;rios anal&iacute;ticos de contabilidade e concilia&ccedil;&atilde;o de estoque que viabilizaram a conclus&atilde;o do invent&aacute;rio corporativo anual da empresa em tempo recorde em 2025.</li>
-    <li>Atuou no diagn&oacute;stico de inconsist&ecirc;ncias em bancos de dados, levantamento de requisitos anal&iacute;ticos junto &agrave;s &aacute;reas de neg&oacute;cio e documenta&ccedil;&atilde;o t&eacute;cnica de processos.</li>
+    <li>Desenvolveu em produ&ccedil;&atilde;o dashboard anal&iacute;tico financeiro (Oracle PL/SQL, PHP OCI8, JS) integrado ao <strong>TOTVS Protheus</strong>, substituindo planilhas manuais por indicadores em tempo real de fluxo de caixa para a controladoria.</li>
+    <li>Escreveu consultas SQL complexas, triggers e procedures PL/SQL (Oracle DB e MySQL) para automa&ccedil;&atilde;o de valida&ccedil;&otilde;es, saneamento de base e integridade transacional de dados corporativos.</li>
+    <li>Construiu relat&oacute;rios anal&iacute;ticos de contabilidade e concilia&ccedil;&atilde;o de estoque decisivos para a conclus&atilde;o do <strong>invent&aacute;rio corporativo em tempo recorde em 2025</strong>.</li>
   </ul>
 </div>
 
 <div class="job">
-  <div class="job-header">Assistente de E-commerce | Limiar Games Store | Sert&atilde;ozinho, SP</div>
-  <div class="job-period">09/2024 &ndash; 11/2024</div>
+  <div class="job-row">
+    <div class="job-header">An&aacute;lise Comercial &amp; E-commerce | Canivete da Ro&ccedil;a (Pr&oacute;prio) &amp; Limiar Games Store</div>
+    <div class="job-period">09/2019 &ndash; 11/2024 (5 anos)</div>
+  </div>
   <ul>
-    <li>Acompanhou indicadores de convers&atilde;o, precifica&ccedil;&atilde;o e acuracidade de estoque f&iacute;sico integrado em m&uacute;ltiplos marketplaces (Mercado Livre, Shopee e Magalu).</li>
+    <li>Conduziu an&aacute;lise de margem, precifica&ccedil;&atilde;o, giro de estoque e ROAS em campanhas pagas em m&uacute;ltiplos marketplaces, conquistando a qualifica&ccedil;&atilde;o <strong>Mercadol&iacute;der em menos de 1 ano</strong>.</li>
   </ul>
 </div>
 
-<div class="page-break"></div>
+<div class="section-title">PROJETOS DE DADOS, BI &amp; MACHINE LEARNING (PRODU&Ccedil;&Atilde;O &amp; GITHUB)</div>
 
 <div class="job">
-  <div class="job-header">Aut&ocirc;nomo em E-commerce | Canivete da Ro&ccedil;a | Sert&atilde;ozinho, SP</div>
-  <div class="job-period">09/2019 &ndash; 08/2024</div>
+  <div class="job-row">
+    <div class="job-header">Im&oacute;veis Pricing ML &ndash; Intelig&ecirc;ncia Imobili&aacute;ria | Python 3.11 &middot; LightGBM &middot; SHAP &middot; Streamlit</div>
+    <div class="job-period">R&sup2; = 0.835 &bull; +1.100 registros</div>
+  </div>
   <ul>
-    <li>Conduziu an&aacute;lise de margem, precifica&ccedil;&atilde;o, giro de estoque e retorno sobre investimento (ROAS) em campanhas de tr&aacute;fego pago por 5 anos, alcan&ccedil;ando a qualifica&ccedil;&atilde;o <strong>Mercadol&iacute;der em menos de 1 ano</strong>.</li>
-  </ul>
-</div>
-
-<div class="section-title">PROJETOS DE DADOS, BI &amp; MACHINE LEARNING (GITHUB P&Uacute;BLICO)</div>
-
-<div class="job">
-  <div class="job-header">Im&oacute;veis Pricing ML &ndash; Intelig&ecirc;ncia Imobili&aacute;ria | Python 3.11 &middot; LightGBM &middot; SHAP &middot; Streamlit</div>
-  <ul>
-    <li>Pipeline End-to-End de Ci&ecirc;ncia de Dados cobrindo coleta automatizada (web scraping de +1.100 an&uacute;ncios reais), limpeza, an&aacute;lise explorat&oacute;ria (EDA) e engenharia de atributos espaciais.</li>
-    <li>Treinamento e valida&ccedil;&atilde;o cruzada com <strong>LightGBM atingindo R&sup2; = 0.835</strong>, combinado com explicabilidade de infer&ecirc;ncias em Reais via <strong>SHAP (Explainable AI)</strong> e simulador interativo em Streamlit.</li>
+    <li>Pipeline End-to-End: coleta via web scraping (+1.100 an&uacute;ncios reais), limpeza, EDA, engenharia de atributos espaciais, valida&ccedil;&atilde;o cruzada com <strong>LightGBM (R&sup2; = 0.835)</strong> e explicabilidade em Reais via <strong>SHAP (XAI)</strong> em simulador Streamlit.</li>
   </ul>
 </div>
 
 <div class="job">
-  <div class="job-header">Fraud Detection &amp; Risk Engine | Estat&iacute;stica (Z-Score) &middot; Haversine &middot; Redis Lua &middot; Java 21</div>
+  <div class="job-row">
+    <div class="job-header">Fraud Detection &amp; Risk Engine | Estat&iacute;stica (Z-Score) &middot; Haversine &middot; Redis Lua &middot; Java 21</div>
+    <div class="job-period">&lt;10ms &bull; 46+ Testes &bull; 9 ADRs</div>
+  </div>
   <ul>
-    <li>Motor determin&iacute;stico e estat&iacute;stico de detec&ccedil;&atilde;o de fraudes em tempo real (<strong>&lt;10ms</strong>) com 7 regras anal&iacute;ticas, incluindo desvio de perfil comportamental via <strong>Z-Score (&ge; 3.0 desvios padr&atilde;o)</strong>, <em>Impossible Travel</em> via f&oacute;rmula de Haversine (&gt;800 km/h) e detec&ccedil;&atilde;o de <em>Smurfing/Structuring</em>.</li>
-    <li>Janela deslizante at&ocirc;mica em Redis ZSET + Lua, 46+ testes automatizados (Testcontainers / PostgreSQL) e 9 ADRs documentando trade-offs estat&iacute;sticos e arquiteturais.</li>
+    <li>Motor anal&iacute;tico de detec&ccedil;&atilde;o de anomalias em tempo real com 7 regras: desvio comportamental via <strong>Z-Score (&ge; 3.0&sigma;)</strong>, <em>Impossible Travel</em> (Haversine &gt;800 km/h), detec&ccedil;&atilde;o de <em>Smurfing</em> e janela deslizante at&ocirc;mica em Redis Lua.</li>
   </ul>
 </div>
 
 <div class="job">
-  <div class="job-header">AgroFinance RWA Analytics Dashboard | Simula&ccedil;&atilde;o Monte Carlo &middot; Decimal.js &middot; 138 Testes</div>
+  <div class="job-row">
+    <div class="job-header">AgroFinance RWA Analytics &amp; FinRisk Hub | Monte Carlo &middot; Decimal.js &middot; TypeScript</div>
+    <div class="job-period">162 Testes &bull; 60 FPS</div>
+  </div>
   <ul>
-    <li>Plataforma anal&iacute;tica de risco e cust&oacute;dia para o agroneg&oacute;cio com <strong>simula&ccedil;&atilde;o estoc&aacute;stica de Monte Carlo</strong> executada em Web Worker a 60 FPS e aritm&eacute;tica financeira de precis&atilde;o exata (Decimal.js).</li>
-    <li>Visualiza&ccedil;&atilde;o de s&eacute;ries temporais em TradingView Canvas e cobertura de 130 testes unit&aacute;rios Vitest + 8 su&iacute;tes E2E Playwright.</li>
+    <li>Modelagem quantitativa de risco financeiro com <strong>simula&ccedil;&atilde;o estoc&aacute;stica de Monte Carlo</strong> em Web Worker a 60 FPS, aritm&eacute;tica exata (Decimal.js) e visualiza&ccedil;&atilde;o de s&eacute;ries temporais interativas.</li>
   </ul>
 </div>
 
 <div class="job">
-  <div class="job-header">FinRisk Operations Hub | Cockpit Anal&iacute;tico de Risco &middot; Angular 19 &middot; Web Workers &middot; Docker</div>
+  <div class="job-row">
+    <div class="job-header">Novo Clube &ndash; Novo Shopping (PWA) | Analytics de Fidelidade &middot; ES6+ &middot; WebRTC &middot; Vercel</div>
+    <div class="job-period">Co-desenvolvido em equipe</div>
+  </div>
   <ul>
-    <li>Cockpit executivo unificando telemetria de filas de pedidos e scoring de risco em tempo real, com simula&ccedil;&atilde;o Monte Carlo client-side e 24 testes automatizados.</li>
+    <li>Desenvolvido em conjunto com <strong>Gabriel Selin (github.com/gselin)</strong> para TCC de Publicidade (em produ&ccedil;&atilde;o na Vercel): motor duplo de pontua&ccedil;&atilde;o, painel de KPIs de engajamento e hist&oacute;rico transacional de notas fiscais por perfil.</li>
   </ul>
 </div>
 
-<div class="section-title">FORMA&Ccedil;&Atilde;O ACAD&Ecirc;MICA</div>
+<div class="section-title">FORMA&Ccedil;&Atilde;O ACAD&Ecirc;MICA &amp; CERTIFICA&Ccedil;&Otilde;ES EM DADOS (+400H)</div>
 <div class="job">
-  <div class="job-header">Bacharelado em Ci&ecirc;ncia de Dados | UNIVESP &ndash; Universidade Virtual do Estado de S&atilde;o Paulo</div>
-  <div class="job-period">07/2024 &ndash; Previs&atilde;o de Conclus&atilde;o: Junho/2027 (1&ordm; Semestre) | Sert&atilde;ozinho, SP</div>
-  <p>Forma&ccedil;&atilde;o universit&aacute;ria p&uacute;blica com foco em probabilidade e estat&iacute;stica, modelagem de bancos de dados, minera&ccedil;&atilde;o de dados, aprendizado de m&aacute;quina, governan&ccedil;a de dados e projetos integradores aplicados.</p>
+  <div class="job-row">
+    <div class="job-header">Bacharelado em Ci&ecirc;ncia de Dados | UNIVESP &ndash; Universidade Virtual do Estado de S&atilde;o Paulo</div>
+    <div class="job-period">07/2024 &ndash; Prev. 06/2027</div>
+  </div>
 </div>
-
-<div class="section-title">CERTIFICA&Ccedil;&Otilde;ES EM DADOS, BI &amp; ENGENHARIA (+400H CERTIFICADAS)</div>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6pt; font-size: 8.2pt;">
+<div class="two-col">
   <div>
-    <div class="cert-category">Banco de Dados, SQL &amp; BI</div>
     <ul>
-      <li>Trilha | Consultas com Oracle Database (82h) &ndash; Alura, 2025</li>
-      <li>Curso | Admin Oracle DB: Seguran&ccedil;a e Otimiza&ccedil;&atilde;o (14h) &ndash; Alura, 2025</li>
-      <li>Curso | Power BI Avan&ccedil;ado (32h) &ndash; SENAI, 2025</li>
-    </ul>
-    <div class="cert-category">Qualidade &amp; Melhoria Cont&iacute;nua</div>
-    <ul>
-      <li>White Belt Six Sigma (2h) &ndash; RL &amp; Associados / UNIVESP, 2026</li>
-      <li>Curso | QA: Plano de Testes e Gest&atilde;o de Bugs (8h) &ndash; Alura, 2025</li>
-      <li>Curso | Equipes &Aacute;geis: Pap&eacute;is e Processos (8h) &ndash; Alura, 2025</li>
+      <li><strong>Trilha Consultas Oracle Database</strong> (82h) &ndash; Alura, 2025</li>
+      <li><strong>Admin Oracle DB: Seguran&ccedil;a e Otimiza&ccedil;&atilde;o</strong> (14h) &ndash; Alura, 2025</li>
+      <li><strong>Power BI Avan&ccedil;ado (DAX &amp; Modelagem)</strong> (32h) &ndash; SENAI, 2025</li>
     </ul>
   </div>
   <div>
-    <div class="cert-category">Engenharia, APIs &amp; IA</div>
     <ul>
-      <li>Curso | GitHub Copilot e ChatGPT para Produtividade (8h) &ndash; Alura, 2025</li>
-      <li>Curso | Swagger: Documentando APIs e Integra&ccedil;&otilde;es (8h) &ndash; Alura, 2025</li>
-      <li>Curso | Entrega Cont&iacute;nua e CI/CD (8h) &ndash; Alura, 2025</li>
-      <li>Curso | Git e GitHub: Controle de Vers&atilde;o (8h) &ndash; Alura, 2025</li>
-      <li>Trilha | PHP Web &amp; Desenvolvimento Front-end (112h) &ndash; Alura, 2025</li>
+      <li><strong>White Belt Six Sigma</strong> &ndash; RL &amp; Associados / UNIVESP, 2026</li>
+      <li><strong>QA, APIs (Swagger), Git &amp; CI/CD</strong> (32h) &ndash; Alura, 2025</li>
+      <li><strong>IA &amp; Produtividade T&eacute;cnica (Copilot/GPT)</strong> (8h) &ndash; Alura, 2025</li>
+    </ul>
+  </div>
+</div>
+
+</body>
+</html>"""
+
+
+def generate_suporte_html():
+    return f"""<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>CURRICULO - FELIPE GARDENGHI - SUPORTE TÉCNICO</title>
+<style>{CSS_STYLES}</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="name">FELIPE GARDENGHI</div>
+  <div class="role">ANALISTA DE SUPORTE T&Eacute;CNICO &amp; SUSTENTA&Ccedil;&Atilde;O DE SISTEMAS (TI / N2) | TOTVS PROTHEUS &amp; ORACLE</div>
+  <div class="contact-info">
+    Sert&atilde;ozinho, SP | (16) 99373-3667 | <a href="mailto:felipegg.dev@gmail.com">felipegg.dev@gmail.com</a><br>
+    <a href="https://linkedin.com/in/felipegardenghi">linkedin.com/in/felipegardenghi</a> | <a href="https://github.com/felipegardenghidev">github.com/felipegardenghidev</a> | <a href="https://felipegardenghi.com.br/tech">felipegardenghi.com.br/tech</a>
+  </div>
+</div>
+
+<div class="section-title">RESUMO PROFISSIONAL</div>
+<p>
+Analista de suporte t&eacute;cnico com <strong>2 anos de experi&ecirc;ncia corporativa</strong> na multinacional <strong>Nova Smar S/A</strong> e graduando em <strong>Ci&ecirc;ncia de Dados (UNIVESP)</strong>. S&oacute;lida viv&ecirc;ncia em suporte N1/N2 (presencial e remoto), sustenta&ccedil;&atilde;o e integra&ccedil;&atilde;o do ERP <strong>TOTVS Protheus</strong>, administra&ccedil;&atilde;o e consultas em <strong>Oracle PL/SQL, MySQL e PostgreSQL</strong>, ambientes <strong>Windows e Linux</strong>, VPN (OpenVPN) e acesso remoto. Bagagem t&eacute;cnica em desenvolvimento (PHP, Python, JS, REST APIs, Git) que acelera a an&aacute;lise de logs, resolu&ccedil;&atilde;o proativa de incidentes e automa&ccedil;&atilde;o de rotinas operacionais.
+</p>
+
+<div class="section-title">HABILIDADES T&Eacute;CNICAS</div>
+<div class="skills-list">
+  <p><span class="skills-label">Service Desk &amp; Processos:</span> Zendesk, JIRA Service Management, Confluence, Gest&atilde;o de Incidentes e SLA, Elabora&ccedil;&atilde;o de POPs/Manuais, ITIL, Kanban/Scrum, White Belt Six Sigma.</p>
+  <p><span class="skills-label">Sistemas, Redes &amp; Remoto:</span> Windows 10/11, Windows Server, Linux (Ubuntu, Debian, Kali), VPN (OpenVPN), AnyDesk, TeamViewer, VNC, RDP, TCP/IP, DNS, DHCP, Scripts Bash/PowerShell.</p>
+  <p><span class="skills-label">ERP &amp; Bancos de Dados:</span> TOTVS Protheus, Bling, Oracle PL/SQL (Triggers, Procedures, Diagn&oacute;stico e Otimiza&ccedil;&atilde;o &ndash; 96h Alura), MySQL, PostgreSQL, Concilia&ccedil;&atilde;o Cont&aacute;bil e Estoque.</p>
+  <p><span class="skills-label">Diagn&oacute;stico &amp; Automa&ccedil;&atilde;o:</span> Postman, Swagger/OpenAPI, REST APIs, Python, PHP, JavaScript/TypeScript, Git/GitHub, Docker (b&aacute;sico), Power BI Avan&ccedil;ado (DAX &ndash; 32h SENAI).</p>
+  <p><span class="skills-label">Idiomas:</span> Portugu&ecirc;s (Nativo) &bull; Ingl&ecirc;s (B2 &ndash; Intermedi&aacute;rio Avan&ccedil;ado) &bull; Alem&atilde;o (A1 &ndash; B&aacute;sico).</p>
+</div>
+
+<div class="section-title">EXPERI&Ecirc;NCIA PROFISSIONAL</div>
+
+<div class="job">
+  <div class="job-row">
+    <div class="job-header">Estagi&aacute;rio de T.I. / Suporte &amp; Sistemas | Nova Smar S/A &ndash; Sert&atilde;ozinho, SP</div>
+    <div class="job-period">12/2024 &ndash; 12/2026 (2 anos)</div>
+  </div>
+  <ul>
+    <li>Prestou suporte t&eacute;cnico presencial e remoto a colaboradores de m&uacute;ltiplos departamentos, conduzindo triagem, diagn&oacute;stico e resolu&ccedil;&atilde;o de incidentes de hardware, software, rede e acessos com alto &iacute;ndice de resolu&ccedil;&atilde;o no primeiro contato.</li>
+    <li>Elaborou manuais t&eacute;cnicos, procedimentos operacionais padr&atilde;o (POP) e ministrou treinamentos pr&aacute;ticos de ferramentas corporativas para usu&aacute;rios finais.</li>
+    <li>Sustentou e evoluiu dashboard financeiro em intranet (PHP, JS, Oracle PL/SQL) integrado ao ERP <strong>TOTVS Protheus</strong>, substituindo controles manuais por relat&oacute;rios audit&aacute;veis.</li>
+    <li>Implementou triggers e procedures PL/SQL (Oracle DB e MySQL) para automatizar rotinas de valida&ccedil;&atilde;o, prevenindo inconsist&ecirc;ncias de base e reduzindo chamados recorrentes.</li>
+    <li>Criou relat&oacute;rios de contabilidade e estoque que viabilizaram a conclus&atilde;o do <strong>invent&aacute;rio f&iacute;sico corporativo em tempo recorde em 2025</strong>.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-row">
+    <div class="job-header">Assistente de E-commerce &amp; Opera&ccedil;&otilde;es | Limiar Games Store &ndash; Sert&atilde;ozinho, SP</div>
+    <div class="job-period">09/2024 &ndash; 11/2024</div>
+  </div>
+  <ul>
+    <li>Atendimento presencial e digital (d&uacute;vidas, trocas e p&oacute;s-venda), confer&ecirc;ncia de pedidos e integra&ccedil;&atilde;o de sistemas de expedi&ccedil;&atilde;o e estoque com marketplaces.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-row">
+    <div class="job-header">Aut&ocirc;nomo em E-commerce &amp; Atendimento | Canivete da Ro&ccedil;a &ndash; Sert&atilde;ozinho, SP</div>
+    <div class="job-period">09/2019 &ndash; 08/2024 (5 anos)</div>
+  </div>
+  <ul>
+    <li>Liderou atendimento ao cliente, suporte p&oacute;s-venda e resolu&ccedil;&atilde;o de chamados em marketplaces por 5 anos, conquistando o selo <strong>Mercadol&iacute;der em menos de 1 ano</strong> com m&aacute;xima reputa&ccedil;&atilde;o.</li>
+  </ul>
+</div>
+
+<div class="section-title">PROJETO EM PRODU&Ccedil;&Atilde;O (TRABALHO EM EQUIPE)</div>
+<div class="job">
+  <div class="job-row">
+    <div class="job-header">Novo Clube &ndash; Novo Shopping (PWA) | ES6+ &middot; Service Worker &middot; WebRTC &middot; Vercel</div>
+    <div class="job-period">Co-desenvolvido em equipe</div>
+  </div>
+  <ul>
+    <li>PWA de fidelidade desenvolvido em conjunto com <strong>Gabriel Selin (github.com/gselin)</strong> para TCC de Publicidade (publicado na Vercel), projetado para alta estabilidade em celulares, tablets/totens e desktop com suporte offline.</li>
+  </ul>
+</div>
+
+<div class="section-title">FORMA&Ccedil;&Atilde;O ACAD&Ecirc;MICA &amp; CERTIFICA&Ccedil;&Otilde;ES (+400H)</div>
+<div class="job">
+  <div class="job-row">
+    <div class="job-header">Bacharelado em Ci&ecirc;ncia de Dados | UNIVESP &ndash; Universidade Virtual do Estado de S&atilde;o Paulo</div>
+    <div class="job-period">07/2024 &ndash; Prev. 06/2027</div>
+  </div>
+</div>
+<div class="two-col">
+  <div>
+    <ul>
+      <li><strong>Consultas &amp; Admin Oracle Database</strong> (96h) &ndash; Alura, 2025</li>
+      <li><strong>Power BI Avan&ccedil;ado</strong> (32h) &ndash; SENAI, 2025</li>
+      <li><strong>QA: Plano de Testes e Gest&atilde;o de Bugs</strong> (8h) &ndash; Alura, 2025</li>
+    </ul>
+  </div>
+  <div>
+    <ul>
+      <li><strong>White Belt Six Sigma</strong> &ndash; RL &amp; Associados / UNIVESP, 2026</li>
+      <li><strong>Git, CI/CD, Swagger &amp; Equipes &Aacute;geis</strong> (32h) &ndash; Alura, 2025</li>
+      <li><strong>PHP Web, Front-end &amp; IA Produtividade</strong> (120h) &ndash; Alura, 2025</li>
     </ul>
   </div>
 </div>
@@ -510,7 +488,6 @@ Graduando em <strong>Bacharelado em Ci&ecirc;ncia de Dados (UNIVESP)</strong> co
 
 def find_browser_cmd():
     import shutil
-    # 1. Windows paths
     for path in [
         r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe',
         r'C:\Program Files\Microsoft\Edge\Application\msedge.exe',
@@ -519,11 +496,9 @@ def find_browser_cmd():
     ]:
         if os.path.exists(path):
             return [path]
-    # 2. Flatpak Brave
     if shutil.which('flatpak'):
         if subprocess.run(['flatpak', 'info', 'com.brave.Browser'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
             return ['flatpak', 'run', '--filesystem=host', 'com.brave.Browser']
-    # 3. Linux native binaries
     for b in ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser', 'microsoft-edge', 'brave-browser']:
         if shutil.which(b):
             return [b]
@@ -545,7 +520,7 @@ def render_pdf(html_content, output_pdf):
         '--disable-gpu',
         '--no-pdf-header-footer',
         f'--print-to-pdf={output_pdf}',
-        file_url
+        file_url,
     ]
     subprocess.run(cmd, check=True)
 
@@ -558,21 +533,11 @@ def render_pdf(html_content, output_pdf):
     if os.path.exists(temp_html):
         os.remove(temp_html)
 
-    pages = 0
-    doc = None
-    if fitz:
-        doc = fitz.open(output_pdf)
-        pages = len(doc)
-    else:
-        try:
-            out = subprocess.check_output(["pdfinfo", output_pdf], text=True)
-            for line in out.splitlines():
-                if "Pages:" in line:
-                    pages = int(line.split(":")[1].strip())
-        except Exception:
-            pages = 2
-
-    print(f"Generated '{os.path.basename(output_pdf)}': {pages} pages, {os.path.getsize(output_pdf)} bytes")
+    doc = fitz.open(output_pdf) if fitz else None
+    pages = len(doc) if doc else 1
+    print(f"Generated '{os.path.basename(output_pdf)}': {pages} page(s), {os.path.getsize(output_pdf)} bytes")
+    if pages != 1:
+        raise RuntimeError(f"Expected 1 page for {os.path.basename(output_pdf)}, got {pages} pages!")
     return doc
 
 
@@ -590,46 +555,40 @@ if __name__ == '__main__':
     resume_pub = os.path.join(BASE_DIR, 'public', 'resume')
     os.makedirs(resume_pub, exist_ok=True)
 
-    def export_preview_pages(doc, pdf_path, root_prefix, pub_prefix):
-        if doc:
-            for i, p in enumerate(doc):
-                png_root = os.path.join(BASE_DIR, f'{root_prefix}-{i+1}.png')
-                png_pub = os.path.join(resume_pub, f'{pub_prefix}-{i+1}.png')
-                webp_pub = os.path.join(resume_pub, f'{pub_prefix}-{i+1}.webp')
-                pix = p.get_pixmap(dpi=150)
-                pix.save(png_root)
-                pix.save(png_pub)
-                with Image.open(png_pub) as im:
-                    im.convert('RGB').save(webp_pub, format='WEBP', quality=88, method=6)
-        else:
-            subprocess.run(["pdftoppm", "-png", "-r", "150", pdf_path, os.path.join(BASE_DIR, root_prefix)], check=False)
+    def export_preview_page(doc, root_prefix, pub_prefix):
+        if not doc:
+            return
+        pix = doc[0].get_pixmap(dpi=160)
+        png_root = os.path.join(BASE_DIR, f'{root_prefix}-1.png')
+        png_pub = os.path.join(resume_pub, f'{pub_prefix}-1.png')
+        webp_pub = os.path.join(resume_pub, f'{pub_prefix}-1.webp')
+        pix.save(png_root)
+        pix.save(png_pub)
+        with Image.open(png_pub) as im:
+            im.convert('RGB').save(webp_pub, format='WEBP', quality=90, method=6)
 
-    export_preview_pages(doc_dev, dev_pdf, 'new_dev_page', 'page')
-    export_preview_pages(doc_dados, dados_pdf, 'new_dados_page', 'dados-page')
-    export_preview_pages(doc_suporte, suporte_pdf, 'new_suporte_page', 'suporte-page')
+    export_preview_page(doc_dev, 'new_dev_page', 'page')
+    export_preview_page(doc_dados, 'new_dados_page', 'dados-page')
+    export_preview_page(doc_suporte, 'new_suporte_page', 'suporte-page')
 
     # Synchronize all developer CV copies in the repository
     dev_bytes = open(dev_pdf, 'rb').read()
-    destinations = [
+    for dest in [
         os.path.join(BASE_DIR, 'felipe-gardenghi-cv.pdf'),
         os.path.join(BASE_DIR, 'public', 'felipe-gardenghi-cv.pdf'),
         os.path.join(resume_pub, 'felipe-gardenghi-cv.pdf'),
         os.path.join(BASE_DIR, 'resume', 'felipe-gardenghi-cv.pdf'),
-    ]
-    for dest in destinations:
+    ]:
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         with open(dest, 'wb') as f:
             f.write(dev_bytes)
         print(f"Synced -> {dest}")
 
-    dados_bytes = open(dados_pdf, 'rb').read()
-    dados_dest = os.path.join(resume_pub, 'felipe-gardenghi-dados.pdf')
-    with open(dados_dest, 'wb') as f:
-        f.write(dados_bytes)
-    print(f"Synced -> {dados_dest}")
-
-    suporte_bytes = open(suporte_pdf, 'rb').read()
-    suporte_dest = os.path.join(resume_pub, 'felipe-gardenghi-suporte.pdf')
-    with open(suporte_dest, 'wb') as f:
-        f.write(suporte_bytes)
-    print(f"Synced -> {suporte_dest}")
+    for src_pdf, target_name in [
+        (dados_pdf, 'felipe-gardenghi-dados.pdf'),
+        (suporte_pdf, 'felipe-gardenghi-suporte.pdf'),
+    ]:
+        dest = os.path.join(resume_pub, target_name)
+        with open(dest, 'wb') as f:
+            f.write(open(src_pdf, 'rb').read())
+        print(f"Synced -> {dest}")

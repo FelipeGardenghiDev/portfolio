@@ -88,6 +88,10 @@
   justify-content: center;
 }
 
+.cv-pages-grid--single {
+  grid-template-columns: minmax(0, 740px);
+}
+
 @media (max-width: 600px) {
   .cv-modal-container {
     width: 96vw;

@@ -144,16 +144,10 @@ const COMMON_I18N = {
     de: 'Lebenslauf-Fenster schließen',
   },
   page1Label: {
-    pt: '// PÁGINA 1 — PERFIL, HABILIDADES & EXPERIÊNCIA',
-    en: '// PAGE 1 — PROFILE, SKILLS & EXPERIENCE',
-    es: '// PÁGINA 1 — PERFIL, HABILIDADES Y EXPERIENCIA',
-    de: '// SEITE 1 — PROFIL, KOMPETENZEN & ERFAHRUNG',
-  },
-  page2Label: {
-    pt: '// PÁGINA 2 — PROJETOS, FORMAÇÃO & CURSOS',
-    en: '// PAGE 2 — PROJECTS, EDUCATION & COURSES',
-    es: '// PÁGINA 2 — PROYECTOS, FORMACIÓN Y CURSOS',
-    de: '// SEITE 2 — PROJEKTE, STUDIUM & ZERTIFIKATE',
+    pt: '// CURRÍCULO COMPLETO (1 PÁGINA A4)',
+    en: '// FULL RESUME (1-PAGE A4)',
+    es: '// CURRÍCULUM COMPLETO (1 PÁGINA A4)',
+    de: '// VOLLSTÄNDIGER LEBENSLAUF (1 SEITE A4)',
   },
   tabs: {
     dev: {
@@ -180,23 +174,21 @@ const COMMON_I18N = {
 const PROFILE_META = {
   dev: {
     badge: {
-      pt: '2 Páginas Verificadas · Backend & Full-Stack',
-      en: '2-Page Verified PDF · Backend & Full-Stack',
-      es: '2 Páginas Verificadas · Backend y Full-Stack',
-      de: '2 Seiten Verifiziert · Backend & Full-Stack',
+      pt: '1 Página Verificada · Backend & Full-Stack',
+      en: '1-Page Verified PDF · Backend & Full-Stack',
+      es: '1 Página Verificada · Backend y Full-Stack',
+      de: '1 Seite Verifiziert · Backend & Full-Stack',
     },
     subtitle: {
-      pt: 'DESENVOLVEDOR BACKEND / FULL-STACK | ENGENHARIA DE SOFTWARE, CIÊNCIA DE DADOS & IA',
-      en: 'BACKEND / FULL-STACK DEVELOPER | SOFTWARE ENGINEERING, DATA SCIENCE & AI',
-      es: 'DESARROLLADOR BACKEND / FULL-STACK | INGENIERÍA DE SOFTWARE, CIENCIA DE DATOS E IA',
-      de: 'BACKEND / FULL-STACK-ENTWICKLER | SOFTWARE ENGINEERING, DATA SCIENCE & KI',
+      pt: 'DESENVOLVEDOR BACKEND / FULL-STACK | C# .NET 8, JAVA 21, ORACLE PL/SQL, REACT & ANGULAR',
+      en: 'BACKEND / FULL-STACK DEVELOPER | C# .NET 8, JAVA 21, ORACLE PL/SQL, REACT & ANGULAR',
+      es: 'DESARROLLADOR BACKEND / FULL-STACK | C# .NET 8, JAVA 21, ORACLE PL/SQL, REACT Y ANGULAR',
+      de: 'BACKEND / FULL-STACK-ENTWICKLER | C# .NET 8, JAVA 21, ORACLE PL/SQL, REACT & ANGULAR',
     },
     pdfHref: '/resume/felipe-gardenghi-cv.pdf',
     pdfDownload: 'felipe-gardenghi-cv.pdf',
     p1Webp: '/resume/page-1.webp',
     p1Png: '/resume/page-1.png',
-    p2Webp: '/resume/page-2.webp',
-    p2Png: '/resume/page-2.png',
     alt: {
       pt: 'Currículo de Desenvolvedor de Felipe Gardenghi',
       en: "Felipe Gardenghi's Developer CV",
@@ -206,10 +198,10 @@ const PROFILE_META = {
   },
   dados: {
     badge: {
-      pt: '2 Páginas Verificadas · Analista & Cientista de Dados',
-      en: '2-Page Verified PDF · Data Analyst & Scientist',
-      es: '2 Páginas Verificadas · Analista y Científico de Datos',
-      de: '2 Seiten Verifiziert · Data Analyst & Scientist',
+      pt: '1 Página Verificada · Analista & Cientista de Dados',
+      en: '1-Page Verified PDF · Data Analyst & Scientist',
+      es: '1 Página Verificada · Analista y Científico de Datos',
+      de: '1 Seite Verifiziert · Data Analyst & Scientist',
     },
     subtitle: {
       pt: 'ANALISTA / CIENTISTA DE DADOS | PYTHON, SQL (ORACLE), POWER BI & MACHINE LEARNING',
@@ -221,8 +213,6 @@ const PROFILE_META = {
     pdfDownload: 'felipe-gardenghi-dados.pdf',
     p1Webp: '/resume/dados-page-1.webp',
     p1Png: '/resume/dados-page-1.png',
-    p2Webp: '/resume/dados-page-2.webp',
-    p2Png: '/resume/dados-page-2.png',
     alt: {
       pt: 'Currículo de Analista e Cientista de Dados de Felipe Gardenghi',
       en: "Felipe Gardenghi's Data Analyst & Scientist CV",
@@ -232,10 +222,10 @@ const PROFILE_META = {
   },
   suporte: {
     badge: {
-      pt: '2 Páginas Verificadas · Suporte N2 & Sustentação ERP',
-      en: '2-Page Verified PDF · Systems Support & ERP',
-      es: '2 Páginas Verificadas · Soporte N2 y ERP',
-      de: '2 Seiten Verifiziert · IT-Support L2 & ERP',
+      pt: '1 Página Verificada · Suporte N2 & Sustentação ERP',
+      en: '1-Page Verified PDF · Systems Support & ERP',
+      es: '1 Página Verificada · Soporte N2 y ERP',
+      de: '1 Seite Verifiziert · IT-Support L2 & ERP',
     },
     subtitle: {
       pt: 'ANALISTA DE SUPORTE TÉCNICO & SUSTENTAÇÃO DE SISTEMAS (TI / N2) | TOTVS PROTHEUS & ORACLE',
@@ -247,8 +237,6 @@ const PROFILE_META = {
     pdfDownload: 'felipe-gardenghi-suporte-n2.pdf',
     p1Webp: '/resume/suporte-page-1.webp',
     p1Png: '/resume/suporte-page-1.png',
-    p2Webp: '/resume/suporte-page-2.webp',
-    p2Png: '/resume/suporte-page-2.png',
     alt: {
       pt: 'Currículo de Suporte Técnico de Felipe Gardenghi',
       en: "Felipe Gardenghi's IT Support CV",
@@ -276,11 +264,7 @@ function updateModalView() {
 
   const page1Webp = document.getElementById('cv-page-1-webp');
   const page1Img = document.getElementById('cv-page-1-img');
-  const page2Webp = document.getElementById('cv-page-2-webp');
-  const page2Img = document.getElementById('cv-page-2-img');
-
   const page1Label = document.getElementById('cv-page-1-label');
-  const page2Label = document.getElementById('cv-page-2-label');
 
   // 1. Tab buttons label (4 languages)
   if (tabDev) tabDev.textContent = COMMON_I18N.tabs.dev[langKey];
@@ -300,19 +284,13 @@ function updateModalView() {
   if (downloadText) downloadText.textContent = COMMON_I18N.download[langKey];
   if (closeBtn) closeBtn.setAttribute('aria-label', COMMON_I18N.closeLabel[langKey]);
 
-  // 4. Page Labels & Image Sources (WebP + PNG)
+  // 4. Single-page Preview Label & Image Source (WebP + PNG)
   if (page1Label) page1Label.textContent = COMMON_I18N.page1Label[langKey];
-  if (page2Label) page2Label.textContent = COMMON_I18N.page2Label[langKey];
 
   const altBase = meta.alt[langKey];
   if (page1Webp) page1Webp.setAttribute('srcset', meta.p1Webp);
   if (page1Img) {
     page1Img.setAttribute('src', meta.p1Png);
-    page1Img.setAttribute('alt', `1 — ${altBase}`);
-  }
-  if (page2Webp) page2Webp.setAttribute('srcset', meta.p2Webp);
-  if (page2Img) {
-    page2Img.setAttribute('src', meta.p2Png);
-    page2Img.setAttribute('alt', `2 — ${altBase}`);
+    page1Img.setAttribute('alt', altBase);
   }
 }
