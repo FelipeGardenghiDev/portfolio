@@ -164,6 +164,30 @@ async function fetchTwitch(username, previous) {
   }
 }
 
+async function fetchGraphJson(urlStr, accessToken) {
+  const url = new URL(urlStr);
+  url.searchParams.set('access_token', accessToken);
+  const res = await fetch(url);
+  const text = await res.text();
+  let json = null;
+  try {
+    json = JSON.parse(text);
+  } catch {
+    // non-JSON
+  }
+  return { ok: res.ok, status: res.status, json, text };
+}
+
+function pickInstagramAccount(candidates, targetUsername) {
+  const valid = candidates.filter((c) => c && typeof c.followers_count === 'number');
+  if (valid.length === 0) return null;
+  const normalizedTarget = String(targetUsername || '').toLowerCase().replace(/^@/, '');
+  return (
+    valid.find((c) => String(c.username || '').toLowerCase() === normalizedTarget) ||
+    valid[0]
+  );
+}
+
 async function fetchInstagram(username, previous) {
   const igUserId = process.env.IG_USER_ID;
   const igAccessToken = process.env.IG_ACCESS_TOKEN;
@@ -173,16 +197,16 @@ async function fetchInstagram(username, previous) {
     return previous;
   }
 
-  // Instagram API with Instagram Login tokens typically start with "IG" (e.g. IGAA / IGQV)
-  // and work directly on graph.instagram.com/v21.0/me without requiring a Facebook Page or IG_USER_ID.
-  const useInstagramLoginApi = !igUserId || igAccessToken.startsWith('IG');
+  // Instagram Login tokens start with "IG" (graph.instagram.com);
+  // Unified Login / Facebook Business SUAT tokens start with "EAA" (graph.facebook.com).
+  const isIgLoginToken = igAccessToken.startsWith('IG');
 
   try {
     let activeToken = igAccessToken;
     let tokenRefreshedAt = previous?.tokenRefreshedAt || null;
 
     // Auto-refresh Instagram Login 60-day token every 15 days (must be >=24h old and <60d old)
-    if (useInstagramLoginApi) {
+    if (isIgLoginToken) {
       const nowMs = Date.now();
       const lastRefreshMs = tokenRefreshedAt ? Date.parse(tokenRefreshedAt) : NaN;
       const daysSinceRefresh = Number.isFinite(lastRefreshMs)
@@ -218,31 +242,99 @@ async function fetchInstagram(username, previous) {
       }
     }
 
-    const endpoint = useInstagramLoginApi
-      ? 'https://graph.instagram.com/v21.0/me'
-      : `https://graph.facebook.com/v21.0/${encodeURIComponent(igUserId)}`;
+    let resolved = null;
+    const errors = [];
 
-    const url = new URL(endpoint);
-    url.searchParams.set('fields', 'username,followers_count,media_count');
-    url.searchParams.set('access_token', activeToken);
+    if (isIgLoginToken) {
+      const r = await fetchGraphJson(
+        'https://graph.instagram.com/v21.0/me?fields=user_id,username,followers_count,media_count',
+        activeToken
+      );
+      if (r.ok && typeof r.json?.followers_count === 'number') {
+        resolved = r.json;
+      } else {
+        errors.push(`ig/me HTTP ${r.status}: ${r.json?.error?.message || r.text.slice(0, 120)}`);
+      }
+    } else if (igUserId) {
+      const r = await fetchGraphJson(
+        `https://graph.facebook.com/v21.0/${encodeURIComponent(igUserId)}?fields=id,username,followers_count,media_count`,
+        activeToken
+      );
+      if (r.ok && typeof r.json?.followers_count === 'number') {
+        resolved = r.json;
+      } else {
+        errors.push(`fb/${igUserId} HTTP ${r.status}: ${r.json?.error?.message || r.text.slice(0, 120)}`);
+      }
+    } else {
+      // Auto-discover Instagram Professional account from Unified Login / Facebook Graph token
+      // 1) me/accounts -> instagram_business_account
+      const pagesRes = await fetchGraphJson(
+        'https://graph.facebook.com/v21.0/me/accounts?fields=name,instagram_business_account{id,username,followers_count,media_count}',
+        activeToken
+      );
+      if (pagesRes.ok && Array.isArray(pagesRes.json?.data)) {
+        const igs = pagesRes.json.data.map((p) => p.instagram_business_account).filter(Boolean);
+        resolved = pickInstagramAccount(igs, username);
+      } else if (!pagesRes.ok) {
+        errors.push(`me/accounts HTTP ${pagesRes.status}: ${pagesRes.json?.error?.message || ''}`);
+      }
 
-    const res = await fetch(url);
-    if (!res.ok) {
-      const errText = await res.text().catch(() => '');
-      throw new Error(`Instagram API HTTP ${res.status}${errText ? `: ${errText.slice(0, 140)}` : ''}`);
+      // 2) me/assigned_instagram_accounts (System User / Unified Login)
+      if (!resolved) {
+        const assignedRes = await fetchGraphJson(
+          'https://graph.facebook.com/v21.0/me/assigned_instagram_accounts?fields=id,username,followers_count,media_count',
+          activeToken
+        );
+        if (assignedRes.ok && Array.isArray(assignedRes.json?.data)) {
+          resolved = pickInstagramAccount(assignedRes.json.data, username);
+        } else if (!assignedRes.ok) {
+          errors.push(`me/assigned_instagram_accounts HTTP ${assignedRes.status}: ${assignedRes.json?.error?.message || ''}`);
+        }
+      }
+
+      // 3) me/businesses -> owned_instagram_accounts / instagram_accounts
+      if (!resolved) {
+        const bizRes = await fetchGraphJson(
+          'https://graph.facebook.com/v21.0/me/businesses?fields=owned_instagram_accounts{id,username,followers_count,media_count},instagram_accounts{id,username,followers_count,media_count}',
+          activeToken
+        );
+        if (bizRes.ok && Array.isArray(bizRes.json?.data)) {
+          const igs = bizRes.json.data.flatMap((b) => [
+            ...(b.owned_instagram_accounts?.data || []),
+            ...(b.instagram_accounts?.data || []),
+          ]);
+          resolved = pickInstagramAccount(igs, username);
+        } else if (!bizRes.ok) {
+          errors.push(`me/businesses HTTP ${bizRes.status}: ${bizRes.json?.error?.message || ''}`);
+        }
+      }
+
+      // 4) Direct graph.facebook.com/v21.0/me or graph.instagram.com/v21.0/me
+      if (!resolved) {
+        for (const directUrl of [
+          'https://graph.facebook.com/v21.0/me?fields=id,username,followers_count,media_count',
+          'https://graph.instagram.com/v21.0/me?fields=id,username,followers_count,media_count',
+        ]) {
+          const dRes = await fetchGraphJson(directUrl, activeToken);
+          if (dRes.ok && typeof dRes.json?.followers_count === 'number') {
+            resolved = dRes.json;
+            break;
+          }
+          errors.push(`${new URL(directUrl).host}/me HTTP ${dRes.status}: ${dRes.json?.error?.message || ''}`);
+        }
+      }
     }
-    const data = await res.json();
 
-    if (typeof data.followers_count !== 'number') {
-      throw new Error('followers_count missing from Instagram API response');
+    if (!resolved || typeof resolved.followers_count !== 'number') {
+      throw new Error(errors.join(' | ') || 'followers_count not found on any Instagram Graph endpoint');
     }
 
-    console.log(`✓ Instagram (@${data.username || username}): ${data.followers_count} followers`);
+    console.log(`✓ Instagram (@${resolved.username || username}): ${resolved.followers_count} followers`);
 
     return {
-      username: data.username || username,
-      followers: Number(data.followers_count),
-      mediaCount: typeof data.media_count === 'number' ? Number(data.media_count) : previous?.mediaCount ?? null,
+      username: resolved.username || username,
+      followers: Number(resolved.followers_count),
+      mediaCount: typeof resolved.media_count === 'number' ? Number(resolved.media_count) : previous?.mediaCount ?? null,
       tokenRefreshedAt,
       source: 'api',
     };
