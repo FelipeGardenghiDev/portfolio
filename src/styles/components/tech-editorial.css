@@ -269,13 +269,13 @@
 .tech-hero-portrait-wrap {
   position: relative;
   width: min(88vw, 440px);
-  max-height: 62vh;
+  max-height: 64vh;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  margin-bottom: -72px;
+  margin-bottom: -76px;
   z-index: 1;
-  -webkit-mask-image: radial-gradient(ellipse 78% 82% at 50% 42%, #000 54%, transparent 98%);
-  mask-image: radial-gradient(ellipse 78% 82% at 50% 42%, #000 54%, transparent 98%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 66%, transparent 98%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 66%, transparent 98%);
 }
 
 .tech-hero-portrait-wrap picture {
@@ -288,8 +288,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 14%;
-  filter: contrast(1.04) brightness(0.94);
+  object-position: center 8%;
+  filter: contrast(1.04) brightness(0.96) drop-shadow(0 18px 36px rgba(0, 0, 0, 0.6));
   display: block;
 }
 
@@ -298,9 +298,9 @@
   inset: 0;
   background: linear-gradient(
     to bottom,
-    rgba(4, 7, 17, 0.15) 0%,
-    transparent 35%,
-    rgba(4, 7, 17, 0.65) 78%,
+    transparent 0%,
+    transparent 58%,
+    rgba(4, 7, 17, 0.72) 86%,
     var(--te-bg) 100%
   );
   pointer-events: none;
