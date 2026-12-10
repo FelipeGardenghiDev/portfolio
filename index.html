@@ -237,255 +237,539 @@
     </div>
 
     <!-- ══════════════════════════════════════════════════════════════════════════
-         SCREEN 2: TECH PROFILE (EXPERIÊNCIA CYBER BLUE / HIGH TECH WORKSTATION)
+         SCREEN 2: TECH PROFILE — EDITORIAL STUDIO LAYOUT (DARK / LIGHT CONTRAST)
          ══════════════════════════════════════════════════════════════════════════ -->
-    <div class="persona-view--tech">
-      <div class="figma-container">
+    <div class="persona-view--tech tech-ed-root">
 
-        <!-- Hero Profile Card -->
-        <header class="figma-hero-section">
-          <div class="figma-hero-card">
-            <div class="figma-avatar-wrapper">
-              <picture>
-                <source srcset="/images/felipe-dev.webp" type="image/webp" />
-                <img src="/images/felipe-dev.png" alt="Felipe Gardenghi - Desenvolvedor" class="figma-avatar-img" />
-              </picture>
+      <!-- Barra de Navegação Editorial Tech (com seletor de 4 idiomas consistente com /music) -->
+      <nav class="tech-navbar" aria-label="Navegação do Portfólio Tech">
+        <div class="tech-nav-inner">
+          <div class="tech-brand-group">
+            <a href="#tech-hero" class="tech-brand" data-tech-nav="tech-hero">
+              <span class="tech-brand-monogram">FG</span>
+              <span class="tech-brand-sep" aria-hidden="true">|</span>
+              <span class="tech-brand-tag" data-i18n-pt="ENGENHARIA &amp; DADOS" data-i18n-en="ENGINEERING &amp; DATA" data-i18n-es="INGENIERÍA Y DATOS" data-i18n-de="ENGINEERING &amp; DATEN">ENGENHARIA &amp; DADOS</span>
+            </a>
+          </div>
+
+          <div class="tech-nav-links" role="navigation" aria-label="Seções do portfólio tech">
+            <button type="button" class="tech-nav-link active" data-tech-nav="tech-hero" data-i18n-pt="Início" data-i18n-en="Home" data-i18n-es="Inicio" data-i18n-de="Start">Início</button>
+            <button type="button" class="tech-nav-link" data-tech-nav="tech-sobre" data-i18n-pt="Sobre" data-i18n-en="About" data-i18n-es="Sobre mí" data-i18n-de="Über mich">Sobre</button>
+            <button type="button" class="tech-nav-link" data-tech-nav="tech-projetos" data-i18n-pt="Projetos" data-i18n-en="Projects" data-i18n-es="Proyectos" data-i18n-de="Projekte">Projetos</button>
+            <button type="button" class="tech-nav-link" data-tech-nav="tech-trajetoria" data-i18n-pt="Trajetória" data-i18n-en="Experience" data-i18n-es="Trayectoria" data-i18n-de="Werdegang">Trajetória</button>
+            <button type="button" class="tech-nav-link" data-tech-nav="tech-stack" data-i18n-pt="Stack" data-i18n-en="Stack" data-i18n-es="Stack" data-i18n-de="Stack">Stack</button>
+            <button type="button" class="tech-nav-link" data-tech-nav="tech-contato" data-i18n-pt="Contato" data-i18n-en="Contact" data-i18n-es="Contacto" data-i18n-de="Kontakt">Contato</button>
+          </div>
+
+          <div class="tech-nav-right">
+            <button type="button" class="tech-nav-cv" data-open-cv data-i18n-pt="CV" data-i18n-en="CV" data-i18n-es="CV" data-i18n-de="CV" title="Visualizar Currículo">CV</button>
+            <div class="tech-lang-flags" role="group" aria-label="Selecionar idioma / Select language">
+              <button type="button" class="tech-lang-flag-btn active" data-lang-btn="pt" aria-label="Português (Brasil)" title="Português (Brasil)">
+                <svg viewBox="0 0 28 20" width="22" height="16" aria-hidden="true">
+                  <rect width="28" height="20" rx="2" fill="#009B3A"/>
+                  <polygon points="14,3 24,10 14,17 4,10" fill="#FEDF00"/>
+                  <circle cx="14" cy="10" r="4" fill="#002776"/>
+                  <path d="M10.4 9.5a6.5 6.5 0 0 1 7.2 1.2" fill="none" stroke="#FFFFFF" stroke-width="0.9"/>
+                </svg>
+              </button>
+              <button type="button" class="tech-lang-flag-btn" data-lang-btn="en" aria-label="English (United States)" title="English (USA)">
+                <svg viewBox="0 0 28 20" width="22" height="16" aria-hidden="true">
+                  <rect width="28" height="20" rx="2" fill="#FFFFFF"/>
+                  <rect y="0" width="28" height="2.85" fill="#B22234"/>
+                  <rect y="5.7" width="28" height="2.85" fill="#B22234"/>
+                  <rect y="11.4" width="28" height="2.85" fill="#B22234"/>
+                  <rect y="17.15" width="28" height="2.85" fill="#B22234"/>
+                  <rect width="12.5" height="11.4" rx="1" fill="#3C3B6E"/>
+                  <circle cx="3" cy="3" r="0.7" fill="#FFFFFF"/>
+                  <circle cx="6.2" cy="3" r="0.7" fill="#FFFFFF"/>
+                  <circle cx="9.4" cy="3" r="0.7" fill="#FFFFFF"/>
+                  <circle cx="4.6" cy="5.7" r="0.7" fill="#FFFFFF"/>
+                  <circle cx="7.8" cy="5.7" r="0.7" fill="#FFFFFF"/>
+                  <circle cx="3" cy="8.4" r="0.7" fill="#FFFFFF"/>
+                  <circle cx="6.2" cy="8.4" r="0.7" fill="#FFFFFF"/>
+                  <circle cx="9.4" cy="8.4" r="0.7" fill="#FFFFFF"/>
+                </svg>
+              </button>
+              <button type="button" class="tech-lang-flag-btn" data-lang-btn="es" aria-label="Español (España)" title="Español (España)">
+                <svg viewBox="0 0 28 20" width="22" height="16" aria-hidden="true">
+                  <rect width="28" height="20" rx="2" fill="#AA151B"/>
+                  <rect y="5" width="28" height="10" fill="#F1BF00"/>
+                  <rect x="6" y="7.5" width="3" height="4.5" rx="1" fill="#AA151B"/>
+                  <rect x="6.5" y="6.8" width="2" height="0.9" fill="#AA151B"/>
+                </svg>
+              </button>
+              <button type="button" class="tech-lang-flag-btn" data-lang-btn="de" aria-label="Deutsch (Deutschland)" title="Deutsch (Deutschland)">
+                <svg viewBox="0 0 28 20" width="22" height="16" aria-hidden="true">
+                  <rect width="28" height="6.67" rx="1" fill="#000000"/>
+                  <rect y="6.67" width="28" height="6.67" fill="#DD0000"/>
+                  <rect y="13.33" width="28" height="6.67" fill="#FFCE00"/>
+                </svg>
+              </button>
             </div>
-            <div>
-              <span class="figma-hero-eyebrow" data-i18n-pt="// ENGENHARIA DE SOFTWARE &amp; ARQUITETURA" data-i18n-en="// SOFTWARE ENGINEERING &amp; ARCHITECTURE">// ENGENHARIA DE SOFTWARE &amp; ARQUITETURA</span>
-              <h1 class="figma-hero-name">FELIPE GARDENGHI</h1>
-              <div class="figma-hero-subtitle" data-i18n-pt="DESENVOLVEDOR BACKEND &amp; FULL-STACK" data-i18n-en="BACKEND &amp; FULL-STACK DEVELOPER">DESENVOLVEDOR BACKEND &amp; FULL-STACK</div>
-              <p class="figma-hero-bio" data-i18n-pt="Desenvolvedor Backend / Full-Stack com <strong>2 anos de atuação corporativa</strong> na multinacional <strong>Nova Smar S/A</strong> (Oracle PL/SQL, TOTVS Protheus, PHP, triggers transacionais e inventário recorde em 2025) e graduando em <strong>Ciência de Dados (UNIVESP)</strong>. Experiência na construção de microsserviços distribuídos de alto rendimento (<strong>C# .NET 8</strong> e <strong>Java 21 / Spring Boot 3</strong> com Virtual Threads, Arquitetura Hexagonal, CQRS e Resiliência), esteiras analíticas de Machine Learning (Python, LightGBM, SHAP) e interfaces modernas (React 19, Next.js 16, TypeScript)." data-i18n-en="Backend / Full-Stack Developer with <strong>2 years corporate experience</strong> at multinational <strong>Nova Smar S/A</strong> (Oracle PL/SQL, TOTVS Protheus, PHP, transactional triggers and record 2025 corporate inventory) and Data Science undergraduate at <strong>UNIVESP</strong>. Experience building distributed high-throughput microservices (<strong>C# .NET 8</strong> and <strong>Java 21 / Spring Boot 3</strong> with Virtual Threads, Hexagonal Architecture, CQRS and Resilience), Machine Learning pipelines (Python, LightGBM, SHAP) and modern web applications (React 19, Next.js 16, TypeScript).">
-                Desenvolvedor Backend / Full-Stack com <strong>2 anos de atuação corporativa</strong> na multinacional <strong>Nova Smar S/A</strong> (Oracle PL/SQL, TOTVS Protheus, PHP, triggers transacionais e inventário recorde em 2025) e graduando em <strong>Ciência de Dados (UNIVESP)</strong>. Experiência na construção de microsserviços distribuídos de alto rendimento (<strong>C# .NET 8</strong> e <strong>Java 21 / Spring Boot 3</strong> com Virtual Threads, Arquitetura Hexagonal, CQRS e Resiliência), esteiras analíticas de Machine Learning (Python, LightGBM, SHAP) e interfaces modernas (React 19, Next.js 16, TypeScript).
+          </div>
+        </div>
+      </nav>
+
+      <!-- ════════════════════════════════════════
+           01. HERO CINEMATOGRÁFICO DARK (FIGMA EDITORIAL)
+           ════════════════════════════════════════ -->
+      <header id="tech-hero" class="tech-hero">
+        <div class="tech-hero-watermark" aria-hidden="true">FELIPE GARDENGHI</div>
+
+        <div class="tech-hero-stage">
+          <div class="tech-hero-portrait-wrap">
+            <picture>
+              <source srcset="/images/felipe-dev.webp" type="image/webp" />
+              <img src="/images/felipe-dev.png" alt="Felipe Gardenghi — Desenvolvedor Full-Stack e Cientista de Dados" class="tech-hero-portrait" />
+            </picture>
+            <div class="tech-hero-portrait-vignette" aria-hidden="true"></div>
+          </div>
+
+          <div class="tech-hero-overlay">
+            <div class="tech-hero-status">
+              <span class="tech-hero-status-dot" aria-hidden="true"></span>
+              <span data-i18n-pt="Disponível para oportunidades em Engenharia de Software &amp; Dados" data-i18n-en="Open to Software Engineering &amp; Data Science roles" data-i18n-es="Disponible para oportunidades en Ingeniería de Software y Datos" data-i18n-de="Offen für Positionen in Software Engineering &amp; Data Science">Disponível para oportunidades em Engenharia de Software &amp; Dados</span>
+            </div>
+
+            <h1 class="tech-hero-title">
+              <span class="tech-hero-greeting" data-i18n-pt="Olá, eu sou" data-i18n-en="Hello, I&rsquo;m" data-i18n-es="Hola, soy" data-i18n-de="Hallo, ich bin">Olá, eu sou</span>
+              <span class="tech-hero-name">Felipe Gardenghi</span>
+            </h1>
+
+            <p class="tech-hero-role" data-i18n-pt="Desenvolvedor Backend / Full-Stack &bull; Ciência de Dados &amp; IA" data-i18n-en="Backend / Full-Stack Developer &bull; Data Science &amp; AI" data-i18n-es="Desarrollador Backend / Full-Stack &bull; Ciencia de Datos e IA" data-i18n-de="Backend- / Full-Stack-Entwickler &bull; Data Science &amp; KI">Desenvolvedor Backend / Full-Stack &bull; Ciência de Dados &amp; IA</p>
+
+            <div class="tech-hero-actions">
+              <button type="button" class="tech-btn-primary" data-tech-nav="tech-projetos" data-i18n-pt="Explorar Projetos &darr;" data-i18n-en="Explore Projects &darr;" data-i18n-es="Explorar Proyectos &darr;" data-i18n-de="Projekte entdecken &darr;">Explorar Projetos &darr;</button>
+              <button type="button" class="tech-btn-ghost" data-open-cv data-i18n-pt="Visualizar Currículo (PDF)" data-i18n-en="View Resume (PDF)" data-i18n-es="Ver Currículum (PDF)" data-i18n-de="Lebenslauf ansehen (PDF)">Visualizar Currículo (PDF)</button>
+            </div>
+          </div>
+
+          <button type="button" class="tech-scroll-mouse" data-tech-nav="tech-sobre" aria-label="Rolar para Sobre mim">
+            <span class="tech-scroll-wheel" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <!-- Faixa Marquee Tipográfica Vazada (Outline) -->
+        <div class="tech-marquee" aria-hidden="true">
+          <div class="tech-marquee-track">
+            <span>FULL-STACK DEVELOPER</span>
+            <span class="tech-marquee-sep">&mdash;</span>
+            <span>C# .NET 8 &amp; JAVA 21</span>
+            <span class="tech-marquee-sep">&mdash;</span>
+            <span>ORACLE PL/SQL &amp; ERP</span>
+            <span class="tech-marquee-sep">&mdash;</span>
+            <span>DATA SCIENCE &amp; AI</span>
+            <span class="tech-marquee-sep">&mdash;</span>
+            <span>REACT &middot; NEXT.JS &middot; ANGULAR</span>
+            <span class="tech-marquee-sep">&mdash;</span>
+            <span>FULL-STACK DEVELOPER</span>
+            <span class="tech-marquee-sep">&mdash;</span>
+            <span>C# .NET 8 &amp; JAVA 21</span>
+            <span class="tech-marquee-sep">&mdash;</span>
+            <span>ORACLE PL/SQL &amp; ERP</span>
+            <span class="tech-marquee-sep">&mdash;</span>
+            <span>DATA SCIENCE &amp; AI</span>
+            <span class="tech-marquee-sep">&mdash;</span>
+            <span>REACT &middot; NEXT.JS &middot; ANGULAR</span>
+            <span class="tech-marquee-sep">&mdash;</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- ════════════════════════════════════════
+           02. SOBRE MIM (DARK EDITORIAL — 2 COLUNAS)
+           ════════════════════════════════════════ -->
+      <section id="tech-sobre" class="tech-section tech-section--dark">
+        <div class="tech-container">
+          <div class="tech-about-grid">
+            <div class="tech-about-copy">
+              <span class="tech-eyebrow" data-i18n-pt="01 // SOBRE MIM" data-i18n-en="01 // ABOUT ME" data-i18n-es="01 // SOBRE MÍ" data-i18n-de="01 // ÜBER MICH">01 // SOBRE MIM</span>
+              <h2 class="tech-heading" data-i18n-pt="Sobre mim" data-i18n-en="About me" data-i18n-es="Sobre mí" data-i18n-de="Über mich">Sobre mim</h2>
+
+              <p class="tech-lead" data-i18n-pt="Engenheiro de software focado em <strong>sistemas corporativos críticos</strong>, arquitetura limpa e soluções orientadas a dados." data-i18n-en="Software engineer focused on <strong>mission-critical enterprise systems</strong>, clean architecture, and data-driven solutions." data-i18n-es="Ingeniero de software enfocado en <strong>sistemas corporativos críticos</strong>, arquitectura limpia y soluciones basadas en datos." data-i18n-de="Softwareentwickler mit Fokus auf <strong>geschäftskritische Unternehmenssysteme</strong>, Clean Architecture und datengetriebene Lösungen.">
+                Engenheiro de software focado em <strong>sistemas corporativos críticos</strong>, arquitetura limpa e soluções orientadas a dados.
               </p>
-              <div class="figma-metrics-grid">
-                <div class="figma-metric-box">
-                  <div class="figma-metric-number">2+</div>
-                  <div class="figma-metric-label" data-i18n-pt="Anos de Exp. Corporativa" data-i18n-en="Years Corporate Experience">Anos de Exp. Corporativa</div>
-                </div>
-                <div class="figma-metric-box">
-                  <div class="figma-metric-number">24+</div>
-                  <div class="figma-metric-label" data-i18n-pt="Repositórios Públicos" data-i18n-en="Public Repositories">Repositórios Públicos</div>
-                </div>
-                <div class="figma-metric-box">
-                  <div class="figma-metric-number">12</div>
-                  <div class="figma-metric-label" data-i18n-pt="Projetos de Engenharia" data-i18n-en="Engineering Projects">Projetos de Engenharia</div>
-                </div>
-                <div class="figma-metric-box">
-                  <div class="figma-metric-number">100%</div>
-                  <div class="figma-metric-label" data-i18n-pt="Testes Unitários &amp; CI/CD" data-i18n-en="Unit Tests &amp; CI/CD">Testes Unitários &amp; CI/CD</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </header>
 
-        <!-- Section 1: NO LABORATÓRIO (Code Lab Window) -->
-        <section id="tech-lab" class="figma-section">
-          <div class="figma-section-header">
-            <span class="figma-section-tag" data-i18n-pt="NO LABORATÓRIO (CODE LAB)" data-i18n-en="IN THE CODE LAB">NO LABORATÓRIO (CODE LAB)</span>
-            <span class="figma-section-link">Clean Architecture &amp; C# .NET 8</span>
-          </div>
-          <div class="figma-code-window">
-            <div class="figma-code-titlebar">
-              <div class="figma-window-dots">
-                <span class="figma-dot figma-dot-red"></span>
-                <span class="figma-dot figma-dot-yellow"></span>
-                <span class="figma-dot figma-dot-green"></span>
+              <p class="tech-body" data-i18n-pt="Possuo <strong>3+ anos de experiência e atuação corporativa</strong>, incluindo 2 anos na multinacional <strong>Nova Smar S/A</strong> desenvolvendo sistemas web internos, dashboards gerenciais e automações integradas ao ERP <strong>TOTVS Protheus</strong> com <strong>Oracle PL/SQL</strong>, PHP (OCI8 parametrizado) e triggers transacionais &mdash; apoiando diretamente o inventário corporativo recorde de 2025." data-i18n-en="With <strong>3+ years of experience and corporate work</strong>, including 2 years at multinational <strong>Nova Smar S/A</strong> building internal web applications, executive dashboards, and ERP automations integrated with <strong>TOTVS Protheus</strong> using <strong>Oracle PL/SQL</strong>, PHP (parameterized OCI8), and transactional triggers &mdash; directly supporting the record 2025 corporate inventory." data-i18n-es="Cuento con <strong>3+ años de experiencia y trayectoria corporativa</strong>, incluyendo 2 años en la multinacional <strong>Nova Smar S/A</strong> desarrollando sistemas web internos, dashboards y automatizaciones integradas al ERP <strong>TOTVS Protheus</strong> con <strong>Oracle PL/SQL</strong>, PHP y triggers transaccionales &mdash; apoyando el inventario corporativo récord de 2025." data-i18n-de="Mit <strong>3+ Jahren Erfahrung und Unternehmenstätigkeit</strong>, darunter 2 Jahre bei <strong>Nova Smar S/A</strong> in der Entwicklung interner Websysteme, Dashboards und ERP-Automatisierungen mit <strong>TOTVS Protheus</strong>, <strong>Oracle PL/SQL</strong>, PHP und transaktionalen Triggern &mdash; maßgeblich beteiligt an der Rekordinventur 2025.">
+                Possuo <strong>3+ anos de experiência e atuação corporativa</strong>, incluindo 2 anos na multinacional <strong>Nova Smar S/A</strong> desenvolvendo sistemas web internos, dashboards gerenciais e automações integradas ao ERP <strong>TOTVS Protheus</strong> com <strong>Oracle PL/SQL</strong>, PHP (OCI8 parametrizado) e triggers transacionais &mdash; apoiando diretamente o inventário corporativo recorde de 2025.
+              </p>
+
+              <p class="tech-body" data-i18n-pt="Graduando em <strong>Bacharelado em Ciência de Dados pela UNIVESP</strong>, construo microsserviços distribuídos de alto rendimento (<strong>C# .NET 8</strong> e <strong>Java 21 / Spring Boot 3</strong> com Virtual Threads, Arquitetura Hexagonal, CQRS e Resiliência), esteiras de Machine Learning (<strong>Python, LightGBM, SHAP</strong>) e frontends reativos (<strong>React 19, Next.js 16, Angular 19, TypeScript</strong>)." data-i18n-en="Pursuing a <strong>B.Sc. in Data Science at UNIVESP</strong>, I build high-throughput distributed microservices (<strong>C# .NET 8</strong> and <strong>Java 21 / Spring Boot 3</strong> with Virtual Threads, Hexagonal Architecture, CQRS, and Resilience), Machine Learning pipelines (<strong>Python, LightGBM, SHAP</strong>), and modern reactive frontends (<strong>React 19, Next.js 16, Angular 19, TypeScript</strong>)." data-i18n-es="Estudiante de <strong>Ciencia de Datos en UNIVESP</strong>, construyo microservicios distribuidos de alto rendimiento (<strong>C# .NET 8</strong> y <strong>Java 21 / Spring Boot 3</strong> con Virtual Threads, Arquitectura Hexagonal, CQRS y Resiliencia), pipelines de Machine Learning (<strong>Python, LightGBM, SHAP</strong>) y frontends reactivos (<strong>React 19, Next.js 16, Angular 19, TypeScript</strong>)." data-i18n-de="Als Student der <strong>Data Science (UNIVESP)</strong> entwickle ich leistungsstarke verteilte Microservices (<strong>C# .NET 8</strong> und <strong>Java 21 / Spring Boot 3</strong> mit Virtual Threads, hexagonaler Architektur, CQRS und Resilienz), Machine-Learning-Pipelines (<strong>Python, LightGBM, SHAP</strong>) und reaktive Frontends (<strong>React 19, Next.js 16, Angular 19, TypeScript</strong>).">
+                Graduando em <strong>Bacharelado em Ciência de Dados pela UNIVESP</strong>, construo microsserviços distribuídos de alto rendimento (<strong>C# .NET 8</strong> e <strong>Java 21 / Spring Boot 3</strong> com Virtual Threads, Arquitetura Hexagonal, CQRS e Resiliência), esteiras de Machine Learning (<strong>Python, LightGBM, SHAP</strong>) e frontends reativos (<strong>React 19, Next.js 16, Angular 19, TypeScript</strong>).
+              </p>
+
+              <div class="tech-metrics-row">
+                <div class="tech-metric">
+                  <span class="tech-metric-val">3+</span>
+                  <span class="tech-metric-lbl" data-i18n-pt="Anos em Tech" data-i18n-en="Years in Tech" data-i18n-es="Años en Tech" data-i18n-de="Jahre in Tech">Anos em Tech</span>
+                </div>
+                <div class="tech-metric">
+                  <span class="tech-metric-val">98+</span>
+                  <span class="tech-metric-lbl" data-i18n-pt="Testes Automatizados" data-i18n-en="Automated Tests" data-i18n-es="Pruebas Automatizadas" data-i18n-de="Automatisierte Tests">Testes Automatizados</span>
+                </div>
+                <div class="tech-metric">
+                  <span class="tech-metric-val">19</span>
+                  <span class="tech-metric-lbl" data-i18n-pt="ADRs Formais" data-i18n-en="Formal ADRs" data-i18n-es="ADRs Formales" data-i18n-de="Formale ADRs">ADRs Formais</span>
+                </div>
+                <div class="tech-metric">
+                  <span class="tech-metric-val">&lt;10ms</span>
+                  <span class="tech-metric-lbl" data-i18n-pt="Risk Engine p99" data-i18n-en="Risk Engine p99" data-i18n-es="Risk Engine p99" data-i18n-de="Risk Engine p99">Risk Engine p99</span>
+                </div>
               </div>
-              <span class="figma-code-tab">FinRiskOperations.Core/OrderEngine.cs</span>
-              <div style="width: 48px;"></div>
             </div>
-            <div class="figma-code-body">
-              <pre><code><span style="color: #60a5fa;">// Microsserviço Distribuído com C# .NET 8, CQRS e Resiliência Polly</span>
-<span style="color: #f43f5e;">public sealed class</span> <span style="color: #38bdf8;">ProcessFinancialRiskCommandHandler</span> 
-    : IRequestHandler&lt;ProcessFinancialRiskCommand, Result&lt;RiskAssessmentResponse&gt;&gt;
+
+            <div class="tech-about-visual">
+              <div class="tech-code-card">
+                <div class="tech-code-top">
+                  <div class="tech-code-dots" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <span class="tech-code-file">FinRisk.Core / RiskCommandHandler.cs</span>
+                </div>
+                <pre class="tech-code-pre"><code><span class="tc-comment">// Clean Architecture + CQRS + Polly (.NET 8)</span>
+<span class="tc-kw">public sealed class</span> <span class="tc-type">EvaluateRiskHandler</span>
+  : IRequestHandler&lt;EvaluateRiskCmd, Result&lt;RiskScore&gt;&gt;
 {
-    <span style="color: #f43f5e;">private readonly</span> IRiskEngineRepository _repository;
-    <span style="color: #f43f5e;">private readonly</span> IMessageBrokerPublisher _eventBus;
-    <span style="color: #f43f5e;">private readonly</span> IAsyncPolicy _resiliencePipeline;
-
-    <span style="color: #f43f5e;">public async</span> Task&lt;Result&lt;RiskAssessmentResponse&gt;&gt; Handle(
-        ProcessFinancialRiskCommand cmd, CancellationToken ct)
+  <span class="tc-kw">public async</span> Task&lt;Result&lt;RiskScore&gt;&gt; Handle(
+    EvaluateRiskCmd cmd, CancellationToken ct)
+  {
+    <span class="tc-kw">return await</span> _pipeline.ExecuteAsync(<span class="tc-kw">async</span> () =&gt;
     {
-        <span style="color: #f43f5e;">return await</span> _resiliencePipeline.ExecuteAsync(<span style="color: #f43f5e;">async</span> () => 
-        {
-            <span style="color: #60a5fa;">// Executa validação de crédito e regras corporativas com concorrência otimista</span>
-            <span style="color: #f43f5e;">var</span> score = <span style="color: #f43f5e;">await</span> _repository.CalculateExposureAsync(cmd.AccountId, ct);
-            <span style="color: #f43f5e;">await</span> _eventBus.PublishAsync(<span style="color: #f43f5e;">new</span> RiskEvaluatedEvent(cmd.AccountId, score), ct);
-            <span style="color: #f43f5e;">return</span> Result.Success(<span style="color: #f43f5e;">new</span> RiskAssessmentResponse(score));
-        });
-    }
+      <span class="tc-kw">var</span> score = <span class="tc-kw">await</span> _engine.ScoreAsync(cmd, ct);
+      <span class="tc-kw">await</span> _outbox.EnqueueAsync(
+        <span class="tc-kw">new</span> RiskEvaluatedEvent(cmd.Id, score), ct);
+      <span class="tc-kw">return</span> Result.Success(score);
+    });
+  }
 }</code></pre>
-            </div>
-          </div>
-        </section>
-
-        <!-- Section 2: PROJETOS (3-Column Grid) -->
-        <section id="tech-projetos" class="figma-section">
-          <div class="figma-section-header">
-            <span class="figma-section-tag" data-i18n-pt="PROJETOS EM DESTAQUE" data-i18n-en="FEATURED PROJECTS">PROJETOS EM DESTAQUE</span>
-            <a href="https://github.com/felipegardenghidev" target="_blank" rel="noopener noreferrer" class="figma-section-link" data-i18n-pt="Ver todos no GitHub &rarr;" data-i18n-en="View all on GitHub &rarr;">Ver todos no GitHub &rarr;</a>
-          </div>
-          <div class="figma-cards-grid-3">
-            <!-- Project 1 -->
-            <article class="figma-card" data-open-project="order-processing-api" data-project-target="order-processing-api" role="button" tabindex="0">
-              <div class="figma-card-media">
-                <div style="height: 100%; background: linear-gradient(135deg, #0a1738, #162a56); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 28px; color: #38bdf8;">
-                  ⚡ Order.NET
+                <div class="tech-code-foot">
+                  <span>Hexagonal &bull; Outbox ACID</span>
+                  <span class="tech-code-pill">CI Passing</span>
                 </div>
               </div>
-              <div class="figma-card-content">
-                <h3 class="figma-card-title">Order Processing API</h3>
-                <p class="figma-card-desc" data-i18n-pt="Microsserviço corporativo em C# 12 e .NET 8 com Clean Architecture, CQRS híbrido (EF Core + Dapper), Channels assíncronos e 28 testes xUnit." data-i18n-en="Enterprise microservice in C# 12 and .NET 8 with Clean Architecture, hybrid CQRS (EF Core + Dapper), async Channels, and 28 xUnit tests." data-i18n-es="Microservicio corporativo en C# 12 y .NET 8 con Clean Architecture, CQRS híbrido (EF Core + Dapper), Channels asíncronos y 28 pruebas xUnit." data-i18n-de="Unternehmens-Microservice in C# 12 und .NET 8 mit Clean Architecture, hybridem CQRS (EF Core + Dapper), asynchronen Channels und 28 xUnit-Tests.">Microsserviço corporativo em C# 12 e .NET 8 com Clean Architecture, CQRS híbrido (EF Core + Dapper), Channels assíncronos e 28 testes xUnit.</p>
-                <span class="figma-card-action" data-i18n-pt="Ver estudo de caso &rarr;" data-i18n-en="View case study &rarr;" data-i18n-es="Ver caso de estudio &rarr;" data-i18n-de="Fallstudie ansehen &rarr;">Ver estudo de caso &rarr;</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════
+           03. PROJETOS RECENTES — SEÇÃO CLARA DE CONTRASTE (FIGMA SIGNATURE)
+           ════════════════════════════════════════ -->
+      <section id="tech-projetos" class="tech-section tech-section--light">
+        <div class="tech-container">
+          <div class="tech-projects-header">
+            <div>
+              <span class="tech-eyebrow tech-eyebrow--light" data-i18n-pt="02 // ESTUDOS DE CASO" data-i18n-en="02 // CASE STUDIES" data-i18n-es="02 // CASOS DE ESTUDIO" data-i18n-de="02 // FALLSTUDIEN">02 // ESTUDOS DE CASO</span>
+              <h2 class="tech-heading tech-heading--light" data-i18n-pt="Projetos Recentes" data-i18n-en="Recent Projects" data-i18n-es="Proyectos Recientes" data-i18n-de="Ausgewählte Projekte">Projetos Recentes</h2>
+            </div>
+            <div class="tech-projects-controls">
+              <div class="tech-filter-group" role="tablist" aria-label="Filtrar projetos por área">
+                <button type="button" class="tech-filter-btn active" data-tech-filter="all" data-i18n-pt="Todos" data-i18n-en="All" data-i18n-es="Todos" data-i18n-de="Alle">Todos</button>
+                <button type="button" class="tech-filter-btn" data-tech-filter="backend" data-i18n-pt="Backend &amp; ERP" data-i18n-en="Backend &amp; ERP" data-i18n-es="Backend y ERP" data-i18n-de="Backend &amp; ERP">Backend &amp; ERP</button>
+                <button type="button" class="tech-filter-btn" data-tech-filter="frontend" data-i18n-pt="Frontend" data-i18n-en="Frontend" data-i18n-es="Frontend" data-i18n-de="Frontend">Frontend</button>
+                <button type="button" class="tech-filter-btn" data-tech-filter="data" data-i18n-pt="Dados &amp; ML" data-i18n-en="Data &amp; ML" data-i18n-es="Datos y ML" data-i18n-de="Daten &amp; ML">Dados &amp; ML</button>
+              </div>
+              <a href="https://github.com/felipegardenghidev" target="_blank" rel="noopener noreferrer" class="tech-github-link" data-i18n-pt="Ver todos no GitHub &rarr;" data-i18n-en="View all on GitHub &rarr;" data-i18n-es="Ver todos en GitHub &rarr;" data-i18n-de="Alle auf GitHub &rarr;">Ver todos no GitHub &rarr;</a>
+            </div>
+          </div>
+
+          <!-- Lista Editorial Interativa (clique abre o modal técnico completo) -->
+          <div class="tech-project-list">
+            <!-- 1. Case Corporativo Nova Smar -->
+            <article class="tech-project-row" data-tech-category="backend" data-open-project="nova-smar-dashboard" data-project-target="nova-smar-dashboard" role="button" tabindex="0">
+              <div class="tech-project-left">
+                <span class="tech-project-index">01</span>
+                <div>
+                  <h3 class="tech-project-title" data-i18n-pt="Dashboard ERP &amp; Controladoria (Nova Smar S/A)" data-i18n-en="ERP &amp; Controllership Dashboard (Nova Smar S/A)" data-i18n-es="Dashboard ERP y Contraloría (Nova Smar S/A)" data-i18n-de="ERP- &amp; Controlling-Dashboard (Nova Smar S/A)">Dashboard ERP &amp; Controladoria (Nova Smar S/A)</h3>
+                  <div class="tech-project-tags">
+                    <span>Oracle PL/SQL</span>
+                    <span>TOTVS Protheus</span>
+                    <span>PHP / OCI8</span>
+                    <span>Produção</span>
+                  </div>
+                </div>
+              </div>
+              <div class="tech-project-right">
+                <p class="tech-project-summary" data-i18n-pt="Sistema web multiusuário auditável em produção substituindo planilhas manuais de estoque e fluxo de caixa, com triggers transacionais e apoio ao inventário recorde de 2025." data-i18n-en="Production multi-user auditable web system replacing manual inventory and cashflow spreadsheets, with transactional triggers supporting the record 2025 corporate inventory." data-i18n-es="Sistema web multiusuario auditable en producción que sustituye hojas de cálculo manuales de inventario y flujo de caja, con triggers transaccionales." data-i18n-de="Produktiv genutztes Websystem zur Ablösung manueller Bestands- und Cashflow-Tabellen mit transaktionalen Triggern für die Rekordinventur 2025.">
+                  Sistema web multiusuário auditável em produção substituindo planilhas manuais de estoque e fluxo de caixa, com triggers transacionais e apoio ao inventário recorde de 2025.
+                </p>
+                <span class="tech-project-cta" data-i18n-pt="Ver estudo de caso &rarr;" data-i18n-en="View case study &rarr;" data-i18n-es="Ver caso de estudio &rarr;" data-i18n-de="Fallstudie ansehen &rarr;">Ver estudo de caso &rarr;</span>
               </div>
             </article>
 
-            <!-- Project 2 -->
-            <article class="figma-card" data-open-project="fraud-detection-api" data-project-target="fraud-detection-api" role="button" tabindex="0">
-              <div class="figma-card-media">
-                <div style="height: 100%; background: linear-gradient(135deg, #12213d, #1c3258); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 28px; color: #60a5fa;">
-                  🛡️ Risk.Java
+            <!-- 2. Fraud Detection API -->
+            <article class="tech-project-row" data-tech-category="backend" data-open-project="fraud-detection-api" data-project-target="fraud-detection-api" role="button" tabindex="0">
+              <div class="tech-project-left">
+                <span class="tech-project-index">02</span>
+                <div>
+                  <h3 class="tech-project-title">Fraud Detection &amp; Risk Engine</h3>
+                  <div class="tech-project-tags">
+                    <span>Java 21</span>
+                    <span>Spring Boot 3</span>
+                    <span>Hexagonal</span>
+                    <span>Redis Lua</span>
+                    <span>RabbitMQ</span>
+                  </div>
                 </div>
               </div>
-              <div class="figma-card-content">
-                <h3 class="figma-card-title">Fraud Detection &amp; Risk Engine</h3>
-                <p class="figma-card-desc" data-i18n-pt="Plataforma de alta performance para análise de risco em tempo real (&lt;10ms) com Java 21 Virtual Threads, Arquitetura Hexagonal, Redis Lua e 9 ADRs." data-i18n-en="High-throughput real-time fraud scoring platform (&lt;10ms) using Java 21 Virtual Threads, Hexagonal Architecture, atomic Redis Lua, and 9 formal ADRs." data-i18n-es="Plataforma de alta performance para análisis de riesgo en tiempo real (&lt;10ms) con Java 21 Virtual Threads, Arquitectura Hexagonal, Redis Lua y 9 ADRs." data-i18n-de="Echtzeit-Risikobewertungsplattform (&lt;10ms) mit Java 21 Virtual Threads, hexagonaler Architektur, atomarem Redis Lua und 9 ADRs.">Plataforma de alta performance para análise de risco em tempo real (&lt;10ms) com Java 21 Virtual Threads, Arquitetura Hexagonal, Redis Lua e 9 ADRs.</p>
-                <span class="figma-card-action" data-i18n-pt="Ver arquitetura &rarr;" data-i18n-en="View architecture &rarr;" data-i18n-es="Ver arquitectura &rarr;" data-i18n-de="Architektur ansehen &rarr;">Ver arquitetura &rarr;</span>
+              <div class="tech-project-right">
+                <p class="tech-project-summary" data-i18n-pt="Motor antifraude em tempo real (&lt;10ms) com Virtual Threads, 7 regras determinísticas (Haversine, Z-Score, Smurfing), Transactional Outbox ACID, 46+ testes e 9 ADRs." data-i18n-en="Real-time fraud scoring engine (&lt;10ms) with Virtual Threads, 7 deterministic rules (Haversine, Z-Score, Smurfing), ACID Transactional Outbox, 46+ tests, and 9 ADRs." data-i18n-es="Motor antifraude en tiempo real (&lt;10ms) con Virtual Threads, 7 reglas determinísticas, Transactional Outbox ACID, 46+ pruebas y 9 ADRs." data-i18n-de="Echtzeit-Betrugserkennung (&lt;10ms) mit Virtual Threads, 7 deterministischen Regeln, ACID Outbox, 46+ Tests und 9 ADRs.">
+                  Motor antifraude em tempo real (&lt;10ms) com Virtual Threads, 7 regras determinísticas (Haversine, Z-Score, Smurfing), Transactional Outbox ACID, 46+ testes e 9 ADRs.
+                </p>
+                <span class="tech-project-cta" data-i18n-pt="Ver arquitetura &rarr;" data-i18n-en="View architecture &rarr;" data-i18n-es="Ver arquitectura &rarr;" data-i18n-de="Architektur ansehen &rarr;">Ver arquitetura &rarr;</span>
               </div>
             </article>
 
-            <!-- Project 3 -->
-            <article class="figma-card" data-open-project="finrisk-operations-hub" data-project-target="finrisk-operations-hub" role="button" tabindex="0">
-              <div class="figma-card-media">
-                <div style="height: 100%; background: linear-gradient(135deg, #0f1c30, #142848); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 28px; color: #38bdf8;">
-                  &lt;FinRisk /&gt;
+            <!-- 3. Order Processing API -->
+            <article class="tech-project-row" data-tech-category="backend" data-open-project="order-processing-api" data-project-target="order-processing-api" role="button" tabindex="0">
+              <div class="tech-project-left">
+                <span class="tech-project-index">03</span>
+                <div>
+                  <h3 class="tech-project-title">Order Processing API</h3>
+                  <div class="tech-project-tags">
+                    <span>C# 12</span>
+                    <span>.NET 8</span>
+                    <span>CQRS</span>
+                    <span>EF Core + Dapper</span>
+                    <span>xUnit</span>
+                  </div>
                 </div>
               </div>
-              <div class="figma-card-content">
-                <h3 class="figma-card-title">FinRisk Operations Hub</h3>
-                <p class="figma-card-desc" data-i18n-pt="Cockpit corporativo em Angular 19 Signals unificando as APIs .NET 8 e Java 21, com simulação Monte Carlo via Web Worker e Docker Nginx." data-i18n-en="Enterprise operations cockpit in Angular 19 Signals integrating .NET 8 and Java 21 APIs, featuring Monte Carlo Web Workers and Docker Nginx." data-i18n-es="Cockpit corporativo en Angular 19 Signals unificando las APIs .NET 8 y Java 21, con simulación Monte Carlo vía Web Worker y Docker Nginx." data-i18n-de="Unternehmens-Cockpit in Angular 19 Signals zur Integration der .NET 8- und Java 21-APIs mit Monte-Carlo-Web-Worker und Docker Nginx.">Cockpit corporativo em Angular 19 Signals unificando as APIs .NET 8 e Java 21, com simulação Monte Carlo via Web Worker e Docker Nginx.</p>
-                <span class="figma-card-action" data-i18n-pt="Ver cockpit &rarr;" data-i18n-en="View cockpit &rarr;" data-i18n-es="Ver cockpit &rarr;" data-i18n-de="Cockpit ansehen &rarr;">Ver cockpit &rarr;</span>
+              <div class="tech-project-right">
+                <p class="tech-project-summary" data-i18n-pt="Microsserviço de pedidos enterprise em Clean Architecture com CQRS híbrido, System.Threading.Channels assíncronos, integração distribuída resiliente, 28 testes xUnit e 5 ADRs." data-i18n-en="Enterprise order microservice in Clean Architecture with hybrid CQRS, async System.Threading.Channels, resilient distributed fraud integration, 28 xUnit tests, and 5 ADRs." data-i18n-es="Microservicio de pedidos en Clean Architecture con CQRS híbrido, Channels asíncronos, integración resiliente, 28 pruebas xUnit y 5 ADRs." data-i18n-de="Enterprise-Bestell-Microservice in Clean Architecture mit hybridem CQRS, asynchronen Channels, 28 xUnit-Tests und 5 ADRs.">
+                  Microsserviço de pedidos enterprise em Clean Architecture com CQRS híbrido, System.Threading.Channels assíncronos, integração distribuída resiliente, 28 testes xUnit e 5 ADRs.
+                </p>
+                <span class="tech-project-cta" data-i18n-pt="Ver estudo de caso &rarr;" data-i18n-en="View case study &rarr;" data-i18n-es="Ver caso de estudio &rarr;" data-i18n-de="Fallstudie ansehen &rarr;">Ver estudo de caso &rarr;</span>
+              </div>
+            </article>
+
+            <!-- 4. FinRisk Operations Hub -->
+            <article class="tech-project-row" data-tech-category="frontend" data-open-project="finrisk-operations-hub" data-project-target="finrisk-operations-hub" role="button" tabindex="0">
+              <div class="tech-project-left">
+                <span class="tech-project-index">04</span>
+                <div>
+                  <h3 class="tech-project-title">FinRisk Operations Hub</h3>
+                  <div class="tech-project-tags">
+                    <span>Angular 19</span>
+                    <span>Signals</span>
+                    <span>Web Workers</span>
+                    <span>TypeScript</span>
+                    <span>Docker</span>
+                  </div>
+                </div>
+              </div>
+              <div class="tech-project-right">
+                <p class="tech-project-summary" data-i18n-pt="Cockpit operacional unificando as APIs .NET 8 e Java 21, com simulação Monte Carlo em Web Worker a 60 FPS, Docker multi-stage Nginx (~28MB), 24 testes Vitest e 5 ADRs." data-i18n-en="Enterprise operations cockpit unifying .NET 8 and Java 21 APIs, with 60 FPS Web Worker Monte Carlo simulation, multi-stage Nginx Docker (~28MB), 24 Vitest tests, and 5 ADRs." data-i18n-es="Cockpit operativo que unifica las APIs .NET 8 y Java 21 con simulación Monte Carlo en Web Worker a 60 FPS, Docker Nginx y 24 pruebas Vitest." data-i18n-de="Operations-Cockpit für .NET 8- und Java 21-APIs mit 60-FPS-Web-Worker-Simulation, Multi-Stage-Nginx-Docker und 24 Vitest-Tests.">
+                  Cockpit operacional unificando as APIs .NET 8 e Java 21, com simulação Monte Carlo em Web Worker a 60 FPS, Docker multi-stage Nginx (~28MB), 24 testes Vitest e 5 ADRs.
+                </p>
+                <span class="tech-project-cta" data-i18n-pt="Ver cockpit &rarr;" data-i18n-en="View cockpit &rarr;" data-i18n-es="Ver cockpit &rarr;" data-i18n-de="Cockpit ansehen &rarr;">Ver cockpit &rarr;</span>
+              </div>
+            </article>
+
+            <!-- 5. Imóveis Pricing ML -->
+            <article class="tech-project-row" data-tech-category="data" data-open-project="imoveis-pricing-ml" data-project-target="imoveis-pricing-ml" role="button" tabindex="0">
+              <div class="tech-project-left">
+                <span class="tech-project-index">05</span>
+                <div>
+                  <h3 class="tech-project-title">Imóveis Pricing ML</h3>
+                  <div class="tech-project-tags">
+                    <span>Python</span>
+                    <span>LightGBM</span>
+                    <span>SHAP</span>
+                    <span>Scikit-Learn</span>
+                  </div>
+                </div>
+              </div>
+              <div class="tech-project-right">
+                <p class="tech-project-summary" data-i18n-pt="Pipeline de Machine Learning preditivo para precificação imobiliária com engenharia de atributos, validação cruzada e explicabilidade de inferências com SHAP." data-i18n-en="Predictive Machine Learning pipeline for real-estate valuation featuring feature engineering, cross-validation, and SHAP inference explainability." data-i18n-es="Pipeline de Machine Learning predictivo para valuación inmobiliaria con ingeniería de atributos, validación cruzada y explicabilidad SHAP." data-i18n-de="Prädiktive Machine-Learning-Pipeline für Immobilienbewertung mit Feature Engineering, Kreuzvalidierung und SHAP-Erklärbarkeit.">
+                  Pipeline de Machine Learning preditivo para precificação imobiliária com engenharia de atributos, validação cruzada e explicabilidade de inferências com SHAP.
+                </p>
+                <span class="tech-project-cta" data-i18n-pt="Ver pipeline ML &rarr;" data-i18n-en="View ML pipeline &rarr;" data-i18n-es="Ver pipeline ML &rarr;" data-i18n-de="ML-Pipeline ansehen &rarr;">Ver pipeline ML &rarr;</span>
+              </div>
+            </article>
+
+            <!-- 6. AgroFinance Analytics Dashboard -->
+            <article class="tech-project-row" data-tech-category="data" data-open-project="agrofinance-dashboard" data-project-target="agrofinance-dashboard" role="button" tabindex="0">
+              <div class="tech-project-left">
+                <span class="tech-project-index">06</span>
+                <div>
+                  <h3 class="tech-project-title">AgroFinance Analytics</h3>
+                  <div class="tech-project-tags">
+                    <span>Python</span>
+                    <span>Pandas</span>
+                    <span>BI &amp; KPIs</span>
+                    <span>Data Viz</span>
+                  </div>
+                </div>
+              </div>
+              <div class="tech-project-right">
+                <p class="tech-project-summary" data-i18n-pt="Painel analítico financeiro e operacional com consolidação de indicadores, séries temporais e visualização interativa para apoio à tomada de decisão." data-i18n-en="Financial and operational analytics dashboard combining KPI consolidation, time-series analysis, and interactive visualization for decision support." data-i18n-es="Panel analítico financiero y operativo con consolidación de KPIs, series temporales y visualización interactiva para toma de decisiones." data-i18n-de="Finanz- und Betriebs-Analytics-Dashboard mit KPI-Konsolidierung, Zeitreihenanalyse und interaktiver Visualisierung.">
+                  Painel analítico financeiro e operacional com consolidação de indicadores, séries temporais e visualização interativa para apoio à tomada de decisão.
+                </p>
+                <span class="tech-project-cta" data-i18n-pt="Ver painel &rarr;" data-i18n-en="View dashboard &rarr;" data-i18n-es="Ver panel &rarr;" data-i18n-de="Dashboard ansehen &rarr;">Ver painel &rarr;</span>
+              </div>
+            </article>
+
+            <!-- 7. Sertãozinho Digital -->
+            <article class="tech-project-row" data-tech-category="frontend" data-open-project="sertaozinho-digital" data-project-target="sertaozinho-digital" role="button" tabindex="0">
+              <div class="tech-project-left">
+                <span class="tech-project-index">07</span>
+                <div>
+                  <h3 class="tech-project-title">Sertãozinho Digital (PWA)</h3>
+                  <div class="tech-project-tags">
+                    <span>PWA</span>
+                    <span>JavaScript</span>
+                    <span>GPS / Maps</span>
+                    <span>CI/CD &amp; APK</span>
+                  </div>
+                </div>
+              </div>
+              <div class="tech-project-right">
+                <p class="tech-project-summary" data-i18n-pt="Portal cívico PWA com consulta de serviços públicos, roteamento GPS para UPAs e Ecopontos, monitoramento de preços e build automatizado para web e Android." data-i18n-en="Civic-tech PWA offering public service lookup, GPS routing to health units and recycling points, price monitoring, and automated web &amp; Android APK CI/CD." data-i18n-es="Portal cívico PWA con consulta de servicios públicos, rutas GPS a unidades de salud, monitoreo de precios y despliegue automatizado web y Android." data-i18n-de="Civic-Tech-PWA mit öffentlichen Diensten, GPS-Routing, Preismonitoring und automatisierter Web- &amp; Android-APK-CI/CD.">
+                  Portal cívico PWA com consulta de serviços públicos, roteamento GPS para UPAs e Ecopontos, monitoramento de preços e build automatizado para web e Android.
+                </p>
+                <span class="tech-project-cta" data-i18n-pt="Ver projeto &rarr;" data-i18n-en="View project &rarr;" data-i18n-es="Ver proyecto &rarr;" data-i18n-de="Projekt ansehen &rarr;">Ver projeto &rarr;</span>
               </div>
             </article>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <!-- Section 3: STACK & TECNOLOGIAS (3 Panels) -->
-        <section id="tech-stack" class="figma-section">
-          <div class="figma-section-header">
-            <span class="figma-section-tag" data-i18n-pt="STACK &amp; TECNOLOGIAS" data-i18n-en="STACK &amp; TECHNOLOGIES">STACK &amp; TECNOLOGIAS</span>
-          </div>
-          <div class="figma-stack-grid">
-            <div class="figma-stack-panel">
-              <div class="figma-stack-panel-header">
-                <span style="font-size: 18px;">⚙️</span>
-                <h4 data-i18n-pt="Backend &amp; Arquitetura" data-i18n-en="Backend &amp; Architecture">Backend &amp; Arquitetura</h4>
+      <!-- ════════════════════════════════════════
+           04. TRAJETÓRIA & FORMAÇÃO (DARK 3-COL EDITORIAL CARDS)
+           ════════════════════════════════════════ -->
+      <section id="tech-trajetoria" class="tech-section tech-section--dark">
+        <div class="tech-container">
+          <span class="tech-eyebrow" data-i18n-pt="03 // EXPERIÊNCIA &amp; FORMAÇÃO" data-i18n-en="03 // EXPERIENCE &amp; EDUCATION" data-i18n-es="03 // EXPERIENCIA Y FORMACIÓN" data-i18n-de="03 // ERFAHRUNG &amp; AUSBILDUNG">03 // EXPERIÊNCIA &amp; FORMAÇÃO</span>
+          <h2 class="tech-heading" data-i18n-pt="Trajetória Corporativa" data-i18n-en="Experience &amp; Background" data-i18n-es="Trayectoria Corporativa" data-i18n-de="Werdegang &amp; Studium">Trajetória Corporativa</h2>
+
+          <div class="tech-cards-3">
+            <!-- Card 1: Nova Smar -->
+            <article class="tech-exp-card">
+              <div class="tech-exp-top">
+                <span class="tech-exp-period">12/2024 &ndash; 12/2026</span>
+                <span class="tech-exp-tag" data-i18n-pt="Corporativo" data-i18n-en="Corporate" data-i18n-es="Corporativo" data-i18n-de="Unternehmen">Corporativo</span>
               </div>
-              <div class="figma-badges-wrap">
-                <span class="figma-tech-badge">C# .NET 8</span>
-                <span class="figma-tech-badge">ASP.NET Core</span>
-                <span class="figma-tech-badge">Java 21</span>
-                <span class="figma-tech-badge">Spring Boot 3</span>
-                <span class="figma-tech-badge">CQRS &amp; Event Sourcing</span>
-                <span class="figma-tech-badge">Hexagonal Architecture</span>
-                <span class="figma-tech-badge">Python 3.12</span>
+              <h3 class="tech-exp-title">Nova Smar S/A</h3>
+              <p class="tech-exp-role" data-i18n-pt="Desenvolvedor de Software &bull; TI Corporativa" data-i18n-en="Software Developer &bull; Corporate IT" data-i18n-es="Desarrollador de Software &bull; TI Corporativa" data-i18n-de="Softwareentwickler &bull; Unternehmens-IT">Desenvolvedor de Software &bull; TI Corporativa</p>
+              <p class="tech-exp-desc" data-i18n-pt="Desenvolvimento de dashboards web em intranet (PHP, Oracle 12c, OCI8 parametrizado), automação de rotinas financeiras e contábeis integradas ao ERP TOTVS Protheus, triggers/procedures PL/SQL e sustentação em produção." data-i18n-en="Developed intranet web dashboards (PHP, Oracle 12c, parameterized OCI8), automated financial and inventory routines integrated with TOTVS Protheus ERP, authored PL/SQL triggers/procedures, and handled production support." data-i18n-es="Desarrollo de dashboards web en intranet (PHP, Oracle 12c, OCI8 parametrizado), automatización financiera integrada a TOTVS Protheus y triggers/procedures PL/SQL." data-i18n-de="Entwicklung interner Web-Dashboards (PHP, Oracle 12c, OCI8), ERP-Automatisierung mit TOTVS Protheus sowie PL/SQL-Trigger und Produktivbetrieb.">
+                Desenvolvimento de dashboards web em intranet (PHP, Oracle 12c, OCI8 parametrizado), automação de rotinas financeiras e contábeis integradas ao ERP TOTVS Protheus, triggers/procedures PL/SQL e sustentação em produção.
+              </p>
+            </article>
+
+            <!-- Card 2: UNIVESP -->
+            <article class="tech-exp-card">
+              <div class="tech-exp-top">
+                <span class="tech-exp-period">2023 &ndash; 06/2027</span>
+                <span class="tech-exp-tag" data-i18n-pt="Graduação" data-i18n-en="B.Sc. Degree" data-i18n-es="Grado" data-i18n-de="Studium">Graduação</span>
+              </div>
+              <h3 class="tech-exp-title">UNIVESP</h3>
+              <p class="tech-exp-role" data-i18n-pt="Bacharelado em Ciência de Dados" data-i18n-en="B.Sc. in Data Science" data-i18n-es="Licenciatura en Ciencia de Datos" data-i18n-de="B.Sc. Data Science">Bacharelado em Ciência de Dados</p>
+              <p class="tech-exp-desc" data-i18n-pt="Formação universitária pública focada em estatística aplicada, modelagem de bancos de dados, mineração de dados, Machine Learning, engenharia de software e projetos integradores em produção." data-i18n-en="Public university degree focused on applied statistics, database modeling, data mining, Machine Learning, software engineering, and production capstone projects." data-i18n-es="Formación universitaria pública enfocada en estadística aplicada, modelado de bases de datos, Machine Learning, ingeniería de software y proyectos integradores." data-i18n-de="Staatliches Studium mit Fokus auf angewandter Statistik, Datenbankmodellierung, Machine Learning, Software Engineering und Praxisprojekten.">
+                Formação universitária pública focada em estatística aplicada, modelagem de bancos de dados, mineração de dados, Machine Learning, engenharia de software e projetos integradores em produção.
+              </p>
+            </article>
+
+            <!-- Card 3: E-commerce / Negócios -->
+            <article class="tech-exp-card">
+              <div class="tech-exp-top">
+                <span class="tech-exp-period" data-i18n-pt="5 anos" data-i18n-en="5 years" data-i18n-es="5 años" data-i18n-de="5 Jahre">5 anos</span>
+                <span class="tech-exp-tag" data-i18n-pt="E-commerce" data-i18n-en="E-commerce" data-i18n-es="E-commerce" data-i18n-de="E-Commerce">E-commerce</span>
+              </div>
+              <h3 class="tech-exp-title">Canivete da Roça</h3>
+              <p class="tech-exp-role" data-i18n-pt="Operação Digital &amp; Web (MercadoLíder)" data-i18n-en="Digital Operations &amp; Web (MercadoLíder)" data-i18n-es="Operación Digital y Web (MercadoLíder)" data-i18n-de="Digital Operations &amp; Web (MercadoLíder)">Operação Digital &amp; Web (MercadoLíder)</p>
+              <p class="tech-exp-desc" data-i18n-pt="Gestão completa de operação de e-commerce própria atingindo reputação MercadoLíder, trazendo visão estratégica de produto, processos, estoque, métricas de conversão e atendimento ao cliente." data-i18n-en="Full ownership of an e-commerce operation reaching MercadoLíder status, building strong business intuition around inventory processes, conversion metrics, and customer experience." data-i18n-es="Gestión integral de operación de e-commerce alcanzando estatus MercadoLíder, aportando visión estratégica de negocio, inventario y métricas de conversión." data-i18n-de="Eigenständiger Aufbau und Betrieb eines E-Commerce-Geschäfts (MercadoLíder-Status) mit starkem Praxisverständnis für Prozesse, Bestand und KPIs.">
+                Gestão completa de operação de e-commerce própria atingindo reputação MercadoLíder, trazendo visão estratégica de produto, processos, estoque, métricas de conversão e atendimento ao cliente.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════
+           05. STACK & ESPECIALIDADES (DARK COMPACTO)
+           ════════════════════════════════════════ -->
+      <section id="tech-stack" class="tech-section tech-section--dark-alt">
+        <div class="tech-container">
+          <span class="tech-eyebrow" data-i18n-pt="04 // COMPETÊNCIAS TÉCNICAS" data-i18n-en="04 // TECHNICAL STACK" data-i18n-es="04 // COMPETENCIAS TÉCNICAS" data-i18n-de="04 // TECH-STACK">04 // COMPETÊNCIAS TÉCNICAS</span>
+          <h2 class="tech-heading" data-i18n-pt="Stack &amp; Arquitetura" data-i18n-en="Stack &amp; Architecture" data-i18n-es="Stack y Arquitectura" data-i18n-de="Stack &amp; Architektur">Stack &amp; Arquitetura</h2>
+
+          <div class="tech-cards-3">
+            <div class="tech-stack-card">
+              <h3 class="tech-stack-title" data-i18n-pt="Backend &amp; Arquitetura" data-i18n-en="Backend &amp; Architecture" data-i18n-es="Backend y Arquitectura" data-i18n-de="Backend &amp; Architektur">Backend &amp; Arquitetura</h3>
+              <div class="tech-pill-wrap">
+                <span>C# 12 / .NET 8</span>
+                <span>ASP.NET Core</span>
+                <span>Java 21</span>
+                <span>Spring Boot 3</span>
+                <span>Python 3.12</span>
+                <span>PHP (OCI8)</span>
+                <span>Clean &amp; Hexagonal</span>
+                <span>CQRS &amp; Outbox</span>
+                <span>xUnit / JUnit 5</span>
               </div>
             </div>
 
-            <div class="figma-stack-panel">
-              <div class="figma-stack-panel-header">
-                <span style="font-size: 18px;">🗄️</span>
-                <h4 data-i18n-pt="Bancos de Dados &amp; Cloud" data-i18n-en="Databases &amp; Cloud">Bancos de Dados &amp; Cloud</h4>
-              </div>
-              <div class="figma-badges-wrap">
-                <span class="figma-tech-badge">Oracle PL/SQL</span>
-                <span class="figma-tech-badge">TOTVS Protheus (ADVPL)</span>
-                <span class="figma-tech-badge">PostgreSQL</span>
-                <span class="figma-tech-badge">MySQL</span>
-                <span class="figma-tech-badge">RabbitMQ</span>
-                <span class="figma-tech-badge">Redis</span>
-                <span class="figma-tech-badge">Docker</span>
-                <span class="figma-tech-badge">Terraform (IaC / AWS)</span>
+            <div class="tech-stack-card">
+              <h3 class="tech-stack-title" data-i18n-pt="Dados, ERP &amp; Infra" data-i18n-en="Data, ERP &amp; Cloud" data-i18n-es="Datos, ERP y Cloud" data-i18n-de="Daten, ERP &amp; Cloud">Dados, ERP &amp; Infra</h3>
+              <div class="tech-pill-wrap">
+                <span>Oracle PL/SQL</span>
+                <span>TOTVS Protheus</span>
+                <span>PostgreSQL</span>
+                <span>MySQL</span>
+                <span>Redis Lua</span>
+                <span>RabbitMQ</span>
+                <span>Docker</span>
+                <span>GitHub Actions</span>
+                <span>Terraform / AWS</span>
               </div>
             </div>
 
-            <div class="figma-stack-panel">
-              <div class="figma-stack-panel-header">
-                <span style="font-size: 18px;">🌐</span>
-                <h4 data-i18n-pt="Frontend &amp; Ciência de Dados" data-i18n-en="Frontend &amp; Data Science">Frontend &amp; Ciência de Dados</h4>
-              </div>
-              <div class="figma-badges-wrap">
-                <span class="figma-tech-badge">React 19</span>
-                <span class="figma-tech-badge">Next.js 16</span>
-                <span class="figma-tech-badge">TypeScript 5.8</span>
-                <span class="figma-tech-badge">Angular 19</span>
-                <span class="figma-tech-badge">Tailwind CSS v4</span>
-                <span class="figma-tech-badge">LightGBM &amp; SHAP</span>
-                <span class="figma-tech-badge">Pandas / NumPy</span>
+            <div class="tech-stack-card">
+              <h3 class="tech-stack-title" data-i18n-pt="Frontend &amp; Ciência de Dados" data-i18n-en="Frontend &amp; Data Science" data-i18n-es="Frontend y Ciencia de Datos" data-i18n-de="Frontend &amp; Data Science">Frontend &amp; Ciência de Dados</h3>
+              <div class="tech-pill-wrap">
+                <span>TypeScript</span>
+                <span>React 19</span>
+                <span>Next.js 16</span>
+                <span>Angular 19</span>
+                <span>Tailwind CSS v4</span>
+                <span>Vitest / Playwright</span>
+                <span>LightGBM &amp; SHAP</span>
+                <span>Pandas / NumPy</span>
               </div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <!-- Section 4: SERVIÇOS (2x2 Grid) -->
-        <section id="tech-servicos" class="figma-section">
-          <div class="figma-section-header">
-            <span class="figma-section-tag" data-i18n-pt="SERVIÇOS TÉCNICOS &amp; CONSULTORIA" data-i18n-en="TECHNICAL SERVICES &amp; CONSULTING">SERVIÇOS TÉCNICOS &amp; CONSULTORIA</span>
-          </div>
-          <div class="figma-services-grid">
-            <div class="figma-service-card">
-              <h4 class="figma-service-title" data-i18n-pt="Desenvolvimento de Microsserviços &amp; APIs REST" data-i18n-en="Microservices &amp; REST APIs Development">Desenvolvimento de Microsserviços &amp; APIs REST</h4>
-              <p class="figma-service-desc" data-i18n-pt="Construção de APIs robustas em C# .NET 8 e Java 21 com CQRS, mensageria via RabbitMQ e concorrência escalável." data-i18n-en="Robust API development in C# .NET 8 and Java 21 with CQRS, RabbitMQ messaging and scalable concurrency.">Construção de APIs robustas em C# .NET 8 e Java 21 com CQRS, mensageria via RabbitMQ e concorrência escalável.</p>
-            </div>
-            <div class="figma-service-card">
-              <h4 class="figma-service-title" data-i18n-pt="Engenharia de Bancos de Dados &amp; PL/SQL Corporativo" data-i18n-en="Database Engineering &amp; Corporate PL/SQL">Engenharia de Bancos de Dados &amp; PL/SQL Corporativo</h4>
-              <p class="figma-service-desc" data-i18n-pt="Modelagem relacional corporativa, procedures transacionais, views materializadas e sustentação do ERP TOTVS Protheus." data-i18n-en="Relational modeling, transactional procedures, materialized views and ERP TOTVS Protheus support.">Modelagem relacional corporativa, procedures transacionais, views materializadas e sustentação do ERP TOTVS Protheus.</p>
-            </div>
-            <div class="figma-service-card">
-              <h4 class="figma-service-title" data-i18n-pt="Aplicações Web Modernas &amp; Frontend Reativo" data-i18n-en="Modern Web Applications &amp; Reactive Frontend">Aplicações Web Modernas &amp; Frontend Reativo</h4>
-              <p class="figma-service-desc" data-i18n-pt="Interfaces reativas com Server Components, TypeScript estrito, animações fluidas e otimização Core Web Vitals." data-i18n-en="Reactive interfaces with Server Components, strict TypeScript, fluid interactions and Core Web Vitals optimization.">Interfaces reativas com Server Components, TypeScript estrito, animações fluidas e otimização Core Web Vitals.</p>
-            </div>
-            <div class="figma-service-card">
-              <h4 class="figma-service-title" data-i18n-pt="Ciência de Dados &amp; Machine Learning Preditivo" data-i18n-en="Data Science &amp; Predictive Machine Learning">Ciência de Dados &amp; Machine Learning Preditivo</h4>
-              <p class="figma-service-desc" data-i18n-pt="Esteiras preditivas com Python, validação cruzada, modelos LightGBM/XGBoost e explicabilidade de inferências com SHAP." data-i18n-en="Predictive pipelines with Python, cross-validation, LightGBM/XGBoost models and inference explainability via SHAP.">Esteiras preditivas com Python, validação cruzada, modelos LightGBM/XGBoost e explicabilidade de inferências com SHAP.</p>
-            </div>
-          </div>
-        </section>
+      <!-- ════════════════════════════════════════
+           06. CTA FINAL MINIMALISTA (FIGMA FOOTER)
+           ════════════════════════════════════════ -->
+      <footer id="tech-contato" class="tech-section tech-cta-section">
+        <div class="tech-container">
+          <span class="tech-eyebrow" data-i18n-pt="05 // CONTATO" data-i18n-en="05 // CONTACT" data-i18n-es="05 // CONTACTO" data-i18n-de="05 // KONTAKT">05 // CONTATO</span>
+          <h2 class="tech-cta-heading" data-i18n-pt="Vamos conversar sobre a próxima vaga ou desafio?" data-i18n-en="Let&rsquo;s talk about your next role or challenge?" data-i18n-es="¿Hablamos sobre tu próxima vacante o desafío?" data-i18n-de="Lass uns über deine nächste Position sprechen?">Vamos conversar sobre a próxima vaga ou desafio?</h2>
 
-        <!-- Section 5: ONDE ME ENCONTRAR & CONTATO -->
-        <section id="tech-contato" class="figma-section">
-          <div class="figma-section-header">
-            <span class="figma-section-tag" data-i18n-pt="ONDE ME ENCONTRAR &amp; CONTATO" data-i18n-en="FIND ME &amp; CONTACT">ONDE ME ENCONTRAR &amp; CONTATO</span>
-          </div>
-          <div class="figma-social-pills-row">
-            <a href="https://github.com/felipegardenghidev" class="figma-social-pill" target="_blank" rel="noopener noreferrer">
-              <span>GitHub</span> &rarr;
-            </a>
-            <a href="https://linkedin.com/in/felipegardenghi" class="figma-social-pill" target="_blank" rel="noopener noreferrer">
-              <span>LinkedIn</span> &rarr;
-            </a>
-            <a href="mailto:felipegg.dev@gmail.com" class="figma-social-pill">
-              <span>felipegg.dev@gmail.com</span> &rarr;
-            </a>
-            <a href="https://wa.me/5516993733667?text=Ol%C3%A1%20Felipe!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." class="figma-social-pill" target="_blank" rel="noopener noreferrer">
-              <span>WhatsApp</span> &rarr;
-            </a>
-            <a href="/resume/felipe-gardenghi-cv.pdf" download="felipe-gardenghi-cv.pdf" class="figma-social-pill">
-              <span data-i18n-pt="Baixar CV (PDF)" data-i18n-en="Download Resume (PDF)">Baixar CV (PDF)</span> &darr;
-            </a>
+          <a href="mailto:felipegg.dev@gmail.com" class="tech-cta-email">felipegg.dev@gmail.com</a>
+
+          <div class="tech-cta-actions">
+            <button type="button" class="tech-btn-primary" data-open-cv data-i18n-pt="Visualizar Currículo em Tela" data-i18n-en="View Resume On-Screen" data-i18n-es="Ver Currículum en Pantalla" data-i18n-de="Lebenslauf anzeigen">Visualizar Currículo em Tela</button>
+            <a href="/resume/felipe-gardenghi-cv.pdf" download="felipe-gardenghi-cv.pdf" class="tech-btn-ghost" data-i18n-pt="Baixar CV (PDF) &darr;" data-i18n-en="Download CV (PDF) &darr;" data-i18n-es="Descargar CV (PDF) &darr;" data-i18n-de="Lebenslauf (PDF) &darr;">Baixar CV (PDF) &darr;</a>
+            <a href="https://wa.me/5516993733667?text=Ol%C3%A1%20Felipe!%20Vi%20seu%20portf%C3%B3lio%20tech%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer" class="tech-btn-ghost">WhatsApp &rarr;</a>
           </div>
 
-          <div class="figma-cta-center">
-            <button type="button" class="figma-btn-primary" data-open-cv data-i18n-pt="<svg viewBox='0 0 24 24' width='20' height='20' fill='currentColor'><path d='M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z'/></svg><span>Visualizar Currículo Completo em Tela</span>" data-i18n-en="<svg viewBox='0 0 24 24' width='20' height='20' fill='currentColor'><path d='M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z'/></svg><span>View Full Resume On-Screen</span>">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-              <span>Visualizar Currículo Completo em Tela</span>
-            </button>
+          <div class="tech-footer-bottom">
+            <p class="tech-footer-copy">&copy; 2026 Felipe Gardenghi &bull; Sertãozinho / Ribeirão Preto, SP</p>
+            <div class="tech-footer-links">
+              <a href="https://github.com/felipegardenghidev" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://linkedin.com/in/felipegardenghi" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href="/bio">Links (/bio)</a>
+              <a href="/" data-persona-btn="split" data-i18n-pt="Início" data-i18n-en="Home" data-i18n-es="Inicio" data-i18n-de="Start">Início</a>
+            </div>
           </div>
-        </section>
+        </div>
+      </footer>
 
-      </div>
     </div>
 
     <!-- ══════════════════════════════════════════════════════════════════════════

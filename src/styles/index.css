@@ -12,6 +12,7 @@
 
 /* ── Figma Dual Portfolio System ── */
 @import './components/figma-dual.css';
+@import './components/tech-editorial.css';
 
 /* ── Components ── */
 @import './components/persona.css';

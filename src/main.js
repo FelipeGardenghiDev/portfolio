@@ -16,6 +16,7 @@ import { initCvModal } from './js/cv-modal.js';
 import { initCommandPalette } from './js/command-palette.js';
 import { initGitHubActivity } from './js/github-activity.js';
 import { initMusicPlayer } from './js/music-player.js';
+import { initTechEditorial } from './js/tech-editorial.js';
 
 // Initialize core systems in order
 initTheme();
@@ -31,6 +32,7 @@ initCvModal();
 initCommandPalette();
 initGitHubActivity();
 initMusicPlayer();
+initTechEditorial();
 initClipboard();
 initSpotlight();
 initScrollProgress();
