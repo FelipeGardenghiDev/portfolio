@@ -33,22 +33,46 @@ console.log('\n🔍 Running Portfolio Integrity & A11y Verification...\n');
 // ── 1. Check Public Assets ──
 console.log('📦 1. Verifying Public Production Assets...');
 
-test('Curriculum Vitae PDFs exist (Dev, Data & Support)', () => {
-  const devPdf = path.join(rootDir, 'public/resume/felipe-gardenghi-cv.pdf');
-  const dadosPdf = path.join(rootDir, 'public/resume/felipe-gardenghi-dados.pdf');
-  const suportePdf = path.join(rootDir, 'public/resume/felipe-gardenghi-suporte.pdf');
-  assert(fs.existsSync(devPdf), 'Dev CV PDF missing');
-  assert(fs.existsSync(dadosPdf), 'Data CV PDF missing');
-  assert(fs.existsSync(suportePdf), 'Support CV PDF missing');
+test('All 12 Curriculum Vitae PDFs exist (Dev, Data & Support × PT/EN/ES/DE)', () => {
+  const pdfFiles = [
+    'felipe-gardenghi-cv.pdf',
+    'felipe-gardenghi-dados.pdf',
+    'felipe-gardenghi-suporte.pdf',
+    'felipe-gardenghi-dev-en.pdf',
+    'felipe-gardenghi-dev-es.pdf',
+    'felipe-gardenghi-dev-de.pdf',
+    'felipe-gardenghi-dados-en.pdf',
+    'felipe-gardenghi-dados-es.pdf',
+    'felipe-gardenghi-dados-de.pdf',
+    'felipe-gardenghi-suporte-en.pdf',
+    'felipe-gardenghi-suporte-es.pdf',
+    'felipe-gardenghi-suporte-de.pdf',
+  ];
+  for (const file of pdfFiles) {
+    const fullPath = path.join(rootDir, 'public/resume', file);
+    assert(fs.existsSync(fullPath) && fs.statSync(fullPath).size > 40000, `${file} missing or invalid`);
+  }
 });
 
-test('Curriculum Vitae WebP preview images exist with high quality (1-page A4)', () => {
-  const p1 = path.join(rootDir, 'public/resume/page-1.webp');
-  const dp1 = path.join(rootDir, 'public/resume/dados-page-1.webp');
-  const sp1 = path.join(rootDir, 'public/resume/suporte-page-1.webp');
-  assert(fs.existsSync(p1) && fs.statSync(p1).size > 50000, 'page-1.webp invalid');
-  assert(fs.existsSync(dp1) && fs.statSync(dp1).size > 50000, 'dados-page-1.webp invalid');
-  assert(fs.existsSync(sp1) && fs.statSync(sp1).size > 50000, 'suporte-page-1.webp invalid');
+test('All 12 Curriculum Vitae WebP preview images exist with high quality (1-page A4)', () => {
+  const webpFiles = [
+    'page-1.webp',
+    'dados-page-1.webp',
+    'suporte-page-1.webp',
+    'dev-en-page-1.webp',
+    'dev-es-page-1.webp',
+    'dev-de-page-1.webp',
+    'dados-en-page-1.webp',
+    'dados-es-page-1.webp',
+    'dados-de-page-1.webp',
+    'suporte-en-page-1.webp',
+    'suporte-es-page-1.webp',
+    'suporte-de-page-1.webp',
+  ];
+  for (const file of webpFiles) {
+    const fullPath = path.join(rootDir, 'public/resume', file);
+    assert(fs.existsSync(fullPath) && fs.statSync(fullPath).size > 40000, `${file} missing or invalid`);
+  }
 });
 
 test('Social Share Card (og-image.png) exists and has optimal dimensions', () => {

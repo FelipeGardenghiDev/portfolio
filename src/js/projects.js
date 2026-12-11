@@ -417,8 +417,8 @@ export const PROJECTS_DATA = [
       en: 'Novo Clube — Novo Shopping Loyalty PWA'
     },
     subtitle: {
-      pt: 'PWA de Fidelidade Gamificado, Perfis Familiares & Câmera WebRTC (TCC Publicidade)',
-      en: 'Gamified Loyalty PWA, Family Profiles & WebRTC Receipt Capture'
+      pt: 'PWA de Fidelidade Gamificado, Perfis Familiares & Câmera WebRTC (TCC Publicidade e Propaganda · UNAERP)',
+      en: 'Gamified Loyalty PWA, Family Profiles & WebRTC Receipt Capture (UNAERP Advertising Capstone)'
     },
     badge: {
       pt: 'PWA / ZERO-DEPENDENCY ES6+ & WEBRTC',
@@ -429,12 +429,12 @@ export const PROJECTS_DATA = [
       en: 'Progressive Web App · Vanilla JS (ES6+) · Service Worker · WebRTC Camera · Responsive Design System · Vercel'
     },
     shortDescription: {
-      pt: 'Progressive Web App funcional desenvolvido em conjunto com Gabriel Selin (@gselin) para projeto experimental (TCC de Publicidade e Propaganda) de reposicionamento do Novo Shopping Ribeirão Preto. Arquitetura zero-dependency em HTML5, CSS3 e JS ES6+, perfis familiares estilo Netflix, captura de notas fiscais via câmera WebRTC, motor duplo de pontuação gamificada e suporte offline.',
-      en: 'Production Progressive Web App co-developed with Gabriel Selin (@gselin) for Novo Shopping Ribeirão Preto’s Advertising capstone repositioning project. Zero-dependency HTML5/CSS3/ES6+ architecture featuring Netflix-style family profile isolation, WebRTC camera receipt scanning, dual gamified loyalty point engines, and offline Service Worker caching.'
+      pt: 'Progressive Web App funcional desenvolvido em conjunto com Gabriel Selin (@gselin) para um projeto experimental (TCC de Publicidade e Propaganda da UNAERP), tendo o reposicionamento do Novo Shopping Ribeirão Preto como estudo de caso. Arquitetura zero-dependency em HTML5, CSS3 e JS ES6+, perfis familiares estilo Netflix, captura de notas fiscais via câmera WebRTC, motor duplo de pontuação gamificada e suporte offline.',
+      en: 'Production Progressive Web App co-developed with Gabriel Selin (@gselin) for a UNAERP Advertising capstone project using Novo Shopping Ribeirão Preto’s repositioning as its case study. Zero-dependency HTML5/CSS3/ES6+ architecture featuring Netflix-style family profile isolation, WebRTC camera receipt scanning, dual gamified loyalty point engines, and offline Service Worker caching.'
     },
     fullProblem: {
-      pt: 'Desenvolvido em conjunto com o desenvolvedor Gabriel Selin para um grupo concluinte de Publicidade e Propaganda que precisava tirar do papel um protótipo navegável e instalável de clube de fidelidade gamificado para o Novo Shopping Ribeirão Preto — capaz de rodar sem falhas em celulares, tablets/totens presenciais e desktop durante a banca de apresentação, simulando login familiar, leitura de notas fiscais e resgate de benefícios.',
-      en: 'Co-developed with fellow developer Gabriel Selin for an Advertising capstone team needing a production-grade, installable loyalty web app prototype for Novo Shopping Ribeirão Preto capable of running reliably across smartphones, physical kiosk tablets, and desktops during their live thesis defense.'
+      pt: 'Desenvolvido em conjunto com o desenvolvedor Gabriel Selin para um grupo concluinte de Publicidade e Propaganda da UNAERP que tinha o Novo Shopping Ribeirão Preto como estudo de caso e precisava tirar do papel um protótipo navegável e instalável de clube de fidelidade gamificado — capaz de rodar sem falhas em celulares, tablets/totens presenciais e desktop durante a banca de apresentação, simulando login familiar, leitura de notas fiscais e resgate de benefícios.',
+      en: 'Co-developed with fellow developer Gabriel Selin for a UNAERP Advertising capstone team using Novo Shopping Ribeirão Preto as their case study, needing a production-grade, installable loyalty web app prototype capable of running reliably across smartphones, physical kiosk tablets, and desktops during their live thesis defense.'
     },
     fullSolution: {
       pt: [

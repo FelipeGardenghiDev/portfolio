@@ -118,6 +118,9 @@ export function initCvModal() {
       closeModal();
     }
   });
+
+  // Sync initial language-aware download links and preview sources
+  updateModalView();
 }
 
 export function updateModalLang() {
@@ -185,10 +188,6 @@ const PROFILE_META = {
       es: 'DESARROLLADOR BACKEND / FULL-STACK | C# .NET 8, JAVA 21, ORACLE PL/SQL, REACT Y ANGULAR',
       de: 'BACKEND / FULL-STACK-ENTWICKLER | C# .NET 8, JAVA 21, ORACLE PL/SQL, REACT & ANGULAR',
     },
-    pdfHref: '/resume/felipe-gardenghi-cv.pdf',
-    pdfDownload: 'felipe-gardenghi-cv.pdf',
-    p1Webp: '/resume/page-1.webp',
-    p1Png: '/resume/page-1.png',
     alt: {
       pt: 'Currículo de Desenvolvedor de Felipe Gardenghi',
       en: "Felipe Gardenghi's Developer CV",
@@ -209,10 +208,6 @@ const PROFILE_META = {
       es: 'ANALISTA / CIENTÍFICO DE DATOS | PYTHON, SQL (ORACLE), POWER BI Y MACHINE LEARNING',
       de: 'DATA ANALYST / DATA SCIENTIST | PYTHON, SQL (ORACLE), POWER BI & MACHINE LEARNING',
     },
-    pdfHref: '/resume/felipe-gardenghi-dados.pdf',
-    pdfDownload: 'felipe-gardenghi-dados.pdf',
-    p1Webp: '/resume/dados-page-1.webp',
-    p1Png: '/resume/dados-page-1.png',
     alt: {
       pt: 'Currículo de Analista e Cientista de Dados de Felipe Gardenghi',
       en: "Felipe Gardenghi's Data Analyst & Scientist CV",
@@ -233,10 +228,6 @@ const PROFILE_META = {
       es: 'ANALISTA DE SOPORTE TÉCNICO Y OPERACIONES (TI / N2) | TOTVS PROTHEUS Y ORACLE',
       de: 'IT-SUPPORT-ANALYST & SYSTEMBETRIEB (L2) | TOTVS PROTHEUS & ORACLE DB',
     },
-    pdfHref: '/resume/felipe-gardenghi-suporte.pdf',
-    pdfDownload: 'felipe-gardenghi-suporte-n2.pdf',
-    p1Webp: '/resume/suporte-page-1.webp',
-    p1Png: '/resume/suporte-page-1.png',
     alt: {
       pt: 'Currículo de Suporte Técnico de Felipe Gardenghi',
       en: "Felipe Gardenghi's IT Support CV",
@@ -246,14 +237,54 @@ const PROFILE_META = {
   },
 };
 
+function resolveResumeAssets(profile, langKey) {
+  const safeProfile = VALID_PROFILES.includes(profile) ? profile : 'dev';
+  const safeLang = ['pt', 'en', 'es', 'de'].includes(langKey) ? langKey : 'pt';
+
+  if (safeLang === 'pt') {
+    if (safeProfile === 'dados') {
+      return {
+        pdfHref: '/resume/felipe-gardenghi-dados.pdf',
+        pdfDownload: 'felipe-gardenghi-dados.pdf',
+        p1Webp: '/resume/dados-page-1.webp',
+        p1Png: '/resume/dados-page-1.png',
+      };
+    }
+    if (safeProfile === 'suporte') {
+      return {
+        pdfHref: '/resume/felipe-gardenghi-suporte.pdf',
+        pdfDownload: 'felipe-gardenghi-suporte-n2.pdf',
+        p1Webp: '/resume/suporte-page-1.webp',
+        p1Png: '/resume/suporte-page-1.png',
+      };
+    }
+    return {
+      pdfHref: '/resume/felipe-gardenghi-cv.pdf',
+      pdfDownload: 'felipe-gardenghi-cv.pdf',
+      p1Webp: '/resume/page-1.webp',
+      p1Png: '/resume/page-1.png',
+    };
+  }
+
+  return {
+    pdfHref: `/resume/felipe-gardenghi-${safeProfile}-${safeLang}.pdf`,
+    pdfDownload: `felipe-gardenghi-${safeProfile}-${safeLang}.pdf`,
+    p1Webp: `/resume/${safeProfile}-${safeLang}-page-1.webp`,
+    p1Png: `/resume/${safeProfile}-${safeLang}-page-1.png`,
+  };
+}
+
 function updateModalView() {
   const rawLang = getLang();
   const langKey = ['pt', 'en', 'es', 'de'].includes(rawLang) ? rawLang : 'pt';
   const meta = PROFILE_META[currentProfile] || PROFILE_META.dev;
+  const assets = resolveResumeAssets(currentProfile, langKey);
+  const devAssets = resolveResumeAssets('dev', langKey);
 
   const title = document.getElementById('cv-modal-title');
   const badge = document.getElementById('cv-modal-badge');
   const downloadLink = document.querySelector('#cv-modal a[download]');
+  const ctaDownloadLink = document.getElementById('tech-cta-cv-download');
   const downloadText = document.getElementById('cv-modal-download-text');
   const closeBtn = document.getElementById('cv-modal-close-btn');
   const subtitle = document.querySelector('#cv-modal .modal-title-group .text-muted');
@@ -276,21 +307,25 @@ function updateModalView() {
   if (badge) badge.textContent = meta.badge[langKey];
   if (subtitle) subtitle.textContent = meta.subtitle[langKey];
 
-  // 3. Download link destination & filename
+  // 3. Language-aware download links (Modal + Tech Footer CTA)
   if (downloadLink) {
-    downloadLink.setAttribute('href', meta.pdfHref);
-    downloadLink.setAttribute('download', meta.pdfDownload);
+    downloadLink.setAttribute('href', assets.pdfHref);
+    downloadLink.setAttribute('download', assets.pdfDownload);
+  }
+  if (ctaDownloadLink) {
+    ctaDownloadLink.setAttribute('href', devAssets.pdfHref);
+    ctaDownloadLink.setAttribute('download', devAssets.pdfDownload);
   }
   if (downloadText) downloadText.textContent = COMMON_I18N.download[langKey];
   if (closeBtn) closeBtn.setAttribute('aria-label', COMMON_I18N.closeLabel[langKey]);
 
-  // 4. Single-page Preview Label & Image Source (WebP + PNG)
+  // 4. Single-page Preview Label & Language-aware Image Source (WebP + PNG)
   if (page1Label) page1Label.textContent = COMMON_I18N.page1Label[langKey];
 
   const altBase = meta.alt[langKey];
-  if (page1Webp) page1Webp.setAttribute('srcset', meta.p1Webp);
+  if (page1Webp) page1Webp.setAttribute('srcset', assets.p1Webp);
   if (page1Img) {
-    page1Img.setAttribute('src', meta.p1Png);
+    page1Img.setAttribute('src', assets.p1Png);
     page1Img.setAttribute('alt', altBase);
   }
 }
