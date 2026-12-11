@@ -13,6 +13,7 @@ const VALID_PROFILES = ['dev', 'dados', 'suporte'];
 let lastActiveElement = null;
 let currentProfile = 'dev'; // 'dev' | 'dados' | 'suporte'
 let activeOpenCvModalFn = null;
+let pushedCvHistory = false;
 
 export function openCvModal(profile = 'dev') {
   if (activeOpenCvModalFn) {
@@ -33,12 +34,40 @@ export function initCvModal() {
     modal.classList.add('modal--open');
     document.body.style.overflow = 'hidden';
     updateModalView();
+
+    // Push a lightweight history entry on the same URL so Android/iOS Back gesture closes the modal
+    if (!pushedCvHistory) {
+      try {
+        window.history.pushState(
+          { ...(window.history.state || {}), cvModalOpen: true },
+          '',
+          window.location.pathname + window.location.search
+        );
+        pushedCvHistory = true;
+      } catch {
+        // Ignore history restrictions in sandboxed frames
+      }
+    }
+
     if (closeBtn) closeBtn.focus();
   }
 
-  function closeModal() {
+  function closeModal({ fromPopstate = false } = {}) {
+    if (!modal.classList.contains('modal--open')) return;
     modal.classList.remove('modal--open');
     document.body.style.overflow = '';
+
+    if (pushedCvHistory) {
+      pushedCvHistory = false;
+      if (!fromPopstate) {
+        try {
+          window.history.back();
+        } catch {
+          // Ignore history restrictions
+        }
+      }
+    }
+
     if (lastActiveElement && typeof lastActiveElement.focus === 'function') {
       lastActiveElement.focus();
     }
@@ -64,8 +93,19 @@ export function initCvModal() {
   });
 
   if (closeBtn) {
-    closeBtn.addEventListener('click', closeModal);
+    closeBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      closeModal();
+    });
   }
+
+  // Close cleanly when user presses browser/mobile Back button while CV modal is open
+  window.addEventListener('popstate', () => {
+    if (modal.classList.contains('modal--open')) {
+      closeModal({ fromPopstate: true });
+    }
+  });
 
   // Handle profile switching tabs (Dev vs Dados vs Suporte)
   profileTabButtons.forEach((btn) => {
@@ -140,6 +180,12 @@ const COMMON_I18N = {
     es: 'Descargar PDF',
     de: 'PDF laden',
   },
+  closeText: {
+    pt: 'Fechar',
+    en: 'Close',
+    es: 'Cerrar',
+    de: 'Schließen',
+  },
   closeLabel: {
     pt: 'Fechar janela do currículo',
     en: 'Close resume dialog',
@@ -170,6 +216,26 @@ const COMMON_I18N = {
       en: '🛠️ IT Technical Support & Systems Operations (L2)',
       es: '🛠️ Soporte Técnico / Operaciones TI N2 y ERP',
       de: '🛠️ IT-Support & Systembetrieb (L2 / ERP)',
+    },
+  },
+  tabsShort: {
+    dev: {
+      pt: '🚀 Dev',
+      en: '🚀 Dev',
+      es: '🚀 Dev',
+      de: '🚀 Dev',
+    },
+    dados: {
+      pt: '📊 Dados',
+      en: '📊 Data',
+      es: '📊 Datos',
+      de: '📊 Daten',
+    },
+    suporte: {
+      pt: '🛠️ Suporte',
+      en: '🛠️ Support',
+      es: '🛠️ Soporte',
+      de: '🛠️ Support',
     },
   },
 };
@@ -287,6 +353,7 @@ function updateModalView() {
   const ctaDownloadLink = document.getElementById('tech-cta-cv-download');
   const downloadText = document.getElementById('cv-modal-download-text');
   const closeBtn = document.getElementById('cv-modal-close-btn');
+  const closeText = document.getElementById('cv-modal-close-text');
   const subtitle = document.querySelector('#cv-modal .modal-title-group .text-muted');
 
   const tabDev = document.getElementById('cv-tab-dev');
@@ -297,17 +364,28 @@ function updateModalView() {
   const page1Img = document.getElementById('cv-page-1-img');
   const page1Label = document.getElementById('cv-page-1-label');
 
-  // 1. Tab buttons label (4 languages)
-  if (tabDev) tabDev.textContent = COMMON_I18N.tabs.dev[langKey];
-  if (tabDados) tabDados.textContent = COMMON_I18N.tabs.dados[langKey];
-  if (tabSuporte) tabSuporte.textContent = COMMON_I18N.tabs.suporte[langKey];
+  // 1. Tab buttons label (desktop full + mobile compact, 4 languages)
+  const syncTabLabels = (el, key) => {
+    if (!el) return;
+    const fullSpan = el.querySelector('.cv-tab-label-full');
+    const shortSpan = el.querySelector('.cv-tab-label-short');
+    if (fullSpan && shortSpan) {
+      fullSpan.textContent = COMMON_I18N.tabs[key][langKey];
+      shortSpan.textContent = COMMON_I18N.tabsShort[key][langKey];
+    } else {
+      el.textContent = COMMON_I18N.tabs[key][langKey];
+    }
+  };
+  syncTabLabels(tabDev, 'dev');
+  syncTabLabels(tabDados, 'dados');
+  syncTabLabels(tabSuporte, 'suporte');
 
   // 2. Unified Title + Profile-specific Badge & Subtitle (4 languages)
   if (title) title.textContent = COMMON_I18N.title[langKey];
   if (badge) badge.textContent = meta.badge[langKey];
   if (subtitle) subtitle.textContent = meta.subtitle[langKey];
 
-  // 3. Language-aware download links (Modal + Tech Footer CTA)
+  // 3. Language-aware download links (Modal + Tech Footer CTA) & Close label
   if (downloadLink) {
     downloadLink.setAttribute('href', assets.pdfHref);
     downloadLink.setAttribute('download', assets.pdfDownload);
@@ -317,6 +395,7 @@ function updateModalView() {
     ctaDownloadLink.setAttribute('download', devAssets.pdfDownload);
   }
   if (downloadText) downloadText.textContent = COMMON_I18N.download[langKey];
+  if (closeText) closeText.textContent = COMMON_I18N.closeText[langKey];
   if (closeBtn) closeBtn.setAttribute('aria-label', COMMON_I18N.closeLabel[langKey]);
 
   // 4. Single-page Preview Label & Language-aware Image Source (WebP + PNG)
