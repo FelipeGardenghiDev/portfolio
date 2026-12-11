@@ -429,8 +429,8 @@ export const PROJECTS_DATA = [
       en: 'Progressive Web App · Vanilla JS (ES6+) · Service Worker · WebRTC Camera · Responsive Design System · Vercel'
     },
     shortDescription: {
-      pt: 'Progressive Web App funcional desenvolvido em conjunto com Gabriel Selin (@gselin) para um projeto experimental (TCC de Publicidade e Propaganda da UNAERP), tendo o reposicionamento do Novo Shopping Ribeirão Preto como estudo de caso. Arquitetura zero-dependency em HTML5, CSS3 e JS ES6+, perfis familiares estilo Netflix, captura de notas fiscais via câmera WebRTC, motor duplo de pontuação gamificada e suporte offline.',
-      en: 'Production Progressive Web App co-developed with Gabriel Selin (@gselin) for a UNAERP Advertising capstone project using Novo Shopping Ribeirão Preto’s repositioning as its case study. Zero-dependency HTML5/CSS3/ES6+ architecture featuring Netflix-style family profile isolation, WebRTC camera receipt scanning, dual gamified loyalty point engines, and offline Service Worker caching.'
+      pt: 'Progressive Web App funcional desenvolvido em conjunto com Gabriel Selin (@GSelin7) para um projeto experimental (TCC de Publicidade e Propaganda da UNAERP), tendo o reposicionamento do Novo Shopping Ribeirão Preto como estudo de caso. Arquitetura zero-dependency em HTML5, CSS3 e JS ES6+, perfis familiares estilo Netflix, captura de notas fiscais via câmera WebRTC, motor duplo de pontuação gamificada e suporte offline.',
+      en: 'Production Progressive Web App co-developed with Gabriel Selin (@GSelin7) for a UNAERP Advertising capstone project using Novo Shopping Ribeirão Preto’s repositioning as its case study. Zero-dependency HTML5/CSS3/ES6+ architecture featuring Netflix-style family profile isolation, WebRTC camera receipt scanning, dual gamified loyalty point engines, and offline Service Worker caching.'
     },
     fullProblem: {
       pt: 'Desenvolvido em conjunto com o desenvolvedor Gabriel Selin para um grupo concluinte de Publicidade e Propaganda da UNAERP que tinha o Novo Shopping Ribeirão Preto como estudo de caso e precisava tirar do papel um protótipo navegável e instalável de clube de fidelidade gamificado — capaz de rodar sem falhas em celulares, tablets/totens presenciais e desktop durante a banca de apresentação, simulando login familiar, leitura de notas fiscais e resgate de benefícios.',
@@ -438,14 +438,14 @@ export const PROJECTS_DATA = [
     },
     fullSolution: {
       pt: [
-        '<strong>Desenvolvimento Colaborativo:</strong> Construído em conjunto com <a href="https://github.com/gselin" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline;">Gabriel Selin (github.com/gselin)</a>, unindo arquitetura frontend limpa, fluxo gamificado e entrega pronta para apresentação em banca.',
+        '<strong>Desenvolvimento Colaborativo:</strong> Construído em conjunto com <a href="https://github.com/GSelin7" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline;">Gabriel Selin (github.com/GSelin7)</a>, unindo arquitetura frontend limpa, fluxo gamificado e entrega pronta para apresentação em banca.',
         '<strong>Arquitetura PWA Zero-Dependency & Offline-First:</strong> Construído em HTML5, CSS3 e JavaScript ES6+ puro com <code>manifest.webmanifest</code> e Service Worker (<code>sw.js</code>) usando estratégia Network-First e cache offline.',
         '<strong>Perfis Familiares Isolados (Estilo Netflix):</strong> Suporte a múltiplos perfis sob a mesma conta de e-mail, mantendo pontuação, histórico de notas fiscais, resgates e coleção de Astros isolados por perfil em <code>localStorage</code>.',
         '<strong>Fluxo de Notas Fiscais via Câmera WebRTC:</strong> Captura direta pela câmera do dispositivo ou upload (<code>R$ 1,00 = 1 ponto</code>), alimentando simultaneamente <em>Pontos de Coleção</em> (acumulativos) e <em>Saldo de Benefícios</em> (resgatável).',
         '<strong>Design System Multi-Tela (Mobile, Totem & Desktop):</strong> 5 fluxos completos (Início, Como Funciona, Benefícios com busca/filtro instantâneo, Coleção dos 4 Astros e Painel de Perfil com KPIs) publicados em produção na Vercel.'
       ],
       en: [
-        '<strong>Collaborative Engineering:</strong> Co-developed alongside <a href="https://github.com/gselin" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline;">Gabriel Selin (github.com/gselin)</a>, combining clean frontend architecture, gamified UX, and live-defense reliability.',
+        '<strong>Collaborative Engineering:</strong> Co-developed alongside <a href="https://github.com/GSelin7" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline;">Gabriel Selin (github.com/GSelin7)</a>, combining clean frontend architecture, gamified UX, and live-defense reliability.',
         '<strong>Zero-Dependency Offline-First PWA:</strong> Engineered in pure HTML5, CSS3, and ES6+ JavaScript with <code>manifest.webmanifest</code> and a Network-First caching Service Worker (<code>sw.js</code>).',
         '<strong>Netflix-Style Isolated Family Profiles:</strong> Multiple family profiles per account with independent points, receipt logs, redemptions, and collectible progress persisted locally.',
         '<strong>WebRTC Camera Receipt Capture:</strong> In-browser camera capture and file upload (<code>R$ 1.00 = 1 point</code>) updating both permanent Collection Points and redeemable Benefit Balance in real time.',
@@ -459,7 +459,7 @@ export const PROJECTS_DATA = [
       github: 'https://github.com/FelipeGardenghiDev/novo-clube-pwa',
       collaborator: {
         name: 'Gabriel Selin',
-        url: 'https://github.com/gselin'
+        url: 'https://github.com/GSelin7'
       },
       demo: 'https://projetotcc-cyan.vercel.app'
     }

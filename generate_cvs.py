@@ -235,7 +235,7 @@ CV_DATA = {
                     'Novo Clube – Novo Shopping (PWA) | ES6+ Vanilla JS · Service Worker · WebRTC · Vercel',
                     'Co-desenvolvido em equipe',
                     [
-                        'PWA de fidelidade gamificado desenvolvido em conjunto com <strong>Gabriel Selin (github.com/gselin)</strong> para TCC de Publicidade e Propaganda da UNAERP (estudo de caso: Novo Shopping Ribeirão Preto), em produção na Vercel: arquitetura zero-dependency, 5 fluxos multi-tela, câmera WebRTC e modo offline.',
+                        'PWA de fidelidade gamificado desenvolvido em conjunto com <strong>Gabriel Selin (github.com/GSelin7)</strong> para TCC de Publicidade e Propaganda da UNAERP (estudo de caso: Novo Shopping Ribeirão Preto), em produção na Vercel: arquitetura zero-dependency, 5 fluxos multi-tela, câmera WebRTC e modo offline.',
                     ],
                 ),
                 (
@@ -312,7 +312,7 @@ CV_DATA = {
                     'Novo Clube – Novo Shopping (PWA) | ES6+ Vanilla JS · Service Worker · WebRTC · Vercel',
                     'Team co-development',
                     [
-                        'Gamified loyalty PWA co-developed with <strong>Gabriel Selin (github.com/gselin)</strong> for a UNAERP Advertising capstone project (case study: Novo Shopping Ribeirão Preto), live on Vercel: zero-dependency ES6+, 5 responsive flows, WebRTC receipt camera, and offline caching.',
+                        'Gamified loyalty PWA co-developed with <strong>Gabriel Selin (github.com/GSelin7)</strong> for a UNAERP Advertising capstone project (case study: Novo Shopping Ribeirão Preto), live on Vercel: zero-dependency ES6+, 5 responsive flows, WebRTC receipt camera, and offline caching.',
                     ],
                 ),
                 (
@@ -389,7 +389,7 @@ CV_DATA = {
                     'Novo Clube – Novo Shopping (PWA) | ES6+ Vanilla JS · Service Worker · WebRTC · Vercel',
                     'Co-desarrollado en equipo',
                     [
-                        'PWA de fidelización gamificado desarrollado en conjunto con <strong>Gabriel Selin (github.com/gselin)</strong> para proyecto de grado de Publicidad y Propaganda de la UNAERP (caso de estudio: Novo Shopping Ribeirão Preto), en producción en Vercel: 5 flujos, cámara WebRTC y soporte offline.',
+                        'PWA de fidelización gamificado desarrollado en conjunto con <strong>Gabriel Selin (github.com/GSelin7)</strong> para proyecto de grado de Publicidad y Propaganda de la UNAERP (caso de estudio: Novo Shopping Ribeirão Preto), en producción en Vercel: 5 flujos, cámara WebRTC y soporte offline.',
                     ],
                 ),
                 (
@@ -466,7 +466,7 @@ CV_DATA = {
                     'Novo Clube – Novo Shopping (PWA) | ES6+ Vanilla JS · Service Worker · WebRTC · Vercel',
                     'Team-Koentwicklung',
                     [
-                        'Gamifizierte Loyalty-PWA gemeinsam entwickelt mit <strong>Gabriel Selin (github.com/gselin)</strong> für eine Werbe-Abschlussarbeit an der UNAERP (Fallstudie: Novo Shopping Ribeirão Preto), live auf Vercel: 5 Ansichten, WebRTC-Belegscan und Offline-Modus.',
+                        'Gamifizierte Loyalty-PWA gemeinsam entwickelt mit <strong>Gabriel Selin (github.com/GSelin7)</strong> für eine Werbe-Abschlussarbeit an der UNAERP (Fallstudie: Novo Shopping Ribeirão Preto), live auf Vercel: 5 Ansichten, WebRTC-Belegscan und Offline-Modus.',
                     ],
                 ),
                 (
@@ -551,7 +551,7 @@ CV_DATA = {
                     'Novo Clube – Novo Shopping (PWA) | Analytics de Fidelidade · ES6+ · WebRTC · Vercel',
                     'Co-desenvolvido em equipe',
                     [
-                        'Desenvolvido em conjunto com <strong>Gabriel Selin (github.com/gselin)</strong> para TCC de Publicidade e Propaganda da UNAERP (estudo de caso: Novo Shopping Ribeirão Preto), em produção na Vercel: motor duplo de pontuação e KPIs de engajamento por perfil.',
+                        'Desenvolvido em conjunto com <strong>Gabriel Selin (github.com/GSelin7)</strong> para TCC de Publicidade e Propaganda da UNAERP (estudo de caso: Novo Shopping Ribeirão Preto), em produção na Vercel: motor duplo de pontuação e KPIs de engajamento por perfil.',
                     ],
                 ),
             ],
@@ -627,7 +627,7 @@ CV_DATA = {
                     'Novo Clube – Novo Shopping (PWA) | Loyalty Analytics · ES6+ · WebRTC · Vercel',
                     'Team co-development',
                     [
-                        'Co-developed with <strong>Gabriel Selin (github.com/gselin)</strong> for a UNAERP Advertising capstone project (case study: Novo Shopping Ribeirão Preto), live on Vercel: dual point engine and per-profile engagement KPIs.',
+                        'Co-developed with <strong>Gabriel Selin (github.com/GSelin7)</strong> for a UNAERP Advertising capstone project (case study: Novo Shopping Ribeirão Preto), live on Vercel: dual point engine and per-profile engagement KPIs.',
                     ],
                 ),
             ],
@@ -703,7 +703,7 @@ CV_DATA = {
                     'Novo Clube – Novo Shopping (PWA) | Analytics de Fidelidad · ES6+ · WebRTC · Vercel',
                     'Co-desarrollado en equipo',
                     [
-                        'Desarrollado junto a <strong>Gabriel Selin (github.com/gselin)</strong> para proyecto de grado de Publicidad y Propaganda de la UNAERP (caso de estudio: Novo Shopping Ribeirão Preto), en producción en Vercel: motor doble de puntos y KPIs por perfil.',
+                        'Desarrollado junto a <strong>Gabriel Selin (github.com/GSelin7)</strong> para proyecto de grado de Publicidad y Propaganda de la UNAERP (caso de estudio: Novo Shopping Ribeirão Preto), en producción en Vercel: motor doble de puntos y KPIs por perfil.',
                     ],
                 ),
             ],
@@ -779,7 +779,7 @@ CV_DATA = {
                     'Novo Clube – Novo Shopping (PWA) | Loyalty Analytics · ES6+ · WebRTC · Vercel',
                     'Team-Koentwicklung',
                     [
-                        'Gemeinsam mit <strong>Gabriel Selin (github.com/gselin)</strong> für eine Werbe-Abschlussarbeit an der UNAERP entwickelt (Fallstudie: Novo Shopping Ribeirão Preto), live auf Vercel: duale Punkte-Engine &amp; Profil-KPIs.',
+                        'Gemeinsam mit <strong>Gabriel Selin (github.com/GSelin7)</strong> für eine Werbe-Abschlussarbeit an der UNAERP entwickelt (Fallstudie: Novo Shopping Ribeirão Preto), live auf Vercel: duale Punkte-Engine &amp; Profil-KPIs.',
                     ],
                 ),
             ],
@@ -845,7 +845,7 @@ CV_DATA = {
                     'Novo Clube – Novo Shopping (PWA) | ES6+ · Service Worker · WebRTC · Vercel',
                     'Co-desenvolvido em equipe',
                     [
-                        'PWA de fidelidade desenvolvido em conjunto com <strong>Gabriel Selin (github.com/gselin)</strong> para TCC de Publicidade e Propaganda da UNAERP (estudo de caso: Novo Shopping Ribeirão Preto), publicado na Vercel com alta estabilidade em celulares, tablets/totens e modo offline.',
+                        'PWA de fidelidade desenvolvido em conjunto com <strong>Gabriel Selin (github.com/GSelin7)</strong> para TCC de Publicidade e Propaganda da UNAERP (estudo de caso: Novo Shopping Ribeirão Preto), publicado na Vercel com alta estabilidade em celulares, tablets/totens e modo offline.',
                     ],
                 ),
             ],
@@ -909,7 +909,7 @@ CV_DATA = {
                     'Novo Clube – Novo Shopping (PWA) | ES6+ · Service Worker · WebRTC · Vercel',
                     'Team co-development',
                     [
-                        'Loyalty PWA co-developed with <strong>Gabriel Selin (github.com/gselin)</strong> for a UNAERP Advertising capstone project (case study: Novo Shopping Ribeirão Preto), deployed on Vercel with high reliability across mobile, kiosk tablets, and offline mode.',
+                        'Loyalty PWA co-developed with <strong>Gabriel Selin (github.com/GSelin7)</strong> for a UNAERP Advertising capstone project (case study: Novo Shopping Ribeirão Preto), deployed on Vercel with high reliability across mobile, kiosk tablets, and offline mode.',
                     ],
                 ),
             ],
@@ -973,7 +973,7 @@ CV_DATA = {
                     'Novo Clube – Novo Shopping (PWA) | ES6+ · Service Worker · WebRTC · Vercel',
                     'Co-desarrollado en equipo',
                     [
-                        'PWA de fidelización desarrollado en conjunto con <strong>Gabriel Selin (github.com/gselin)</strong> para proyecto de grado de Publicidad y Propaganda de la UNAERP (caso de estudio: Novo Shopping Ribeirão Preto), publicado en Vercel con alta estabilidad móvil/totem y modo offline.',
+                        'PWA de fidelización desarrollado en conjunto con <strong>Gabriel Selin (github.com/GSelin7)</strong> para proyecto de grado de Publicidad y Propaganda de la UNAERP (caso de estudio: Novo Shopping Ribeirão Preto), publicado en Vercel con alta estabilidad móvil/totem y modo offline.',
                     ],
                 ),
             ],
@@ -1036,7 +1036,7 @@ CV_DATA = {
                     'Novo Clube – Novo Shopping (PWA) | ES6+ · Service Worker · WebRTC · Vercel',
                     'Team-Koentwicklung',
                     [
-                        'Loyalty-PWA gemeinsam mit <strong>Gabriel Selin (github.com/gselin)</strong> für eine Werbe-Abschlussarbeit an der UNAERP entwickelt (Fallstudie: Novo Shopping Ribeirão Preto), stabil auf Mobilgeräten, Kiosk-Tablets und offline auf Vercel.',
+                        'Loyalty-PWA gemeinsam mit <strong>Gabriel Selin (github.com/GSelin7)</strong> für eine Werbe-Abschlussarbeit an der UNAERP entwickelt (Fallstudie: Novo Shopping Ribeirão Preto), stabil auf Mobilgeräten, Kiosk-Tablets und offline auf Vercel.',
                     ],
                 ),
             ],
