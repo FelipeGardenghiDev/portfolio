@@ -66,6 +66,14 @@
       "destination": "/bio/index.html"
     },
     {
+      "source": "/doom",
+      "destination": "/doom/index.html"
+    },
+    {
+      "source": "/doom/",
+      "destination": "/doom/index.html"
+    },
+    {
       "source": "/resume/felipe-gardenghi-cv.pdf",
       "destination": "/felipe-gardenghi-cv.pdf"
     },

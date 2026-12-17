@@ -1,4 +1,6 @@
+# Secret level: /doom (IDDQD)
 User-agent: *
 Allow: /
+Disallow: /doom
 
 Sitemap: https://felipegardenghi.com.br/sitemap.xml

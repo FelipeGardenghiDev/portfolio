@@ -189,6 +189,18 @@ async function verifyCodebaseData() {
     assert(socialStats.github && socialStats.twitch && socialStats.instagram, 'social-stats missing required platforms');
   });
 
+  test('/doom easter egg page and Vercel rewrite are configured', () => {
+    const doomHtmlPath = path.join(rootDir, 'doom/index.html');
+    const vercelConfigPath = path.join(rootDir, 'vercel.json');
+    assert(fs.existsSync(doomHtmlPath), 'doom/index.html missing');
+    const doomHtml = fs.readFileSync(doomHtmlPath, 'utf-8');
+    assert(doomHtml.includes('id="dos"'), 'doom/index.html missing #dos mount point');
+    assert(doomHtml.includes('js-dos.js'), 'doom/index.html missing js-dos v8 runtime');
+    const vercelConfig = JSON.parse(fs.readFileSync(vercelConfigPath, 'utf-8'));
+    const hasDoomRewrite = (vercelConfig.rewrites || []).some((r) => r.source === '/doom' && r.destination === '/doom/index.html');
+    assert(hasDoomRewrite, 'vercel.json missing /doom rewrite');
+  });
+
   console.log(`\n🎉 Verification Completed: ${passedChecks}/${totalChecks} checks passed cleanly!\n`);
 }
 

@@ -30,6 +30,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         bio: resolve(__dirname, 'bio/index.html'),
+        doom: resolve(__dirname, 'doom/index.html'),
       },
     },
   },
