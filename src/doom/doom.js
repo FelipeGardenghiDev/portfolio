@@ -1,15 +1,21 @@
 /**
  * DOOM (1993) Minimalist Controller — felipegardenghi.com.br/doom
  * - Classic "novert" patch (locks mouse Y-axis so moving mouse forward/back does not walk)
- * - Fullscreen toggle + F10 shortcut + dedicated exit button (never fights DOOM's ESC menu)
- * - Multi-touch retro MS-DOS gamepad for mobile devices
+ * - Disables js-dos v8 native touch overlay / joystick ("F" button) completely
+ * - Native CommandInterface (ci.sendKeyEvent) multi-touch gamepad below screen (1-7 + D-Pad + Actions)
+ * - Portrait mobile fullscreen keeps controls cleanly below the game screen (zero overlay on canvas)
+ * - Desktop fullscreen with F10 shortcut + dedicated exit button
  */
 
 const DOOM_BUNDLE_URL = 'https://v8.js-dos.com/bundles/doom.jsdos';
 
 let dosInstance = null;
+let dosCi = null;
 let novertEnabled = true;
-let currentWeapon = 2; // Starts on pistol (2), cycles 1..7
+
+function isMobileOrTouch() {
+  return window.matchMedia('(max-width: 820px), (hover: none) and (pointer: coarse)').matches;
+}
 
 /**
  * Classic DOOM "novert" behavior at the browser level:
@@ -45,9 +51,20 @@ function getDosCanvas() {
   return host ? host.querySelector('canvas') : null;
 }
 
-function dispatchDosKey(type, key, code, keyCode) {
+function sendDosKey(pressed, kbdCode, key, code, keyCode) {
+  // Primary path: direct CommandInterface into DOSBox WebAssembly (works on iOS/Android reliably)
+  if (dosCi && typeof dosCi.sendKeyEvent === 'function' && kbdCode) {
+    try {
+      dosCi.sendKeyEvent(kbdCode, pressed);
+      return;
+    } catch {
+      // Fall through to DOM KeyboardEvent
+    }
+  }
+
+  // Fallback path: synthetic KeyboardEvent
   const target = getDosCanvas() || window;
-  const ev = new KeyboardEvent(type, {
+  const ev = new KeyboardEvent(pressed ? 'keydown' : 'keyup', {
     key,
     code,
     keyCode,
@@ -68,11 +85,15 @@ function bindTouchGamepad() {
   const pad = document.getElementById('doom-touch-pad');
   if (!pad) return;
 
-  const buttons = pad.querySelectorAll('button[data-key]');
+  const weaponButtons = pad.querySelectorAll('.tbtn-num');
+  const buttons = pad.querySelectorAll('button[data-kbd]');
+
   buttons.forEach((btn) => {
+    const kbd = Number(btn.getAttribute('data-kbd')) || 0;
     const key = btn.getAttribute('data-key');
     const code = btn.getAttribute('data-code');
     const kc = Number(btn.getAttribute('data-kc')) || 0;
+    const isWeapon = btn.classList.contains('tbtn-num');
     const activePointers = new Set();
 
     const press = (e) => {
@@ -85,9 +106,13 @@ function bindTouchGamepad() {
           // Ignore capture errors
         }
       }
+      if (isWeapon) {
+        weaponButtons.forEach((wb) => wb.classList.remove('is-selected'));
+        btn.classList.add('is-selected');
+      }
       if (!btn.classList.contains('is-pressed')) {
         btn.classList.add('is-pressed');
-        dispatchDosKey('keydown', key, code, kc);
+        sendDosKey(true, kbd, key, code, kc);
       }
     };
 
@@ -98,7 +123,7 @@ function bindTouchGamepad() {
       }
       if (activePointers.size === 0 && btn.classList.contains('is-pressed')) {
         btn.classList.remove('is-pressed');
-        dispatchDosKey('keyup', key, code, kc);
+        sendDosKey(false, kbd, key, code, kc);
       }
     };
 
@@ -108,25 +133,6 @@ function bindTouchGamepad() {
     btn.addEventListener('lostpointercapture', release);
     btn.addEventListener('contextmenu', (e) => e.preventDefault());
   });
-
-  // Weapon cycle button (keys 1..7)
-  const weaponBtn = document.getElementById('doom-touch-weapon');
-  if (weaponBtn) {
-    weaponBtn.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      currentWeapon = (currentWeapon % 7) + 1;
-      const digit = String(currentWeapon);
-      const kc = 48 + currentWeapon;
-      weaponBtn.classList.add('is-pressed');
-      weaponBtn.textContent = `ARMA ${digit}`;
-      dispatchDosKey('keydown', digit, `Digit${digit}`, kc);
-      setTimeout(() => {
-        dispatchDosKey('keyup', digit, `Digit${digit}`, kc);
-        weaponBtn.classList.remove('is-pressed');
-      }, 90);
-    });
-    weaponBtn.addEventListener('contextmenu', (e) => e.preventDefault());
-  }
 }
 
 function waitForJsDos(timeoutMs = 10000) {
@@ -174,6 +180,7 @@ async function launchDoom() {
         // Ignore teardown issues
       }
       dosInstance = null;
+      dosCi = null;
     }
     host.innerHTML = '';
 
@@ -186,7 +193,13 @@ async function launchDoom() {
       theme: 'dark',
       noCloud: true,
       noNetworking: true,
+      softFullscreen: false,
       kiosk: true,
+      onEvent: (event, ci) => {
+        if (event === 'ci-ready' && ci) {
+          dosCi = ci;
+        }
+      },
     });
 
     if (resetBtn) resetBtn.disabled = false;
@@ -219,15 +232,18 @@ function exitFullscreen() {
 }
 
 function toggleFullscreen() {
-  const viewport = document.getElementById('doom-viewport');
-  if (!viewport) return;
+  // On mobile/touch, fullscreen the stage (screen + controls below) so zero buttons cover the game
+  const targetEl = isMobileOrTouch()
+    ? document.getElementById('doom-stage')
+    : document.getElementById('doom-viewport');
+  if (!targetEl) return;
 
   const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
   if (!fsEl) {
-    if (viewport.requestFullscreen) {
-      viewport.requestFullscreen().catch(() => {});
-    } else if (viewport.webkitRequestFullscreen) {
-      viewport.webkitRequestFullscreen();
+    if (targetEl.requestFullscreen) {
+      targetEl.requestFullscreen().catch(() => {});
+    } else if (targetEl.webkitRequestFullscreen) {
+      targetEl.webkitRequestFullscreen();
     }
   } else {
     exitFullscreen();
@@ -249,6 +265,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const resetBtn = document.getElementById('doom-reset-btn');
   const fsBtn = document.getElementById('doom-fullscreen-btn');
   const fsExitBtn = document.getElementById('doom-fs-exit-btn');
+  const stageFsExitBtn = document.getElementById('doom-stage-fs-exit');
   const novertCheckbox = document.getElementById('doom-novert');
 
   bindTouchGamepad();
@@ -276,7 +293,6 @@ document.addEventListener('DOMContentLoaded', () => {
       handleStart();
       return;
     }
-    // F10 toggles fullscreen cleanly without clashing with DOOM's ESC menu
     if (e.key === 'F10') {
       e.preventDefault();
       toggleFullscreen();
@@ -287,6 +303,12 @@ document.addEventListener('DOMContentLoaded', () => {
   if (fsBtn) fsBtn.addEventListener('click', toggleFullscreen);
   if (fsExitBtn) {
     fsExitBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      exitFullscreen();
+    });
+  }
+  if (stageFsExitBtn) {
+    stageFsExitBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       exitFullscreen();
     });

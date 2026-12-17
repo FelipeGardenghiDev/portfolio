@@ -30,11 +30,17 @@
     </div>
   </header>
 
-  <main class="stage">
+  <main class="stage" id="doom-stage">
+    <!-- Top bar shown only when stage is fullscreen on mobile portrait (never over the game canvas) -->
+    <div class="stage-fs-bar">
+      <span class="stage-fs-title">C:\DOOM</span>
+      <button type="button" id="doom-stage-fs-exit" class="cmd-btn">[sair tela cheia]</button>
+    </div>
+
     <div class="screen" id="doom-viewport">
       <div id="dos" class="dos-host"></div>
 
-      <!-- Visible only in fullscreen so user never fights DOOM's ESC menu -->
+      <!-- Desktop-only fullscreen exit button -->
       <button type="button" id="doom-fs-exit-btn" class="fs-exit-btn" title="Sair da tela cheia (F10)">
         [ sair tela cheia · F10 ]
       </button>
@@ -49,24 +55,36 @@ C:\DOOM&gt; doom.exe -novert<span class="cursor">_</span></pre>
       </div>
     </div>
 
-    <!-- Minimalist Retro Touch Gamepad (mobile / coarse pointer only) -->
+    <!-- Minimalist Retro Touch Gamepad (below game screen, never over canvas) -->
     <section class="touch-pad" id="doom-touch-pad" aria-label="Controles touch">
-      <div class="touch-dpad" aria-label="Direcional">
-        <button type="button" class="tbtn tbtn-up" data-key="ArrowUp" data-code="ArrowUp" data-kc="38" aria-label="Frente">&#9650;</button>
-        <button type="button" class="tbtn tbtn-left" data-key="ArrowLeft" data-code="ArrowLeft" data-kc="37" aria-label="Esquerda">&#9664;</button>
-        <button type="button" class="tbtn tbtn-right" data-key="ArrowRight" data-code="ArrowRight" data-kc="39" aria-label="Direita">&#9654;</button>
-        <button type="button" class="tbtn tbtn-down" data-key="ArrowDown" data-code="ArrowDown" data-kc="40" aria-label="Trás">&#9660;</button>
+      <!-- Fixed horizontal weapon bar 1-7 always side-by-side -->
+      <div class="touch-weapons" aria-label="Armas 1 a 7">
+        <button type="button" class="tbtn tbtn-num" data-kbd="49" data-key="1" data-code="Digit1" data-kc="49">1</button>
+        <button type="button" class="tbtn tbtn-num is-selected" data-kbd="50" data-key="2" data-code="Digit2" data-kc="50">2</button>
+        <button type="button" class="tbtn tbtn-num" data-kbd="51" data-key="3" data-code="Digit3" data-kc="51">3</button>
+        <button type="button" class="tbtn tbtn-num" data-kbd="52" data-key="4" data-code="Digit4" data-kc="52">4</button>
+        <button type="button" class="tbtn tbtn-num" data-kbd="53" data-key="5" data-code="Digit5" data-kc="53">5</button>
+        <button type="button" class="tbtn tbtn-num" data-kbd="54" data-key="6" data-code="Digit6" data-kc="54">6</button>
+        <button type="button" class="tbtn tbtn-num" data-kbd="55" data-key="7" data-code="Digit7" data-kc="55">7</button>
       </div>
 
-      <div class="touch-actions" aria-label="Ações">
-        <div class="touch-row touch-row--meta">
-          <button type="button" class="tbtn tbtn-sm" data-key="Escape" data-code="Escape" data-kc="27">ESC</button>
-          <button type="button" class="tbtn tbtn-sm" data-key="Enter" data-code="Enter" data-kc="13">ENTER</button>
-          <button type="button" class="tbtn tbtn-sm" id="doom-touch-weapon">ARMA</button>
+      <div class="touch-main">
+        <div class="touch-dpad" aria-label="Direcional">
+          <button type="button" class="tbtn tbtn-up" data-kbd="265" data-key="ArrowUp" data-code="ArrowUp" data-kc="38" aria-label="Frente">&#9650;</button>
+          <button type="button" class="tbtn tbtn-left" data-kbd="263" data-key="ArrowLeft" data-code="ArrowLeft" data-kc="37" aria-label="Esquerda">&#9664;</button>
+          <button type="button" class="tbtn tbtn-right" data-kbd="262" data-key="ArrowRight" data-code="ArrowRight" data-kc="39" aria-label="Direita">&#9654;</button>
+          <button type="button" class="tbtn tbtn-down" data-kbd="264" data-key="ArrowDown" data-code="ArrowDown" data-kc="40" aria-label="Trás">&#9660;</button>
         </div>
-        <div class="touch-row touch-row--primary">
-          <button type="button" class="tbtn tbtn-use" data-key=" " data-code="Space" data-kc="32">USAR</button>
-          <button type="button" class="tbtn tbtn-fire" data-key="Control" data-code="ControlLeft" data-kc="17">ATIRAR</button>
+
+        <div class="touch-actions" aria-label="Ações">
+          <div class="touch-row touch-row--meta">
+            <button type="button" class="tbtn tbtn-sm" data-kbd="256" data-key="Escape" data-code="Escape" data-kc="27">ESC</button>
+            <button type="button" class="tbtn tbtn-sm" data-kbd="257" data-key="Enter" data-code="Enter" data-kc="13">ENTER</button>
+          </div>
+          <div class="touch-row touch-row--primary">
+            <button type="button" class="tbtn tbtn-use" data-kbd="32" data-key=" " data-code="Space" data-kc="32">USAR</button>
+            <button type="button" class="tbtn tbtn-fire" data-kbd="341" data-key="Control" data-code="ControlLeft" data-kc="17">ATIRAR</button>
+          </div>
         </div>
       </div>
     </section>
