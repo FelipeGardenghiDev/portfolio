@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>C:\DOOM — Felipe Gardenghi</title>
   <meta name="description" content="DOOM (1993) via WebAssembly DOSBox." />
   <meta name="robots" content="noindex, nofollow" />
@@ -34,6 +34,11 @@
     <div class="screen" id="doom-viewport">
       <div id="dos" class="dos-host"></div>
 
+      <!-- Visible only in fullscreen so user never fights DOOM's ESC menu -->
+      <button type="button" id="doom-fs-exit-btn" class="fs-exit-btn" title="Sair da tela cheia (F10)">
+        [ sair tela cheia · F10 ]
+      </button>
+
       <div id="doom-splash" class="prompt-screen" role="button" tabindex="0" aria-label="Iniciar DOOM">
         <pre class="dos-boot">MS-DOS Version 6.22
 DOOM Shareware v1.9 (1993) · WebAssembly
@@ -43,6 +48,28 @@ C:\DOOM&gt; doom.exe -novert<span class="cursor">_</span></pre>
         <p id="doom-error-msg" class="err-msg" hidden></p>
       </div>
     </div>
+
+    <!-- Minimalist Retro Touch Gamepad (mobile / coarse pointer only) -->
+    <section class="touch-pad" id="doom-touch-pad" aria-label="Controles touch">
+      <div class="touch-dpad" aria-label="Direcional">
+        <button type="button" class="tbtn tbtn-up" data-key="ArrowUp" data-code="ArrowUp" data-kc="38" aria-label="Frente">&#9650;</button>
+        <button type="button" class="tbtn tbtn-left" data-key="ArrowLeft" data-code="ArrowLeft" data-kc="37" aria-label="Esquerda">&#9664;</button>
+        <button type="button" class="tbtn tbtn-right" data-key="ArrowRight" data-code="ArrowRight" data-kc="39" aria-label="Direita">&#9654;</button>
+        <button type="button" class="tbtn tbtn-down" data-key="ArrowDown" data-code="ArrowDown" data-kc="40" aria-label="Trás">&#9660;</button>
+      </div>
+
+      <div class="touch-actions" aria-label="Ações">
+        <div class="touch-row touch-row--meta">
+          <button type="button" class="tbtn tbtn-sm" data-key="Escape" data-code="Escape" data-kc="27">ESC</button>
+          <button type="button" class="tbtn tbtn-sm" data-key="Enter" data-code="Enter" data-kc="13">ENTER</button>
+          <button type="button" class="tbtn tbtn-sm" id="doom-touch-weapon">ARMA</button>
+        </div>
+        <div class="touch-row touch-row--primary">
+          <button type="button" class="tbtn tbtn-use" data-key=" " data-code="Space" data-kc="32">USAR</button>
+          <button type="button" class="tbtn tbtn-fire" data-key="Control" data-code="ControlLeft" data-kc="17">ATIRAR</button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="foot">
@@ -53,6 +80,7 @@ C:\DOOM&gt; doom.exe -novert<span class="cursor">_</span></pre>
       <span>Shift: correr</span>
       <span>1-7: armas</span>
       <span>Esc: menu</span>
+      <span>F10: tela cheia</span>
       <span>IDDQD / IDKFA</span>
     </div>
     <label class="novert-toggle" title="Bloqueia o eixo Y do mouse para o personagem não andar ao mover o mouse pra frente/trás (comportamento clássico novert)">

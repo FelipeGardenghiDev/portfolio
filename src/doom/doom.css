@@ -84,8 +84,10 @@ body {
 .stage {
   flex: 1 1 auto;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 12px;
   padding: 16px;
   min-height: 0;
 }
@@ -105,6 +107,31 @@ body {
   height: 100%;
 }
 
+/* Fullscreen exit button (only visible while in fullscreen) */
+.fs-exit-btn {
+  display: none;
+  position: fixed;
+  top: 12px;
+  right: 14px;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.78);
+  color: #d4d4d4;
+  border: 1px solid #4a4a4a;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.fs-exit-btn:hover {
+  opacity: 1;
+  color: #ffffff;
+  border-color: #a81c1c;
+  background: #000000;
+}
+
 .screen:fullscreen,
 .screen:-webkit-full-screen {
   width: 100vw;
@@ -112,6 +139,11 @@ body {
   max-height: none;
   aspect-ratio: auto;
   border: none;
+}
+
+.screen:fullscreen .fs-exit-btn,
+.screen:-webkit-full-screen .fs-exit-btn {
+  display: inline-block;
 }
 
 /* ── MS-DOS boot splash ── */
@@ -182,6 +214,104 @@ body {
   font-size: 12px;
 }
 
+/* ── Minimalist Touch Gamepad (hidden on desktop mouse) ── */
+.touch-pad {
+  display: none;
+  width: 100%;
+  max-width: 540px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 4px 2px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.touch-dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 48px);
+  grid-template-rows: repeat(3, 44px);
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.tbtn-up { grid-column: 2; grid-row: 1; }
+.tbtn-left { grid-column: 1; grid-row: 2; }
+.tbtn-right { grid-column: 3; grid-row: 2; }
+.tbtn-down { grid-column: 2; grid-row: 3; }
+
+.touch-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 auto;
+  max-width: 220px;
+}
+
+.touch-row {
+  display: grid;
+  gap: 6px;
+}
+
+.touch-row--meta {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.touch-row--primary {
+  grid-template-columns: 1fr 1.25fr;
+}
+
+.tbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #0d0d0d;
+  color: #d0d0d0;
+  border: 1px solid #333333;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0;
+  min-height: 44px;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tbtn-sm {
+  min-height: 36px;
+  font-size: 11px;
+  color: #9a9a9a;
+}
+
+.tbtn-use,
+.tbtn-fire {
+  min-height: 54px;
+  font-size: 12px;
+}
+
+.tbtn-fire {
+  border-color: #a81c1c;
+  color: #f0f0f0;
+  background: #170808;
+}
+
+.tbtn.is-pressed {
+  background: #2b2b2b;
+  border-color: #999999;
+  color: #ffffff;
+}
+
+.tbtn-fire.is-pressed {
+  background: #a81c1c;
+  border-color: #e03c3c;
+  color: #ffffff;
+}
+
 /* ── Minimal single-line footer ── */
 .foot {
   display: flex;
@@ -216,21 +346,45 @@ body {
   cursor: pointer;
 }
 
-@media (max-width: 640px) {
-  .path {
+/* Show minimalist touch pad on touch devices / narrow screens */
+@media (max-width: 820px), (hover: none) and (pointer: coarse) {
+  .touch-pad {
+    display: flex;
+  }
+  .foot-controls,
+  .novert-toggle {
+    display: none;
+  }
+  .foot {
     display: none;
   }
   .stage {
+    justify-content: flex-start;
     padding: 8px;
+    gap: 10px;
   }
   .screen {
     aspect-ratio: 4 / 3;
-    max-height: calc(100dvh - 130px);
+    max-height: calc(100dvh - 220px);
+  }
+}
+
+@media (max-width: 640px) {
+  .path,
+  .sep {
+    display: none;
+  }
+  .bar {
+    padding: 8px 10px;
   }
   .prompt-screen {
-    padding: 16px;
+    padding: 14px;
   }
   .dos-boot {
     font-size: 12px;
+  }
+  .touch-dpad {
+    grid-template-columns: repeat(3, 44px);
+    grid-template-rows: repeat(3, 42px);
   }
 }
