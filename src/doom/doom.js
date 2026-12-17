@@ -1,21 +1,41 @@
 /**
- * DOOM (1993) Easter Egg Controller — felipegardenghi.com.br/doom
- * Loads official DOOM Shareware bundle inside js-dos v8 (WebAssembly DOSBox).
+ * DOOM (1993) Minimalist Controller — felipegardenghi.com.br/doom
+ * Includes classic "novert" patch (locks mouse Y-axis so moving mouse forward/back
+ * does not walk the player while preserving smooth horizontal turning).
  */
 
 const DOOM_BUNDLE_URL = 'https://v8.js-dos.com/bundles/doom.jsdos';
 
 let dosInstance = null;
+let novertEnabled = true;
 
-function setStatus(text, state = 'idle') {
-  const statusEl = document.getElementById('doom-status-text');
-  const ledEl = document.getElementById('doom-led');
-  if (statusEl) statusEl.textContent = text;
-  if (ledEl) {
-    ledEl.classList.remove('doom-led--live', 'doom-led--error');
-    if (state === 'live') ledEl.classList.add('doom-led--live');
-    if (state === 'error') ledEl.classList.add('doom-led--error');
-  }
+/**
+ * Classic DOOM "novert" behavior at the browser level:
+ * Zeroes MouseEvent.movementY while pointer is locked inside #dos (or interacting with the DOS canvas),
+ * preventing forward/backward movement on vertical mouse motion.
+ */
+function installNovertPatch() {
+  const desc = Object.getOwnPropertyDescriptor(MouseEvent.prototype, 'movementY');
+  if (!desc || !desc.get || !desc.configurable) return;
+
+  const originalGetter = desc.get;
+  Object.defineProperty(MouseEvent.prototype, 'movementY', {
+    configurable: true,
+    enumerable: desc.enumerable,
+    get() {
+      if (novertEnabled) {
+        const dosHost = document.getElementById('dos');
+        const locked = document.pointerLockElement;
+        const isLockedInDos = locked && dosHost && dosHost.contains(locked);
+        const isCanvasTarget =
+          this.target instanceof HTMLCanvasElement && dosHost && dosHost.contains(this.target);
+        if (isLockedInDos || isCanvasTarget) {
+          return 0;
+        }
+      }
+      return originalGetter.call(this);
+    },
+  });
 }
 
 function waitForJsDos(timeoutMs = 10000) {
@@ -31,7 +51,7 @@ function waitForJsDos(timeoutMs = 10000) {
         resolve(window.Dos);
       } else if (Date.now() - start > timeoutMs) {
         clearInterval(timer);
-        reject(new Error('Tempo esgotado ao carregar o motor WebAssembly js-dos v8.'));
+        reject(new Error('Falha ao carregar js-dos v8 (WebAssembly).'));
       }
     }, 100);
   });
@@ -52,13 +72,10 @@ async function launchDoom() {
   }
   if (startBtn) {
     startBtn.disabled = true;
-    const span = startBtn.querySelector('span');
-    if (span) span.textContent = 'CARREGANDO WASM...';
+    startBtn.textContent = '[ CARREGANDO DOOM.EXE... ]';
   }
-  setStatus('BOOTING DOSBOX WEBASSEMBLY & DOOM.JSDOS...', 'idle');
 
   try {
-    // Clean up any previous instance
     if (dosInstance && typeof dosInstance.stop === 'function') {
       try {
         await dosInstance.stop();
@@ -78,22 +95,19 @@ async function launchDoom() {
       theme: 'dark',
       noCloud: true,
       noNetworking: true,
-      kiosk: false,
+      kiosk: true,
     });
 
-    setStatus('RUNNING · DOOM (1993) · WEBASSEMBLY LIVE', 'live');
     if (resetBtn) resetBtn.disabled = false;
   } catch (err) {
-    setStatus('BOOT ERROR · CHECK CONNECTION & RETRY', 'error');
     if (splash) splash.hidden = false;
     if (errorEl) {
-      errorEl.textContent = err?.message || 'Não foi possível inicializar o emulador DOOM.';
+      errorEl.textContent = err?.message || 'Erro ao iniciar DOOM.';
       errorEl.hidden = false;
     }
     if (startBtn) {
       startBtn.disabled = false;
-      const span = startBtn.querySelector('span');
-      if (span) span.textContent = 'TENTAR NOVAMENTE';
+      startBtn.textContent = '[ TENTAR NOVAMENTE ]';
     }
   }
 }
@@ -109,33 +123,46 @@ function toggleFullscreen() {
     } else if (viewport.webkitRequestFullscreen) {
       viewport.webkitRequestFullscreen();
     }
-  } else {
-    if (document.exitFullscreen) {
-      document.exitFullscreen().catch(() => {});
-    } else if (document.webkitExitFullscreen) {
-      document.webkitExitFullscreen();
-    }
+  } else if (document.exitFullscreen) {
+    document.exitFullscreen().catch(() => {});
+  } else if (document.webkitExitFullscreen) {
+    document.webkitExitFullscreen();
   }
 }
 
+installNovertPatch();
+
 document.addEventListener('DOMContentLoaded', () => {
+  const splash = document.getElementById('doom-splash');
   const startBtn = document.getElementById('doom-start-btn');
   const resetBtn = document.getElementById('doom-reset-btn');
   const fsBtn = document.getElementById('doom-fullscreen-btn');
+  const novertCheckbox = document.getElementById('doom-novert');
 
-  if (startBtn) {
-    startBtn.addEventListener('click', () => {
-      launchDoom();
+  if (novertCheckbox) {
+    novertEnabled = novertCheckbox.checked;
+    novertCheckbox.addEventListener('change', () => {
+      novertEnabled = novertCheckbox.checked;
     });
   }
 
-  if (resetBtn) {
-    resetBtn.addEventListener('click', () => {
+  const handleStart = (e) => {
+    if (e) e.stopPropagation();
+    if (!startBtn || !startBtn.disabled) {
       launchDoom();
-    });
-  }
+    }
+  };
 
-  if (fsBtn) {
-    fsBtn.addEventListener('click', toggleFullscreen);
-  }
+  if (startBtn) startBtn.addEventListener('click', handleStart);
+  if (splash) splash.addEventListener('click', handleStart);
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && splash && !splash.hidden) {
+      e.preventDefault();
+      handleStart();
+    }
+  });
+
+  if (resetBtn) resetBtn.addEventListener('click', () => launchDoom());
+  if (fsBtn) fsBtn.addEventListener('click', toggleFullscreen);
 });
