@@ -1,6 +1,8 @@
 /* ==========================================================================
    DOOM (1993) — Minimalist MS-DOS Interface
-   Pure black, monospace, zero gradients, zero glow, zero overlay clutter.
+   - Desktop: pure black terminal, zero visual bloat
+   - Mobile Portrait: zero controls over canvas (game on top, controls below)
+   - Mobile Landscape: full-screen game with low-opacity overlay controls
    ========================================================================== */
 
 *,
@@ -114,7 +116,6 @@ body {
   background: #000000;
 }
 
-/* Mobile fullscreen top bar (only visible when #doom-stage itself is fullscreen) */
 .stage-fs-bar {
   display: none;
   width: 100%;
@@ -137,7 +138,7 @@ body {
   height: 100dvh;
   padding: 8px;
   padding-top: max(8px, env(safe-area-inset-top));
-  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
   justify-content: flex-start;
   background: #000000;
 }
@@ -163,7 +164,7 @@ body {
   height: 100%;
 }
 
-/* Desktop fullscreen exit button (only visible when #doom-viewport is fullscreen on desktop) */
+/* Desktop fullscreen exit button */
 .fs-exit-btn {
   display: none;
   position: fixed;
@@ -270,13 +271,13 @@ body {
   font-size: 12px;
 }
 
-/* ── Minimalist Touch Gamepad (below game screen on mobile, hidden on desktop mouse) ── */
+/* ── Touch Controls Container (hidden on desktop mouse) ── */
 .touch-pad {
   display: none;
   width: 100%;
   max-width: 540px;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   padding: 2px 2px 4px;
   user-select: none;
   -webkit-user-select: none;
@@ -284,7 +285,14 @@ body {
   flex-shrink: 0;
 }
 
-/* Row of 7 weapon number buttons always side-by-side */
+.touch-top-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+/* Always 7 buttons side-by-side */
 .touch-weapons {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -292,44 +300,68 @@ body {
   width: 100%;
 }
 
-.tbtn-num {
-  min-height: 36px;
-  font-size: 12px;
-  color: #8f8f8f;
-}
-
-.tbtn-num.is-selected {
-  border-color: #a81c1c;
-  color: #ffffff;
-  background: #140808;
-}
-
-/* Row 2: Strafe L/R + Run Toggle + ESC + ENTER */
-.touch-shoulders {
+.touch-util-row {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: 1.6fr 1fr 0.75fr;
   gap: 4px;
   width: 100%;
 }
 
-.tbtn-run.is-active {
-  border-color: #a81c1c;
-  background: #2a0d0d;
+.touch-util-row .ls-back-btn {
+  display: none;
+  text-decoration: none;
+}
+
+.mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  border: 1px solid #2c2c2c;
+  padding: 2px;
+  background: #070707;
+}
+
+.mode-btn {
+  border: none;
+  min-height: 30px !important;
+  background: transparent;
+  color: #777777;
+}
+
+.mode-btn.is-active {
+  background: #1f1f1f;
   color: #ffffff;
 }
 
-.touch-main {
-  display: flex;
+/* Mode visibility */
+.touch-zone {
+  width: 100%;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  width: 100%;
 }
 
+.touch-pad[data-mode="menu"] .touch-zone--menu {
+  display: flex;
+}
+
+.touch-pad[data-mode="menu"] .touch-zone--game {
+  display: none;
+}
+
+.touch-pad[data-mode="game"] .touch-zone--menu {
+  display: none;
+}
+
+.touch-pad[data-mode="game"] .touch-zone--game {
+  display: flex;
+}
+
+/* Menu D-Pad (pure arrows, zero W/S) */
 .touch-dpad {
   display: grid;
   grid-template-columns: repeat(3, 46px);
-  grid-template-rows: repeat(3, 44px);
+  grid-template-rows: repeat(3, 42px);
   gap: 4px;
   flex-shrink: 0;
 }
@@ -339,14 +371,125 @@ body {
 .tbtn-right { grid-column: 3; grid-row: 2; }
 .tbtn-down { grid-column: 2; grid-row: 3; }
 
-.touch-actions {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
+.menu-actions {
+  display: flex;
+  flex-direction: column;
   gap: 8px;
   flex: 1 1 auto;
-  max-width: 220px;
+  max-width: 210px;
 }
 
+.tbtn-enter {
+  min-height: 60px;
+  border-color: #a81c1c !important;
+  background: #170808 !important;
+  color: #ffffff !important;
+}
+
+.tbtn-go-game {
+  min-height: 40px;
+  font-size: 11px !important;
+  color: #b8b8b8 !important;
+}
+
+/* Game Mode: Dual Analog + Actions */
+.stick-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.stick {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 1px solid #383838;
+  background: #0a0a0a;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.stick-cross::before,
+.stick-cross::after,
+.stick-axis-x::before {
+  content: '';
+  position: absolute;
+  background: #1f1f1f;
+  pointer-events: none;
+}
+
+.stick-cross::before {
+  left: 50%;
+  top: 16%;
+  bottom: 16%;
+  width: 1px;
+  transform: translateX(-50%);
+}
+
+.stick-cross::after,
+.stick-axis-x::before {
+  top: 50%;
+  left: 16%;
+  right: 16%;
+  height: 1px;
+  transform: translateY(-50%);
+}
+
+.stick-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  margin-left: -22px;
+  border-radius: 50%;
+  border: 1px solid #666666;
+  background: #1c1c1c;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  transition: border-color 0.1s ease, background-color 0.1s ease;
+}
+
+.stick.is-active {
+  border-color: #666666;
+}
+
+.stick.is-active .stick-knob {
+  border-color: #d0d0d0;
+  background: #2f2f2f;
+}
+
+.stick--look.is-active .stick-knob {
+  border-color: #a81c1c;
+}
+
+.stick-label {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: #5f5f5f;
+}
+
+.game-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  max-width: 195px;
+}
+
+.game-action-row {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 6px;
+  width: 100%;
+}
+
+/* Shared minimalist button styling */
 .tbtn {
   display: inline-flex;
   align-items: center;
@@ -358,8 +501,8 @@ body {
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.04em;
-  padding: 0;
-  min-height: 44px;
+  padding: 0 4px;
+  min-height: 42px;
   cursor: pointer;
   touch-action: none;
   user-select: none;
@@ -367,17 +510,35 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
+.tbtn-num {
+  min-height: 34px;
+  font-size: 12px;
+  color: #8f8f8f;
+}
+
+.tbtn-num.is-selected {
+  border-color: #a81c1c;
+  color: #ffffff;
+  background: #140808;
+}
+
 .tbtn-sm {
-  min-height: 36px;
+  min-height: 34px;
   font-size: 10.5px;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.03em;
   color: #a6a6a6;
+}
+
+.tbtn-run.is-active {
+  border-color: #a81c1c;
+  background: #2a0d0d;
+  color: #ffffff;
 }
 
 .tbtn-use,
 .tbtn-fire {
-  min-height: 76px;
-  font-size: 12px;
+  min-height: 44px;
+  font-size: 11.5px;
 }
 
 .tbtn-fire {
@@ -387,18 +548,19 @@ body {
 }
 
 .tbtn.is-pressed {
-  background: #2b2b2b;
-  border-color: #999999;
-  color: #ffffff;
+  background: #2b2b2b !important;
+  border-color: #999999 !important;
+  color: #ffffff !important;
 }
 
-.tbtn-fire.is-pressed {
-  background: #a81c1c;
-  border-color: #e03c3c;
-  color: #ffffff;
+.tbtn-fire.is-pressed,
+.tbtn-enter.is-pressed {
+  background: #a81c1c !important;
+  border-color: #e03c3c !important;
+  color: #ffffff !important;
 }
 
-/* ── Minimal single-line footer (desktop only) ── */
+/* ── Desktop single-line footer ── */
 .foot {
   display: flex;
   align-items: center;
@@ -432,7 +594,9 @@ body {
   cursor: pointer;
 }
 
-/* Mobile & touch layout: game screen clean on top, controls cleanly below */
+/* ==========================================================================
+   MOBILE PORTRAIT: Game clean on top, controls strictly BELOW canvas
+   ========================================================================== */
 @media (max-width: 820px), (hover: none) and (pointer: coarse) {
   .touch-pad {
     display: flex;
@@ -443,27 +607,26 @@ body {
   .stage {
     justify-content: flex-start;
     padding: 8px;
-    gap: 10px;
+    gap: 8px;
   }
   .screen {
     width: 100%;
     aspect-ratio: 4 / 3;
-    max-height: calc(100dvh - 305px);
+    max-height: calc(100dvh - 335px);
   }
-  /* Even in portrait fullscreen, keep game clean on top and controls below */
   .stage:fullscreen .screen,
   .stage:-webkit-full-screen .screen {
-    max-height: calc(100dvh - 295px);
+    max-height: calc(100dvh - 325px);
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 640px) and (orientation: portrait) {
   .path,
   .sep {
     display: none;
   }
   .bar {
-    padding: 8px 10px;
+    padding: 7px 10px;
   }
   .prompt-screen {
     padding: 14px;
@@ -471,8 +634,193 @@ body {
   .dos-boot {
     font-size: 12px;
   }
+  .stick {
+    width: 110px;
+    height: 110px;
+  }
+  .stick-knob {
+    width: 40px;
+    height: 40px;
+    margin-top: -20px;
+    margin-left: -20px;
+  }
   .touch-dpad {
     grid-template-columns: repeat(3, 44px);
-    grid-template-rows: repeat(3, 42px);
+    grid-template-rows: repeat(3, 40px);
+  }
+}
+
+/* ==========================================================================
+   MOBILE LANDSCAPE: Full-screen game + low-opacity overlay controls
+   ========================================================================== */
+@media (orientation: landscape) and (max-height: 540px) {
+  .bar,
+  .foot,
+  .stage-fs-bar {
+    display: none !important;
+  }
+
+  .stage {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    padding: 0;
+    gap: 0;
+    overflow: hidden;
+  }
+
+  .screen {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    aspect-ratio: auto;
+    border: none;
+    z-index: 1;
+  }
+
+  .touch-pad {
+    display: flex !important;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    max-width: none;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    padding: max(6px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    justify-content: space-between;
+    pointer-events: none;
+  }
+
+  /* Only interactive clusters capture touches; center screen stays clear */
+  .touch-top-strip {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    pointer-events: none;
+  }
+
+  .touch-weapons {
+    width: auto;
+    min-width: 220px;
+    max-width: 280px;
+    pointer-events: auto;
+    opacity: 0.36;
+    transition: opacity 0.15s ease;
+  }
+
+  .touch-util-row {
+    width: auto;
+    grid-template-columns: auto auto auto auto;
+    pointer-events: auto;
+    opacity: 0.4;
+    transition: opacity 0.15s ease;
+  }
+
+  .touch-util-row .ls-back-btn {
+    display: inline-flex;
+    padding: 0 8px;
+  }
+
+  .prompt-screen {
+    padding-top: 48px;
+  }
+
+  .touch-weapons:active,
+  .touch-util-row:active,
+  .touch-weapons:focus-within,
+  .touch-util-row:focus-within {
+    opacity: 0.88;
+  }
+
+  .touch-zone {
+    pointer-events: none;
+    align-items: flex-end;
+    padding-bottom: 2px;
+  }
+
+  .touch-dpad,
+  .menu-actions,
+  .stick-wrap,
+  .game-right {
+    pointer-events: auto;
+    opacity: 0.38;
+    transition: opacity 0.15s ease;
+  }
+
+  .touch-dpad:active,
+  .menu-actions:active,
+  .stick-wrap:has(.is-active),
+  .game-right:active,
+  .game-right:has(.is-active),
+  .game-right:has(.is-pressed) {
+    opacity: 0.88;
+  }
+
+  .stick {
+    width: 106px;
+    height: 106px;
+    background: rgba(0, 0, 0, 0.55);
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+
+  .stick-knob {
+    width: 38px;
+    height: 38px;
+    margin-top: -19px;
+    margin-left: -19px;
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.65);
+  }
+
+  .stick-label {
+    color: rgba(255, 255, 255, 0.6);
+    text-shadow: 0 1px 2px #000;
+  }
+
+  .tbtn {
+    background: rgba(0, 0, 0, 0.6);
+    border-color: rgba(255, 255, 255, 0.32);
+    color: #f0f0f0;
+  }
+
+  .tbtn-num {
+    min-height: 28px;
+    font-size: 11px;
+  }
+
+  .tbtn-sm {
+    min-height: 28px;
+    padding: 0 7px;
+  }
+
+  .game-right {
+    flex: 0 0 auto;
+    max-width: 170px;
+    gap: 6px;
+  }
+
+  .tbtn-use,
+  .tbtn-fire {
+    min-height: 38px;
+  }
+
+  .touch-dpad {
+    grid-template-columns: repeat(3, 42px);
+    grid-template-rows: repeat(3, 38px);
+  }
+
+  .menu-actions {
+    max-width: 175px;
+  }
+
+  .tbtn-enter {
+    min-height: 48px;
   }
 }

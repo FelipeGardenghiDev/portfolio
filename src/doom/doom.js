@@ -1,22 +1,44 @@
 /**
  * DOOM (1993) Minimalist Controller — felipegardenghi.com.br/doom
- * - Classic "novert" patch (locks mouse Y-axis so moving mouse forward/back does not walk)
- * - Disables js-dos v8 native touch overlay / joystick ("F" button) completely
- * - Native CommandInterface (ci.sendKeyEvent) multi-touch gamepad below screen (1-7 + D-Pad + Actions)
- * - Portrait mobile fullscreen keeps controls cleanly below the game screen (zero overlay on canvas)
- * - Desktop fullscreen with F10 shortcut + dedicated exit button
+ * - Desktop: novert Y-axis mouse lock, Left+Right Shift run, F10 fullscreen exit
+ * - Mobile MENU mode: pure Arrow keys (no W/S menu shortcut conflict!) + ENTER/ESC
+ * - Mobile GAME mode: Dual Analog (Left = 360° WASD move/strafe, Right = smooth camera turn)
+ * - Portrait: controls strictly below canvas; Landscape: fullscreen game + translucent overlay
  */
 
 const DOOM_BUNDLE_URL = 'https://v8.js-dos.com/bundles/doom.jsdos';
-const KBD_RIGHT_SHIFT = 344; // key_speed=54 (Right Shift) in doom.jsdos DEFAULT.CFG
+
+// Exact GLFW / js-dos v8 keycodes verified against doom.jsdos DEFAULT.CFG
+const KBD = {
+  W: 87,
+  A: 65,
+  S: 83,
+  D: 68,
+  LEFT: 263,
+  RIGHT: 262,
+  UP: 265,
+  DOWN: 264,
+  RIGHT_SHIFT: 344,
+};
 
 let dosInstance = null;
 let dosCi = null;
 let novertEnabled = true;
 let runLocked = false;
+let touchMode = 'menu'; // 'menu' | 'game'
+
+// Analog states
+const heldMoveKeys = new Set();
+let lookNormX = 0;
+let lookRafId = null;
+let lookDigitalKey = 0;
 
 function isMobileOrTouch() {
   return window.matchMedia('(max-width: 820px), (hover: none) and (pointer: coarse)').matches;
+}
+
+function isLandscapeMobile() {
+  return window.matchMedia('(orientation: landscape) and (max-height: 540px)').matches;
 }
 
 /**
@@ -53,8 +75,19 @@ function getDosCanvas() {
   return host ? host.querySelector('canvas') : null;
 }
 
+function sendKbd(kbdCode, pressed) {
+  if (dosCi && typeof dosCi.sendKeyEvent === 'function' && kbdCode) {
+    try {
+      dosCi.sendKeyEvent(kbdCode, pressed);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  return false;
+}
+
 function sendDosKeys(pressed, kbdCodes, key, code, keyCode) {
-  // Primary path: direct CommandInterface into DOSBox WebAssembly (supports multi-key combos like W + ArrowUp)
   if (dosCi && typeof dosCi.sendKeyEvent === 'function' && kbdCodes.length > 0) {
     try {
       for (const kbd of kbdCodes) {
@@ -66,7 +99,6 @@ function sendDosKeys(pressed, kbdCodes, key, code, keyCode) {
     }
   }
 
-  // Fallback path: synthetic KeyboardEvent
   const target = getDosCanvas() || window;
   const ev = new KeyboardEvent(pressed ? 'keydown' : 'keyup', {
     key,
@@ -85,9 +117,236 @@ function sendDosKeys(pressed, kbdCodes, key, code, keyCode) {
   target.dispatchEvent(ev);
 }
 
-function bindTouchGamepad() {
+function releaseAllMoveKeys() {
+  for (const kbd of heldMoveKeys) {
+    sendKbd(kbd, false);
+  }
+  heldMoveKeys.clear();
+}
+
+function stopLookLoop() {
+  lookNormX = 0;
+  if (lookRafId !== null) {
+    cancelAnimationFrame(lookRafId);
+    lookRafId = null;
+  }
+  if (lookDigitalKey) {
+    sendKbd(lookDigitalKey, false);
+    lookDigitalKey = 0;
+  }
+}
+
+function setTouchMode(mode) {
+  touchMode = mode === 'game' ? 'game' : 'menu';
+  const pad = document.getElementById('doom-touch-pad');
+  if (pad) pad.setAttribute('data-mode', touchMode);
+
+  document.querySelectorAll('.mode-btn[data-set-mode]').forEach((b) => {
+    b.classList.toggle('is-active', b.getAttribute('data-set-mode') === touchMode);
+  });
+
+  // Safety: release any held analog keys when switching modes
+  releaseAllMoveKeys();
+  stopLookLoop();
+}
+
+/**
+ * Left Analog Stick -> 360° WASD (W/S forward/back, A/D strafe, full diagonals).
+ */
+function initMoveStick() {
+  const stick = document.getElementById('stick-move');
+  const knob = document.getElementById('stick-move-knob');
+  if (!stick || !knob) return;
+
+  let activePointer = null;
+
+  function syncMoveFromNorm(nx, ny) {
+    const dead = 0.24;
+    const desired = new Set();
+    if (ny < -dead) desired.add(KBD.W);
+    if (ny > dead) desired.add(KBD.S);
+    if (nx < -dead) desired.add(KBD.A);
+    if (nx > dead) desired.add(KBD.D);
+
+    for (const k of heldMoveKeys) {
+      if (!desired.has(k)) {
+        sendKbd(k, false);
+        heldMoveKeys.delete(k);
+      }
+    }
+    for (const k of desired) {
+      if (!heldMoveKeys.has(k)) {
+        sendKbd(k, true);
+        heldMoveKeys.add(k);
+      }
+    }
+  }
+
+  function updateFromPointer(e) {
+    const rect = stick.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const maxR = rect.width * 0.36;
+
+    let dx = e.clientX - cx;
+    let dy = e.clientY - cy;
+    const dist = Math.hypot(dx, dy);
+    if (dist > maxR) {
+      dx = (dx / dist) * maxR;
+      dy = (dy / dist) * maxR;
+    }
+
+    knob.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+    syncMoveFromNorm(dx / maxR, dy / maxR);
+  }
+
+  function reset() {
+    activePointer = null;
+    stick.classList.remove('is-active');
+    knob.style.transform = 'translate3d(0, 0, 0)';
+    releaseAllMoveKeys();
+  }
+
+  stick.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    if (activePointer !== null) return;
+    activePointer = e.pointerId;
+    stick.classList.add('is-active');
+    try {
+      stick.setPointerCapture(e.pointerId);
+    } catch {}
+    updateFromPointer(e);
+  });
+
+  stick.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== activePointer) return;
+    e.preventDefault();
+    updateFromPointer(e);
+  });
+
+  const onEnd = (e) => {
+    if (e.pointerId !== activePointer) return;
+    e.preventDefault();
+    reset();
+  };
+
+  stick.addEventListener('pointerup', onEnd);
+  stick.addEventListener('pointercancel', onEnd);
+  stick.addEventListener('lostpointercapture', onEnd);
+  stick.addEventListener('contextmenu', (e) => e.preventDefault());
+}
+
+/**
+ * Right Analog Stick -> Smooth proportional camera turn (horizontal only, dy=0).
+ * Uses ci.sendMouseRelativeMotion(dx, 0) when available, falling back to ArrowLeft/Right.
+ */
+function initLookStick() {
+  const stick = document.getElementById('stick-look');
+  const knob = document.getElementById('stick-look-knob');
+  if (!stick || !knob) return;
+
+  let activePointer = null;
+
+  function tickLook() {
+    if (activePointer === null) {
+      lookRafId = null;
+      return;
+    }
+
+    const absX = Math.abs(lookNormX);
+    if (absX > 0.14) {
+      if (dosCi && typeof dosCi.sendMouseRelativeMotion === 'function') {
+        // Non-linear response curve: fine precision near center, fast turn at edge
+        const shaped = Math.sign(lookNormX) * Math.pow(absX, 1.35);
+        const dx = Math.round(shaped * 18);
+        if (dx !== 0) {
+          try {
+            dosCi.sendMouseRelativeMotion(dx, 0);
+          } catch {}
+        }
+      } else {
+        const want = lookNormX < 0 ? KBD.LEFT : KBD.RIGHT;
+        if (lookDigitalKey !== want) {
+          if (lookDigitalKey) sendKbd(lookDigitalKey, false);
+          lookDigitalKey = want;
+          sendKbd(lookDigitalKey, true);
+        }
+      }
+    } else if (lookDigitalKey) {
+      sendKbd(lookDigitalKey, false);
+      lookDigitalKey = 0;
+    }
+
+    lookRafId = requestAnimationFrame(tickLook);
+  }
+
+  function updateFromPointer(e) {
+    const rect = stick.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const maxR = rect.width * 0.36;
+
+    let dx = e.clientX - cx;
+    if (Math.abs(dx) > maxR) {
+      dx = Math.sign(dx) * maxR;
+    }
+    // Constrain visual knob horizontally since DOOM (1993) only rotates horizontally
+    knob.style.transform = `translate3d(${dx.toFixed(1)}px, 0, 0)`;
+    lookNormX = dx / maxR;
+  }
+
+  function reset() {
+    activePointer = null;
+    stick.classList.remove('is-active');
+    knob.style.transform = 'translate3d(0, 0, 0)';
+    stopLookLoop();
+  }
+
+  stick.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    if (activePointer !== null) return;
+    activePointer = e.pointerId;
+    stick.classList.add('is-active');
+    try {
+      stick.setPointerCapture(e.pointerId);
+    } catch {}
+    updateFromPointer(e);
+    if (lookRafId === null) {
+      lookRafId = requestAnimationFrame(tickLook);
+    }
+  });
+
+  stick.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== activePointer) return;
+    e.preventDefault();
+    updateFromPointer(e);
+  });
+
+  const onEnd = (e) => {
+    if (e.pointerId !== activePointer) return;
+    e.preventDefault();
+    reset();
+  };
+
+  stick.addEventListener('pointerup', onEnd);
+  stick.addEventListener('pointercancel', onEnd);
+  stick.addEventListener('lostpointercapture', onEnd);
+  stick.addEventListener('contextmenu', (e) => e.preventDefault());
+}
+
+function bindTouchControls() {
   const pad = document.getElementById('doom-touch-pad');
   if (!pad) return;
+
+  initMoveStick();
+  initLookStick();
+
+  // Mode switch buttons ([MENU] / [JOGO] / [USAR ANALÓGICOS >])
+  pad.querySelectorAll('[data-set-mode]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      setTouchMode(btn.getAttribute('data-set-mode'));
+    });
+  });
 
   const weaponButtons = pad.querySelectorAll('.tbtn-num');
   const buttons = pad.querySelectorAll('button[data-kbd]');
@@ -101,6 +360,7 @@ function bindTouchGamepad() {
     const code = btn.getAttribute('data-code');
     const kc = Number(btn.getAttribute('data-kc')) || 0;
     const isWeapon = btn.classList.contains('tbtn-num');
+    const isEscBtn = btn.id === 'doom-touch-esc';
     const activePointers = new Set();
 
     const press = (e) => {
@@ -109,9 +369,7 @@ function bindTouchGamepad() {
         activePointers.add(e.pointerId);
         try {
           btn.setPointerCapture(e.pointerId);
-        } catch {
-          // Ignore capture errors
-        }
+        } catch {}
       }
       if (isWeapon) {
         weaponButtons.forEach((wb) => wb.classList.remove('is-selected'));
@@ -131,6 +389,10 @@ function bindTouchGamepad() {
       if (activePointers.size === 0 && btn.classList.contains('is-pressed')) {
         btn.classList.remove('is-pressed');
         sendDosKeys(false, kbdCodes, key, code, kc);
+        // Pressing ESC while in Game mode automatically switches controls to Menu Arrows
+        if (isEscBtn && touchMode === 'game') {
+          setTouchMode('menu');
+        }
       }
     };
 
@@ -141,7 +403,7 @@ function bindTouchGamepad() {
     btn.addEventListener('contextmenu', (e) => e.preventDefault());
   });
 
-  // Always-Run toggle button (holds/releases Right Shift = KBD 344)
+  // Always-Run toggle button (Right Shift = KBD 344)
   const runBtn = document.getElementById('doom-touch-run');
   if (runBtn) {
     runBtn.addEventListener('pointerdown', (e) => {
@@ -150,7 +412,7 @@ function bindTouchGamepad() {
       runBtn.classList.toggle('is-active', runLocked);
       runBtn.setAttribute('aria-pressed', String(runLocked));
       runBtn.textContent = runLocked ? 'CORRER:ON' : 'CORRER';
-      sendDosKeys(runLocked, [KBD_RIGHT_SHIFT], 'Shift', 'ShiftRight', 16);
+      sendDosKeys(runLocked, [KBD.RIGHT_SHIFT], 'Shift', 'ShiftRight', 16);
     });
     runBtn.addEventListener('contextmenu', (e) => e.preventDefault());
   }
@@ -197,9 +459,7 @@ async function launchDoom() {
     if (dosInstance && typeof dosInstance.stop === 'function') {
       try {
         await dosInstance.stop();
-      } catch {
-        // Ignore teardown issues
-      }
+      } catch {}
       dosInstance = null;
       dosCi = null;
     }
@@ -207,6 +467,9 @@ async function launchDoom() {
 
     const DosFn = await waitForJsDos();
     if (splash) splash.hidden = true;
+
+    // Start in Menu mode on mobile so user navigates New Game -> Episode -> Skill cleanly
+    setTouchMode('menu');
 
     dosInstance = DosFn(host, {
       url: DOOM_BUNDLE_URL,
@@ -220,7 +483,7 @@ async function launchDoom() {
         if (event === 'ci-ready' && ci) {
           dosCi = ci;
           if (runLocked) {
-            sendDosKeys(true, [KBD_RIGHT_SHIFT], 'Shift', 'ShiftRight', 16);
+            sendDosKeys(true, [KBD.RIGHT_SHIFT], 'Shift', 'ShiftRight', 16);
           }
         }
       },
@@ -244,9 +507,7 @@ function exitFullscreen() {
   if (document.pointerLockElement && document.exitPointerLock) {
     try {
       document.exitPointerLock();
-    } catch {
-      // Ignore pointer lock exit errors
-    }
+    } catch {}
   }
   if (document.exitFullscreen) {
     document.exitFullscreen().catch(() => {});
@@ -256,10 +517,10 @@ function exitFullscreen() {
 }
 
 function toggleFullscreen() {
-  // On mobile/touch, fullscreen the stage (screen + controls below) so zero buttons cover the game
-  const targetEl = isMobileOrTouch()
-    ? document.getElementById('doom-stage')
-    : document.getElementById('doom-viewport');
+  const targetEl =
+    isMobileOrTouch() || isLandscapeMobile()
+      ? document.getElementById('doom-stage')
+      : document.getElementById('doom-viewport');
   if (!targetEl) return;
 
   const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
@@ -292,7 +553,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const stageFsExitBtn = document.getElementById('doom-stage-fs-exit');
   const novertCheckbox = document.getElementById('doom-novert');
 
-  bindTouchGamepad();
+  bindTouchControls();
 
   if (novertCheckbox) {
     novertEnabled = novertCheckbox.checked;
@@ -322,15 +583,14 @@ document.addEventListener('DOMContentLoaded', () => {
       toggleFullscreen();
       return;
     }
-    // Mirror Left Shift -> Right Shift (key_speed=54) so either Shift runs on desktop
     if (e.code === 'ShiftLeft' && dosCi) {
-      sendDosKeys(true, [KBD_RIGHT_SHIFT], 'Shift', 'ShiftRight', 16);
+      sendDosKeys(true, [KBD.RIGHT_SHIFT], 'Shift', 'ShiftRight', 16);
     }
   });
 
   window.addEventListener('keyup', (e) => {
     if (e.code === 'ShiftLeft' && dosCi && !runLocked) {
-      sendDosKeys(false, [KBD_RIGHT_SHIFT], 'Shift', 'ShiftRight', 16);
+      sendDosKeys(false, [KBD.RIGHT_SHIFT], 'Shift', 'ShiftRight', 16);
     }
   });
 

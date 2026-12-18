@@ -31,7 +31,7 @@
   </header>
 
   <main class="stage" id="doom-stage">
-    <!-- Top bar shown only when stage is fullscreen on mobile portrait (never over the game canvas) -->
+    <!-- Top bar shown only when stage is fullscreen in mobile portrait (never over canvas) -->
     <div class="stage-fs-bar">
       <span class="stage-fs-title">C:\DOOM</span>
       <button type="button" id="doom-stage-fs-exit" class="cmd-btn">[sair tela cheia]</button>
@@ -55,40 +55,68 @@ C:\DOOM&gt; doom.exe -novert<span class="cursor">_</span></pre>
       </div>
     </div>
 
-    <!-- Minimalist Retro Touch Gamepad (below game screen, never over canvas) -->
-    <section class="touch-pad" id="doom-touch-pad" aria-label="Controles touch">
-      <!-- Row 1: Fixed horizontal weapon bar 1-7 always side-by-side -->
-      <div class="touch-weapons" aria-label="Armas 1 a 7">
-        <button type="button" class="tbtn tbtn-num" data-kbd="49" data-key="1" data-code="Digit1" data-kc="49">1</button>
-        <button type="button" class="tbtn tbtn-num is-selected" data-kbd="50" data-key="2" data-code="Digit2" data-kc="50">2</button>
-        <button type="button" class="tbtn tbtn-num" data-kbd="51" data-key="3" data-code="Digit3" data-kc="51">3</button>
-        <button type="button" class="tbtn tbtn-num" data-kbd="52" data-key="4" data-code="Digit4" data-kc="52">4</button>
-        <button type="button" class="tbtn tbtn-num" data-kbd="53" data-key="5" data-code="Digit5" data-kc="53">5</button>
-        <button type="button" class="tbtn tbtn-num" data-kbd="54" data-key="6" data-code="Digit6" data-kc="54">6</button>
-        <button type="button" class="tbtn tbtn-num" data-kbd="55" data-key="7" data-code="Digit7" data-kc="55">7</button>
-      </div>
-
-      <!-- Row 2: Shoulder Strafe (A/D) + Run Toggle (Right Shift) + ESC/ENTER -->
-      <div class="touch-shoulders" aria-label="Strafe, corrida e menu">
-        <button type="button" class="tbtn tbtn-sm" data-kbd="65" data-key="a" data-code="KeyA" data-kc="65" aria-label="Andar para esquerda (Strafe)">&lt; LADO</button>
-        <button type="button" class="tbtn tbtn-sm" data-kbd="68" data-key="d" data-code="KeyD" data-kc="68" aria-label="Andar para direita (Strafe)">LADO &gt;</button>
-        <button type="button" class="tbtn tbtn-sm tbtn-run" id="doom-touch-run" aria-pressed="false" aria-label="Alternar corrida">CORRER</button>
-        <button type="button" class="tbtn tbtn-sm" data-kbd="256" data-key="Escape" data-code="Escape" data-kc="27">ESC</button>
-        <button type="button" class="tbtn tbtn-sm" data-kbd="257" data-key="Enter" data-code="Enter" data-kc="13">ENTER</button>
-      </div>
-
-      <!-- Row 3: D-Pad (W/S + Arrows so it works in menus AND walks in-game) + Primary Actions -->
-      <div class="touch-main">
-        <div class="touch-dpad" aria-label="Direcional">
-          <button type="button" class="tbtn tbtn-up" data-kbd="87,265" data-key="w" data-code="KeyW" data-kc="87" aria-label="Andar para frente / Menu cima">&#9650;</button>
-          <button type="button" class="tbtn tbtn-left" data-kbd="263" data-key="ArrowLeft" data-code="ArrowLeft" data-kc="37" aria-label="Virar para esquerda">&#9664;</button>
-          <button type="button" class="tbtn tbtn-right" data-kbd="262" data-key="ArrowRight" data-code="ArrowRight" data-kc="39" aria-label="Virar para direita">&#9654;</button>
-          <button type="button" class="tbtn tbtn-down" data-kbd="83,264" data-key="s" data-code="KeyS" data-kc="83" aria-label="Andar para trás / Menu baixo">&#9660;</button>
+    <!-- Minimalist Touch Controls: below canvas in Portrait, translucent overlay in Landscape -->
+    <section class="touch-pad" id="doom-touch-pad" data-mode="menu" aria-label="Controles touch">
+      <!-- Top strip: 1-7 weapons + mode switch + utilities -->
+      <div class="touch-top-strip">
+        <div class="touch-weapons" aria-label="Armas 1 a 7">
+          <button type="button" class="tbtn tbtn-num" data-kbd="49" data-key="1" data-code="Digit1" data-kc="49">1</button>
+          <button type="button" class="tbtn tbtn-num is-selected" data-kbd="50" data-key="2" data-code="Digit2" data-kc="50">2</button>
+          <button type="button" class="tbtn tbtn-num" data-kbd="51" data-key="3" data-code="Digit3" data-kc="51">3</button>
+          <button type="button" class="tbtn tbtn-num" data-kbd="52" data-key="4" data-code="Digit4" data-kc="52">4</button>
+          <button type="button" class="tbtn tbtn-num" data-kbd="53" data-key="5" data-code="Digit5" data-kc="53">5</button>
+          <button type="button" class="tbtn tbtn-num" data-kbd="54" data-key="6" data-code="Digit6" data-kc="54">6</button>
+          <button type="button" class="tbtn tbtn-num" data-kbd="55" data-key="7" data-code="Digit7" data-kc="55">7</button>
         </div>
 
-        <div class="touch-actions" aria-label="Ações principais">
-          <button type="button" class="tbtn tbtn-use" data-kbd="32" data-key=" " data-code="Space" data-kc="32">USAR</button>
-          <button type="button" class="tbtn tbtn-fire" data-kbd="341" data-key="Control" data-code="ControlLeft" data-kc="17">ATIRAR</button>
+        <div class="touch-util-row">
+          <div class="mode-switch" role="group" aria-label="Modo de controle">
+            <button type="button" class="tbtn tbtn-sm mode-btn is-active" data-set-mode="menu">MENU</button>
+            <button type="button" class="tbtn tbtn-sm mode-btn" data-set-mode="game">JOGO</button>
+          </div>
+          <button type="button" class="tbtn tbtn-sm tbtn-run" id="doom-touch-run" aria-pressed="false">CORRER</button>
+          <button type="button" class="tbtn tbtn-sm" id="doom-touch-esc" data-kbd="256" data-key="Escape" data-code="Escape" data-kc="27">ESC</button>
+          <a href="/tech" class="tbtn tbtn-sm ls-back-btn" aria-label="Voltar ao portfólio">SAIR</a>
+        </div>
+      </div>
+
+      <!-- MENU MODE: Pure Arrow D-Pad (no W/S conflict!) + ENTER / ESC / IR PRO JOGO -->
+      <div class="touch-zone touch-zone--menu" aria-label="Controles de menu">
+        <div class="touch-dpad" aria-label="Setas do menu">
+          <button type="button" class="tbtn tbtn-up" data-kbd="265" data-key="ArrowUp" data-code="ArrowUp" data-kc="38" aria-label="Cima">&#9650;</button>
+          <button type="button" class="tbtn tbtn-left" data-kbd="263" data-key="ArrowLeft" data-code="ArrowLeft" data-kc="37" aria-label="Esquerda">&#9664;</button>
+          <button type="button" class="tbtn tbtn-right" data-kbd="262" data-key="ArrowRight" data-code="ArrowRight" data-kc="39" aria-label="Direita">&#9654;</button>
+          <button type="button" class="tbtn tbtn-down" data-kbd="264" data-key="ArrowDown" data-code="ArrowDown" data-kc="40" aria-label="Baixo">&#9660;</button>
+        </div>
+
+        <div class="menu-actions">
+          <button type="button" class="tbtn tbtn-enter" data-kbd="257" data-key="Enter" data-code="Enter" data-kc="13">ENTER</button>
+          <button type="button" class="tbtn tbtn-go-game" data-set-mode="game">USAR ANALÓGICOS &gt;</button>
+        </div>
+      </div>
+
+      <!-- GAME MODE: Dual Analog (Left = WASD Move/Strafe, Right = Smooth Camera Turn) + USAR / ATIRAR -->
+      <div class="touch-zone touch-zone--game" aria-label="Controles de jogo">
+        <div class="stick-wrap">
+          <div class="stick" id="stick-move" aria-label="Analógico esquerdo — andar">
+            <span class="stick-cross" aria-hidden="true"></span>
+            <div class="stick-knob" id="stick-move-knob"></div>
+          </div>
+          <span class="stick-label">ANDAR</span>
+        </div>
+
+        <div class="game-right">
+          <div class="game-action-row">
+            <button type="button" class="tbtn tbtn-use" data-kbd="32" data-key=" " data-code="Space" data-kc="32">USAR</button>
+            <button type="button" class="tbtn tbtn-fire" data-kbd="341" data-key="Control" data-code="ControlLeft" data-kc="17">ATIRAR</button>
+          </div>
+          <div class="stick-wrap">
+            <div class="stick stick--look" id="stick-look" aria-label="Analógico direito — câmera">
+              <span class="stick-axis-x" aria-hidden="true"></span>
+              <div class="stick-knob" id="stick-look-knob"></div>
+            </div>
+            <span class="stick-label">CÂMERA</span>
+          </div>
         </div>
       </div>
     </section>
