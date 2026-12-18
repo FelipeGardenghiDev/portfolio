@@ -8,10 +8,12 @@
  */
 
 const DOOM_BUNDLE_URL = 'https://v8.js-dos.com/bundles/doom.jsdos';
+const KBD_RIGHT_SHIFT = 344; // key_speed=54 (Right Shift) in doom.jsdos DEFAULT.CFG
 
 let dosInstance = null;
 let dosCi = null;
 let novertEnabled = true;
+let runLocked = false;
 
 function isMobileOrTouch() {
   return window.matchMedia('(max-width: 820px), (hover: none) and (pointer: coarse)').matches;
@@ -51,11 +53,13 @@ function getDosCanvas() {
   return host ? host.querySelector('canvas') : null;
 }
 
-function sendDosKey(pressed, kbdCode, key, code, keyCode) {
-  // Primary path: direct CommandInterface into DOSBox WebAssembly (works on iOS/Android reliably)
-  if (dosCi && typeof dosCi.sendKeyEvent === 'function' && kbdCode) {
+function sendDosKeys(pressed, kbdCodes, key, code, keyCode) {
+  // Primary path: direct CommandInterface into DOSBox WebAssembly (supports multi-key combos like W + ArrowUp)
+  if (dosCi && typeof dosCi.sendKeyEvent === 'function' && kbdCodes.length > 0) {
     try {
-      dosCi.sendKeyEvent(kbdCode, pressed);
+      for (const kbd of kbdCodes) {
+        dosCi.sendKeyEvent(kbd, pressed);
+      }
       return;
     } catch {
       // Fall through to DOM KeyboardEvent
@@ -89,7 +93,10 @@ function bindTouchGamepad() {
   const buttons = pad.querySelectorAll('button[data-kbd]');
 
   buttons.forEach((btn) => {
-    const kbd = Number(btn.getAttribute('data-kbd')) || 0;
+    const kbdCodes = (btn.getAttribute('data-kbd') || '')
+      .split(',')
+      .map((n) => Number(n.trim()))
+      .filter((n) => n > 0);
     const key = btn.getAttribute('data-key');
     const code = btn.getAttribute('data-code');
     const kc = Number(btn.getAttribute('data-kc')) || 0;
@@ -112,7 +119,7 @@ function bindTouchGamepad() {
       }
       if (!btn.classList.contains('is-pressed')) {
         btn.classList.add('is-pressed');
-        sendDosKey(true, kbd, key, code, kc);
+        sendDosKeys(true, kbdCodes, key, code, kc);
       }
     };
 
@@ -123,7 +130,7 @@ function bindTouchGamepad() {
       }
       if (activePointers.size === 0 && btn.classList.contains('is-pressed')) {
         btn.classList.remove('is-pressed');
-        sendDosKey(false, kbd, key, code, kc);
+        sendDosKeys(false, kbdCodes, key, code, kc);
       }
     };
 
@@ -133,6 +140,20 @@ function bindTouchGamepad() {
     btn.addEventListener('lostpointercapture', release);
     btn.addEventListener('contextmenu', (e) => e.preventDefault());
   });
+
+  // Always-Run toggle button (holds/releases Right Shift = KBD 344)
+  const runBtn = document.getElementById('doom-touch-run');
+  if (runBtn) {
+    runBtn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      runLocked = !runLocked;
+      runBtn.classList.toggle('is-active', runLocked);
+      runBtn.setAttribute('aria-pressed', String(runLocked));
+      runBtn.textContent = runLocked ? 'CORRER:ON' : 'CORRER';
+      sendDosKeys(runLocked, [KBD_RIGHT_SHIFT], 'Shift', 'ShiftRight', 16);
+    });
+    runBtn.addEventListener('contextmenu', (e) => e.preventDefault());
+  }
 }
 
 function waitForJsDos(timeoutMs = 10000) {
@@ -198,6 +219,9 @@ async function launchDoom() {
       onEvent: (event, ci) => {
         if (event === 'ci-ready' && ci) {
           dosCi = ci;
+          if (runLocked) {
+            sendDosKeys(true, [KBD_RIGHT_SHIFT], 'Shift', 'ShiftRight', 16);
+          }
         }
       },
     });
@@ -296,6 +320,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'F10') {
       e.preventDefault();
       toggleFullscreen();
+      return;
+    }
+    // Mirror Left Shift -> Right Shift (key_speed=54) so either Shift runs on desktop
+    if (e.code === 'ShiftLeft' && dosCi) {
+      sendDosKeys(true, [KBD_RIGHT_SHIFT], 'Shift', 'ShiftRight', 16);
+    }
+  });
+
+  window.addEventListener('keyup', (e) => {
+    if (e.code === 'ShiftLeft' && dosCi && !runLocked) {
+      sendDosKeys(false, [KBD_RIGHT_SHIFT], 'Shift', 'ShiftRight', 16);
     }
   });
 

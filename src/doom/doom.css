@@ -304,6 +304,20 @@ body {
   background: #140808;
 }
 
+/* Row 2: Strafe L/R + Run Toggle + ESC + ENTER */
+.touch-shoulders {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+}
+
+.tbtn-run.is-active {
+  border-color: #a81c1c;
+  background: #2a0d0d;
+  color: #ffffff;
+}
+
 .touch-main {
   display: flex;
   align-items: center;
@@ -326,24 +340,11 @@ body {
 .tbtn-down { grid-column: 2; grid-row: 3; }
 
 .touch-actions {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
   gap: 8px;
   flex: 1 1 auto;
   max-width: 220px;
-}
-
-.touch-row {
-  display: grid;
-  gap: 6px;
-}
-
-.touch-row--meta {
-  grid-template-columns: repeat(2, 1fr);
-}
-
-.touch-row--primary {
-  grid-template-columns: 1fr 1.25fr;
 }
 
 .tbtn {
@@ -368,13 +369,14 @@ body {
 
 .tbtn-sm {
   min-height: 36px;
-  font-size: 11px;
-  color: #9a9a9a;
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  color: #a6a6a6;
 }
 
 .tbtn-use,
 .tbtn-fire {
-  min-height: 56px;
+  min-height: 76px;
   font-size: 12px;
 }
 
@@ -446,12 +448,12 @@ body {
   .screen {
     width: 100%;
     aspect-ratio: 4 / 3;
-    max-height: calc(100dvh - 265px);
+    max-height: calc(100dvh - 305px);
   }
   /* Even in portrait fullscreen, keep game clean on top and controls below */
   .stage:fullscreen .screen,
   .stage:-webkit-full-screen .screen {
-    max-height: calc(100dvh - 255px);
+    max-height: calc(100dvh - 295px);
   }
 }
 
