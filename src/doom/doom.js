@@ -24,6 +24,7 @@ const KBD = {
 let dosInstance = null;
 let dosCi = null;
 let novertEnabled = true;
+let mouseSensitivity = 0.5;
 let runLocked = false;
 let touchMode = 'menu'; // 'menu' | 'game'
 
@@ -482,12 +483,19 @@ async function launchDoom() {
       onEvent: (event, ci) => {
         if (event === 'ci-ready' && ci) {
           dosCi = ci;
+          if (dosInstance && typeof dosInstance.setMouseSensitivity === 'function') {
+            dosInstance.setMouseSensitivity(mouseSensitivity);
+          }
           if (runLocked) {
             sendDosKeys(true, [KBD.RIGHT_SHIFT], 'Shift', 'ShiftRight', 16);
           }
         }
       },
     });
+
+    if (dosInstance && typeof dosInstance.setMouseSensitivity === 'function') {
+      dosInstance.setMouseSensitivity(mouseSensitivity);
+    }
 
     if (resetBtn) resetBtn.disabled = false;
   } catch (err) {
@@ -552,8 +560,34 @@ document.addEventListener('DOMContentLoaded', () => {
   const fsExitBtn = document.getElementById('doom-fs-exit-btn');
   const stageFsExitBtn = document.getElementById('doom-stage-fs-exit');
   const novertCheckbox = document.getElementById('doom-novert');
+  const sensInput = document.getElementById('doom-sens');
+  const sensVal = document.getElementById('doom-sens-val');
 
   bindTouchControls();
+
+  if (sensInput) {
+    try {
+      const saved = parseFloat(localStorage.getItem('doom-mouse-sens'));
+      if (!Number.isNaN(saved) && saved >= 0.1 && saved <= 1.5) {
+        mouseSensitivity = saved;
+        sensInput.value = String(saved);
+      }
+    } catch {}
+    if (sensVal) sensVal.textContent = mouseSensitivity.toFixed(2);
+
+    sensInput.addEventListener('input', () => {
+      const val = parseFloat(sensInput.value);
+      if (Number.isNaN(val)) return;
+      mouseSensitivity = val;
+      if (sensVal) sensVal.textContent = val.toFixed(2);
+      try {
+        localStorage.setItem('doom-mouse-sens', String(val));
+      } catch {}
+      if (dosInstance && typeof dosInstance.setMouseSensitivity === 'function') {
+        dosInstance.setMouseSensitivity(val);
+      }
+    });
+  }
 
   if (novertCheckbox) {
     novertEnabled = novertCheckbox.checked;

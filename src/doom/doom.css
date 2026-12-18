@@ -31,7 +31,7 @@ body {
   flex-direction: column;
 }
 
-/* ── Hard-disable js-dos v8 built-in touch overlays, nipple joystick & "F" button ── */
+/* ── Hard-disable js-dos v8 built-in touch overlays, nipple joystick, sidebar & sliders ── */
 #dos .emulator-button,
 #dos .emulator-button-control,
 #dos .emulator-button-touch-zone,
@@ -43,6 +43,12 @@ body {
 #dos .soft-keyboard,
 #dos .emulator-mouse-overlay,
 #dos .emulator-options,
+#dos .sidebar,
+#dos .sidebar-thin,
+#dos .sidebar-slider,
+#dos .sidebar-button,
+#dos .sidebar-badge,
+#dos .sidebar-highlight,
 #dos .nipple,
 #dos .back,
 #dos .front {
@@ -580,6 +586,33 @@ body {
   gap: 4px 14px;
 }
 
+.foot-settings {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sens-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #8a8a8a;
+  user-select: none;
+}
+
+.sens-control input[type="range"] {
+  width: 84px;
+  height: 4px;
+  accent-color: #a81c1c;
+  cursor: pointer;
+}
+
+.sens-val {
+  min-width: 28px;
+  color: #b8b8b8;
+  text-align: right;
+}
+
 .novert-toggle {
   display: inline-flex;
   align-items: center;
@@ -598,6 +631,9 @@ body {
    MOBILE PORTRAIT: Game clean on top, controls strictly BELOW canvas
    ========================================================================== */
 @media (max-width: 820px), (hover: none) and (pointer: coarse) {
+  #doom-fullscreen-btn {
+    display: none;
+  }
   .touch-pad {
     display: flex;
   }
