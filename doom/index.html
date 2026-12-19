@@ -58,8 +58,16 @@ C:\DOOM&gt; doom.exe -novert<span class="cursor">_</span></pre>
 
     <!-- Minimalist Touch Controls: below canvas in Portrait, translucent overlay in Landscape -->
     <section class="touch-pad" id="doom-touch-pad" data-mode="menu" aria-label="Controles touch">
-      <!-- Top strip: 1-7 weapons + mode switch + utilities -->
+      <!-- Top strip: 1-7 weapons + isolated Mode Selector + Action buttons -->
       <div class="touch-top-strip">
+        <div class="touch-mode-bar" role="group" aria-label="Modo de controle">
+          <span class="mode-bar-label">CONTROLE:</span>
+          <div class="mode-switch">
+            <button type="button" class="tbtn tbtn-sm mode-btn is-active" data-set-mode="menu">MENU (SETAS)</button>
+            <button type="button" class="tbtn tbtn-sm mode-btn" data-set-mode="game">JOGO (ANALÓGICOS)</button>
+          </div>
+        </div>
+
         <div class="touch-weapons" aria-label="Armas 1 a 7">
           <button type="button" class="tbtn tbtn-num" data-kbd="49" data-key="1" data-code="Digit1" data-kc="49">1</button>
           <button type="button" class="tbtn tbtn-num is-selected" data-kbd="50" data-key="2" data-code="Digit2" data-kc="50">2</button>
@@ -70,11 +78,7 @@ C:\DOOM&gt; doom.exe -novert<span class="cursor">_</span></pre>
           <button type="button" class="tbtn tbtn-num" data-kbd="55" data-key="7" data-code="Digit7" data-kc="55">7</button>
         </div>
 
-        <div class="touch-util-row">
-          <div class="mode-switch" role="group" aria-label="Modo de controle">
-            <button type="button" class="tbtn tbtn-sm mode-btn is-active" data-set-mode="menu">MENU</button>
-            <button type="button" class="tbtn tbtn-sm mode-btn" data-set-mode="game">JOGO</button>
-          </div>
+        <div class="touch-util-row" aria-label="Ações rápidas">
           <button type="button" class="tbtn tbtn-sm tbtn-run" id="doom-touch-run" aria-pressed="false">CORRER</button>
           <button type="button" class="tbtn tbtn-sm" id="doom-touch-cheats">CHEATS</button>
           <button type="button" class="tbtn tbtn-sm" id="doom-touch-esc" data-kbd="256" data-key="Escape" data-code="Escape" data-kc="27">ESC</button>

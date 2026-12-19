@@ -294,8 +294,48 @@ body {
 .touch-top-strip {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   width: 100%;
+}
+
+/* Visually isolated Mode Selector (classic DOS inverted selection) */
+.touch-mode-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #1f1f1f;
+}
+
+.mode-bar-label {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #666666;
+  white-space: nowrap;
+}
+
+.mode-switch {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  border: 1px solid #4a4a4a;
+  padding: 2px;
+  background: #000000;
+}
+
+.mode-btn {
+  border: none !important;
+  min-height: 30px !important;
+  background: transparent !important;
+  color: #777777 !important;
+  font-size: 10.5px !important;
+  letter-spacing: 0.04em;
+}
+
+.mode-btn.is-active {
+  background: #d4d4d4 !important;
+  color: #000000 !important;
 }
 
 /* Always 7 buttons side-by-side */
@@ -308,7 +348,7 @@ body {
 
 .touch-util-row {
   display: grid;
-  grid-template-columns: 1.45fr 0.9fr 0.85fr 0.65fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 4px;
   width: 100%;
 }
@@ -316,27 +356,6 @@ body {
 .touch-util-row .ls-back-btn {
   display: none;
   text-decoration: none;
-}
-
-.mode-switch {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2px;
-  border: 1px solid #2c2c2c;
-  padding: 2px;
-  background: #070707;
-}
-
-.mode-btn {
-  border: none;
-  min-height: 30px !important;
-  background: transparent;
-  color: #777777;
-}
-
-.mode-btn.is-active {
-  background: #1f1f1f;
-  color: #ffffff;
 }
 
 /* Mode visibility */
@@ -648,11 +667,11 @@ body {
   .screen {
     width: 100%;
     aspect-ratio: 4 / 3;
-    max-height: calc(100dvh - 335px);
+    max-height: calc(100dvh - 375px);
   }
   .stage:fullscreen .screen,
   .stage:-webkit-full-screen .screen {
-    max-height: calc(100dvh - 325px);
+    max-height: calc(100dvh - 365px);
   }
 }
 
@@ -738,22 +757,48 @@ body {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 10px;
     pointer-events: none;
   }
 
   .touch-weapons {
+    order: 1;
     width: auto;
-    min-width: 220px;
-    max-width: 280px;
+    min-width: 205px;
+    max-width: 245px;
     pointer-events: auto;
     opacity: 0.36;
     transition: opacity 0.15s ease;
   }
 
+  .touch-mode-bar {
+    order: 2;
+    padding-bottom: 0;
+    border-bottom: none;
+    pointer-events: auto;
+    opacity: 0.44;
+    transition: opacity 0.15s ease;
+  }
+
+  .mode-bar-label {
+    display: none;
+  }
+
+  .mode-switch {
+    border-color: rgba(255, 255, 255, 0.45);
+    background: rgba(0, 0, 0, 0.65);
+  }
+
+  .mode-btn {
+    padding: 0 7px !important;
+    min-height: 24px !important;
+    font-size: 9.5px !important;
+  }
+
   .touch-util-row {
+    order: 3;
     width: auto;
-    grid-template-columns: auto auto auto auto auto;
+    grid-template-columns: auto auto auto auto;
     pointer-events: auto;
     opacity: 0.4;
     transition: opacity 0.15s ease;
@@ -769,8 +814,10 @@ body {
   }
 
   .touch-weapons:active,
+  .touch-mode-bar:active,
   .touch-util-row:active,
   .touch-weapons:focus-within,
+  .touch-mode-bar:focus-within,
   .touch-util-row:focus-within {
     opacity: 0.88;
   }
