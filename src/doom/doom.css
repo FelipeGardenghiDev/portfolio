@@ -365,7 +365,7 @@ body {
 
 .touch-util-row {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 4px;
   width: 100%;
 }
@@ -826,7 +826,7 @@ body {
   .touch-util-row {
     order: 3;
     width: auto;
-    grid-template-columns: auto auto auto auto;
+    grid-template-columns: auto auto auto auto auto;
     pointer-events: auto;
     opacity: 0.4;
     transition: opacity 0.15s ease;
