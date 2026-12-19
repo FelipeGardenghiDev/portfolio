@@ -586,6 +586,9 @@ async function launchDoom() {
       onEvent: (event, ci) => {
         if (event === 'ci-ready' && ci) {
           dosCi = ci;
+          if (isMobileOrTouch() && dosInstance && typeof dosInstance.setMouseCapture === 'function') {
+            dosInstance.setMouseCapture(false);
+          }
           if (dosInstance && typeof dosInstance.setMouseSensitivity === 'function') {
             dosInstance.setMouseSensitivity(mouseSensitivity);
           }
@@ -596,6 +599,9 @@ async function launchDoom() {
       },
     });
 
+    if (isMobileOrTouch() && dosInstance && typeof dosInstance.setMouseCapture === 'function') {
+      dosInstance.setMouseCapture(false);
+    }
     if (dosInstance && typeof dosInstance.setMouseSensitivity === 'function') {
       dosInstance.setMouseSensitivity(mouseSensitivity);
     }

@@ -31,7 +31,11 @@ body {
   flex-direction: column;
 }
 
-/* ── Hard-disable js-dos v8 built-in touch overlays, nipple joystick, sidebar & sliders ── */
+:root {
+  --sidebar-width: 0px !important;
+}
+
+/* ── Hard-disable js-dos v8 built-in touch overlays, nipple joystick, sidebar, sliders & left spacer ── */
 #dos .emulator-button,
 #dos .emulator-button-control,
 #dos .emulator-button-touch-zone,
@@ -49,6 +53,7 @@ body {
 #dos .sidebar-button,
 #dos .sidebar-badge,
 #dos .sidebar-highlight,
+#dos .window .flex-shrink-0,
 #dos .nipple,
 #dos .back,
 #dos .front {
@@ -56,6 +61,18 @@ body {
   visibility: hidden !important;
   pointer-events: none !important;
   opacity: 0 !important;
+  width: 0 !important;
+  min-width: 0 !important;
+}
+
+#dos .window,
+#dos .emulator-root {
+  background: #000000 !important;
+  width: 100% !important;
+  height: 100% !important;
+  left: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 /* ── Top command bar ── */
@@ -661,13 +678,24 @@ body {
   }
   .stage {
     justify-content: flex-start;
-    padding: 8px;
+    padding: 0 0 8px;
     gap: 8px;
+  }
+  .touch-pad {
+    padding: 2px 8px 4px;
   }
   .screen {
     width: 100%;
     aspect-ratio: 4 / 3;
     max-height: calc(100dvh - 375px);
+    border-left: none;
+    border-right: none;
+  }
+  #dos .emulator-canvas {
+    width: 100% !important;
+    height: 100% !important;
+    left: 0 !important;
+    top: 0 !important;
   }
   .stage:fullscreen .screen,
   .stage:-webkit-full-screen .screen {
