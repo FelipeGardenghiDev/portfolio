@@ -413,10 +413,8 @@ function renderLinkList(containerId, links) {
 
   container.innerHTML = links
     .map((item) => {
-      const isExternal = /^https?:\/\//i.test(item.url);
-      const targetAttr = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
       return `
-        <a href="${escapeHtml(item.url)}"${targetAttr} class="bio-link-card ${item.highlight ? 'bio-link-card--highlight' : ''}">
+        <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="bio-link-card ${item.highlight ? 'bio-link-card--highlight' : ''}">
           <span class="bio-link-icon">${ICONS[item.icon] || ICONS.music}</span>
           <span class="bio-link-body">
             <span class="bio-link-title">${escapeHtml(item.title)}</span>

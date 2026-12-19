@@ -48,6 +48,19 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "live.felipegardenghi.com.br"
+        }
+      ],
+      "destination": "https://www.twitch.tv/felipegardenghi",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/tech",
