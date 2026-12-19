@@ -25,6 +25,7 @@
       <span class="path">C:\FELIPE\DOOM</span>
     </div>
     <div class="bar-right">
+      <button type="button" id="doom-cheats-btn" class="cmd-btn" disabled>[cheats]</button>
       <button type="button" id="doom-reset-btn" class="cmd-btn" disabled>[reiniciar]</button>
       <button type="button" id="doom-fullscreen-btn" class="cmd-btn">[tela cheia]</button>
     </div>
@@ -75,6 +76,7 @@ C:\DOOM&gt; doom.exe -novert<span class="cursor">_</span></pre>
             <button type="button" class="tbtn tbtn-sm mode-btn" data-set-mode="game">JOGO</button>
           </div>
           <button type="button" class="tbtn tbtn-sm tbtn-run" id="doom-touch-run" aria-pressed="false">CORRER</button>
+          <button type="button" class="tbtn tbtn-sm" id="doom-touch-cheats">CHEATS</button>
           <button type="button" class="tbtn tbtn-sm" id="doom-touch-esc" data-kbd="256" data-key="Escape" data-code="Escape" data-kc="27">ESC</button>
           <a href="/tech" class="tbtn tbtn-sm ls-back-btn" aria-label="Voltar ao portfólio">SAIR</a>
         </div>
@@ -121,6 +123,64 @@ C:\DOOM&gt; doom.exe -novert<span class="cursor">_</span></pre>
       </div>
     </section>
   </main>
+
+  <!-- Minimalist MS-DOS Cheats Drawer (1-click toggles + custom code input) -->
+  <div id="doom-cheats-modal" class="cheats-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="cheats-title">
+    <div class="cheats-panel">
+      <div class="cheats-head">
+        <span id="cheats-title">C:\DOOM\CHEATS</span>
+        <button type="button" id="doom-cheats-close" class="cmd-btn">[fechar]</button>
+      </div>
+
+      <div class="cheats-grid">
+        <button type="button" class="cheat-btn" data-cheat="IDDQD" data-toggle="true">
+          <span class="cheat-code">IDDQD</span>
+          <span class="cheat-desc">God Mode (imortal)</span>
+        </button>
+        <button type="button" class="cheat-btn" data-cheat="IDKFA">
+          <span class="cheat-code">IDKFA</span>
+          <span class="cheat-desc">Todas armas + chaves</span>
+        </button>
+        <button type="button" class="cheat-btn" data-cheat="IDFA">
+          <span class="cheat-code">IDFA</span>
+          <span class="cheat-desc">Armas + munição</span>
+        </button>
+        <button type="button" class="cheat-btn" data-cheat="IDSPISPOPD" data-toggle="true">
+          <span class="cheat-code">IDSPISPOPD</span>
+          <span class="cheat-desc">Atravessar paredes</span>
+        </button>
+        <button type="button" class="cheat-btn" data-cheat="IDBEHOLDS">
+          <span class="cheat-code">IDBEHOLDS</span>
+          <span class="cheat-desc">Berserk (100% vida)</span>
+        </button>
+        <button type="button" class="cheat-btn" data-cheat="IDBEHOLDI">
+          <span class="cheat-code">IDBEHOLDI</span>
+          <span class="cheat-desc">Invisibilidade</span>
+        </button>
+        <button type="button" class="cheat-btn" data-cheat="IDBEHOLDV">
+          <span class="cheat-code">IDBEHOLDV</span>
+          <span class="cheat-desc">Invulnerável (temp)</span>
+        </button>
+        <button type="button" class="cheat-btn" data-cheat="IDDT">
+          <span class="cheat-code">IDDT</span>
+          <span class="cheat-desc">Revelar mapa (c/ Tab)</span>
+        </button>
+      </div>
+
+      <form id="doom-cheat-form" class="cheats-custom" autocomplete="off">
+        <input
+          type="text"
+          id="doom-cheat-input"
+          class="cheat-input"
+          placeholder="código custom (ex: IDCLEV15)"
+          maxlength="20"
+          spellcheck="false"
+        />
+        <button type="submit" class="cheat-send-btn">[ENVIAR]</button>
+      </form>
+      <p id="doom-cheat-status" class="cheat-status">Clique em um cheat para injetar direto no jogo.</p>
+    </div>
+  </div>
 
   <footer class="foot">
     <div class="foot-controls">

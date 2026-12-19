@@ -308,7 +308,7 @@ body {
 
 .touch-util-row {
   display: grid;
-  grid-template-columns: 1.6fr 1fr 0.75fr;
+  grid-template-columns: 1.45fr 0.9fr 0.85fr 0.65fr;
   gap: 4px;
   width: 100%;
 }
@@ -753,7 +753,7 @@ body {
 
   .touch-util-row {
     width: auto;
-    grid-template-columns: auto auto auto auto;
+    grid-template-columns: auto auto auto auto auto;
     pointer-events: auto;
     opacity: 0.4;
     transition: opacity 0.15s ease;
@@ -860,3 +860,137 @@ body {
     min-height: 48px;
   }
 }
+
+/* ==========================================================================
+   MINIMALIST MS-DOS CHEATS PANEL
+   ========================================================================== */
+.cheats-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(0, 0, 0, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.cheats-backdrop[hidden] {
+  display: none;
+}
+
+.cheats-panel {
+  width: min(100%, 460px);
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: #000000;
+  border: 1px solid #3a3a3a;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cheats-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #222222;
+  color: #cfcfcf;
+  font-size: 12px;
+}
+
+.cheats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.cheat-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 10px;
+  background: #0b0b0b;
+  border: 1px solid #2c2c2c;
+  color: #c8c8c8;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cheat-btn:hover {
+  border-color: #666666;
+  background: #141414;
+}
+
+.cheat-btn.is-active {
+  border-color: #a81c1c;
+  background: #1c0808;
+  color: #ffffff;
+}
+
+.cheat-code {
+  font-size: 12px;
+  font-weight: 700;
+  color: #e6e6e6;
+  letter-spacing: 0.04em;
+}
+
+.cheat-btn.is-active .cheat-code {
+  color: #f87171;
+}
+
+.cheat-desc {
+  font-size: 10.5px;
+  color: #7c7c7c;
+}
+
+.cheats-custom {
+  display: flex;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid #222222;
+}
+
+.cheat-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: #080808;
+  border: 1px solid #333333;
+  color: #e6e6e6;
+  padding: 7px 9px;
+  font: inherit;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.cheat-input:focus {
+  outline: none;
+  border-color: #a81c1c;
+}
+
+.cheat-send-btn {
+  background: #0d0d0d;
+  border: 1px solid #a81c1c;
+  color: #e6e6e6;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cheat-send-btn:hover {
+  background: #a81c1c;
+  color: #ffffff;
+}
+
+.cheat-status {
+  margin: 0;
+  font-size: 11px;
+  color: #707070;
+}
+

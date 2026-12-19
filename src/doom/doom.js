@@ -27,6 +27,7 @@ let novertEnabled = true;
 let mouseSensitivity = 0.5;
 let runLocked = false;
 let touchMode = 'menu'; // 'menu' | 'game'
+let cheatBusy = false;
 
 // Analog states
 const heldMoveKeys = new Set();
@@ -419,6 +420,107 @@ function bindTouchControls() {
   }
 }
 
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function charToKbd(ch) {
+  const up = ch.toUpperCase();
+  const code = up.charCodeAt(0);
+  // A-Z (65..90) and 0-9 (48..57) match js-dos v8 KBD_* codes identically
+  if ((code >= 65 && code <= 90) || (code >= 48 && code <= 57)) {
+    return code;
+  }
+  return 0;
+}
+
+async function injectCheatCode(rawCode, statusEl) {
+  const clean = (rawCode || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!clean) return false;
+  if (!dosCi) {
+    if (statusEl) statusEl.textContent = 'Inicie o DOOM antes de enviar cheats.';
+    return false;
+  }
+  if (cheatBusy) return false;
+
+  cheatBusy = true;
+  if (statusEl) statusEl.textContent = `Enviando ${clean}...`;
+
+  try {
+    // Release any movement keys briefly so the cheat buffer receives pure characters
+    releaseAllMoveKeys();
+    for (const ch of clean) {
+      const kbd = charToKbd(ch);
+      if (!kbd) continue;
+      sendKbd(kbd, true);
+      await sleep(35);
+      sendKbd(kbd, false);
+      await sleep(35);
+    }
+    if (statusEl) statusEl.textContent = `Código ${clean} enviado ao DOOM.`;
+    return true;
+  } finally {
+    cheatBusy = false;
+  }
+}
+
+function bindCheatsPanel() {
+  const modal = document.getElementById('doom-cheats-modal');
+  const openDesktopBtn = document.getElementById('doom-cheats-btn');
+  const openTouchBtn = document.getElementById('doom-touch-cheats');
+  const closeBtn = document.getElementById('doom-cheats-close');
+  const form = document.getElementById('doom-cheat-form');
+  const input = document.getElementById('doom-cheat-input');
+  const statusEl = document.getElementById('doom-cheat-status');
+  if (!modal) return;
+
+  const openPanel = () => {
+    if (document.pointerLockElement && document.exitPointerLock) {
+      try {
+        document.exitPointerLock();
+      } catch {}
+    }
+    modal.hidden = false;
+  };
+
+  const closePanel = () => {
+    modal.hidden = true;
+  };
+
+  if (openDesktopBtn) openDesktopBtn.addEventListener('click', openPanel);
+  if (openTouchBtn) openTouchBtn.addEventListener('click', openPanel);
+  if (closeBtn) closeBtn.addEventListener('click', closePanel);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closePanel();
+  });
+
+  modal.querySelectorAll('.cheat-btn[data-cheat]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const code = btn.getAttribute('data-cheat');
+      const isToggle = btn.getAttribute('data-toggle') === 'true';
+      const ok = await injectCheatCode(code, statusEl);
+      if (ok && isToggle) {
+        btn.classList.toggle('is-active');
+      } else if (ok) {
+        btn.classList.add('is-active');
+        setTimeout(() => btn.classList.remove('is-active'), 450);
+      }
+    });
+  });
+
+  if (form && input) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const val = input.value;
+      const ok = await injectCheatCode(val, statusEl);
+      if (ok) {
+        input.value = '';
+        input.blur();
+      }
+    });
+  }
+}
+
 function waitForJsDos(timeoutMs = 10000) {
   return new Promise((resolve, reject) => {
     if (typeof window.Dos === 'function') {
@@ -443,6 +545,7 @@ async function launchDoom() {
   const splash = document.getElementById('doom-splash');
   const startBtn = document.getElementById('doom-start-btn');
   const resetBtn = document.getElementById('doom-reset-btn');
+  const cheatsBtn = document.getElementById('doom-cheats-btn');
   const errorEl = document.getElementById('doom-error-msg');
 
   if (!host) return;
@@ -498,6 +601,7 @@ async function launchDoom() {
     }
 
     if (resetBtn) resetBtn.disabled = false;
+    if (cheatsBtn) cheatsBtn.disabled = false;
   } catch (err) {
     if (splash) splash.hidden = false;
     if (errorEl) {
@@ -564,6 +668,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const sensVal = document.getElementById('doom-sens-val');
 
   bindTouchControls();
+  bindCheatsPanel();
 
   if (sensInput) {
     try {
@@ -607,6 +712,14 @@ document.addEventListener('DOMContentLoaded', () => {
   if (splash) splash.addEventListener('click', handleStart);
 
   window.addEventListener('keydown', (e) => {
+    const cheatsModal = document.getElementById('doom-cheats-modal');
+    if (cheatsModal && !cheatsModal.hidden) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        cheatsModal.hidden = true;
+      }
+      return;
+    }
     if (e.key === 'Enter' && splash && !splash.hidden) {
       e.preventDefault();
       handleStart();
