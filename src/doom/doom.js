@@ -14,6 +14,7 @@ const KBD = {
   A: 65,
   S: 83,
   D: 68,
+  SPACE: 32,
   LEFT: 263,
   RIGHT: 262,
   UP: 265,
@@ -28,6 +29,201 @@ let mouseSensitivity = 0.5;
 let runLocked = false;
 let touchMode = 'menu'; // 'menu' | 'game'
 let cheatBusy = false;
+let patchedBundleUrl = null;
+let isBundlePatched = false;
+
+// Patched DEFAULT.CFG: key_up=72 (ArrowUp) & key_down=80 (ArrowDown)
+// so W/S can be remapped cleanly to ArrowUp/ArrowDown on desktop without triggering
+// DOOM's "S -> Save Game" menu shortcut!
+const PATCHED_DEFAULT_CFG = [
+  'mouse_sensitivity\t\t5',
+  'sfx_volume\t\t8',
+  'music_volume\t\t8',
+  'show_messages\t\t1',
+  'key_right\t\t77',
+  'key_left\t\t75',
+  'key_up\t\t72',
+  'key_down\t\t80',
+  'key_strafeleft\t\t30',
+  'key_straferight\t\t32',
+  'key_fire\t\t29',
+  'key_use\t\t57',
+  'key_strafe\t\t56',
+  'key_speed\t\t54',
+  'use_mouse\t\t1',
+  'mouseb_fire\t\t0',
+  'mouseb_strafe\t\t1',
+  'mouseb_forward\t\t2',
+  'use_joystick\t\t0',
+  'joyb_fire\t\t0',
+  'joyb_strafe\t\t1',
+  'joyb_use\t\t3',
+  'joyb_speed\t\t2',
+  'screenblocks\t\t10',
+  'detaillevel\t\t0',
+  'showmessages\t\t1',
+  'comport\t\t1',
+  'snd_channels\t\t3',
+  'snd_musicdevice\t\t3',
+  'snd_sfxdevice\t\t3',
+  'snd_sbport\t\t544',
+  'snd_sbirq\t\t7',
+  'snd_sbdma\t\t1',
+  'snd_mport\t\t-1',
+  'usegamma\t\t0',
+  'chatmacro0\t\t"no macro"',
+  'chatmacro1\t\t"no macro"',
+  'chatmacro2\t\t"no macro"',
+  'chatmacro3\t\t"no macro"',
+  'chatmacro4\t\t"no macro"',
+  'chatmacro5\t\t"no macro"',
+  'chatmacro6\t\t"no macro"',
+  'chatmacro7\t\t"no macro"',
+  'chatmacro8\t\t"no macro"',
+  'chatmacro9\t\t"no macro"',
+  '',
+].join('\r\n');
+
+function crc32(bytes) {
+  let c = 0xffffffff;
+  for (let i = 0; i < bytes.length; i++) {
+    c ^= bytes[i];
+    for (let k = 0; k < 8; k++) {
+      c = (c >>> 1) ^ (0xedb88320 & -(c & 1));
+    }
+  }
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+/**
+ * Zero-dependency ZIP patcher: replaces a single file entry (DEFAULT.CFG) with an
+ * uncompressed (STORE) payload and recalculates Central Directory offsets + EOCD.
+ */
+function replaceFileInZip(buf, targetName, newBytes) {
+  const src = new Uint8Array(buf);
+  const view = new DataView(buf);
+  const dec = new TextDecoder('utf-8');
+
+  // Locate End of Central Directory (0x06054b50)
+  let eocdOff = -1;
+  for (let i = src.length - 22; i >= Math.max(0, src.length - 65557); i--) {
+    if (view.getUint32(i, true) === 0x06054b50) {
+      eocdOff = i;
+      break;
+    }
+  }
+  if (eocdOff === -1) throw new Error('Invalid ZIP EOCD');
+
+  const entryCount = view.getUint16(eocdOff + 10, true);
+  const cdOffset = view.getUint32(eocdOff + 16, true);
+
+  const localChunks = [];
+  const cdChunks = [];
+  let outOffset = 0;
+  let pos = cdOffset;
+
+  for (let i = 0; i < entryCount; i++) {
+    if (view.getUint32(pos, true) !== 0x02014b50) throw new Error('Invalid CD header');
+    const compSize = view.getUint32(pos + 20, true);
+    const nameLen = view.getUint16(pos + 28, true);
+    const extraLen = view.getUint16(pos + 30, true);
+    const commentLen = view.getUint16(pos + 32, true);
+    const oldLocalOff = view.getUint32(pos + 42, true);
+    const cdSize = 46 + nameLen + extraLen + commentLen;
+    const name = dec.decode(src.subarray(pos + 46, pos + 46 + nameLen));
+
+    const lfhNameLen = view.getUint16(oldLocalOff + 26, true);
+    const lfhExtraLen = view.getUint16(oldLocalOff + 28, true);
+    const lfhHeaderLen = 30 + lfhNameLen + lfhExtraLen;
+
+    const cdCopy = new Uint8Array(cdSize);
+    cdCopy.set(src.subarray(pos, pos + cdSize));
+    const cdView = new DataView(cdCopy.buffer);
+
+    if (name.toUpperCase() === targetName.toUpperCase()) {
+      const checksum = crc32(newBytes);
+      const lfh = new Uint8Array(30 + nameLen);
+      const lfhView = new DataView(lfh.buffer);
+      lfhView.setUint32(0, 0x04034b50, true);
+      lfhView.setUint16(4, 20, true);
+      lfhView.setUint16(6, 0, true);
+      lfhView.setUint16(8, 0, true); // STORE
+      lfhView.setUint16(10, 0, true);
+      lfhView.setUint16(12, 0, true);
+      lfhView.setUint32(14, checksum, true);
+      lfhView.setUint32(18, newBytes.length, true);
+      lfhView.setUint32(22, newBytes.length, true);
+      lfhView.setUint16(26, nameLen, true);
+      lfhView.setUint16(28, 0, true);
+      lfh.set(src.subarray(pos + 46, pos + 46 + nameLen), 30);
+
+      localChunks.push(lfh, newBytes);
+
+      cdView.setUint16(8, 0, true); // flags
+      cdView.setUint16(10, 0, true); // STORE
+      cdView.setUint32(16, checksum, true);
+      cdView.setUint32(20, newBytes.length, true);
+      cdView.setUint32(24, newBytes.length, true);
+      cdView.setUint32(42, outOffset, true);
+
+      outOffset += lfh.length + newBytes.length;
+    } else {
+      const rawEntry = src.subarray(oldLocalOff, oldLocalOff + lfhHeaderLen + compSize);
+      localChunks.push(rawEntry);
+      cdView.setUint32(42, outOffset, true);
+      outOffset += rawEntry.length;
+    }
+
+    cdChunks.push(cdCopy);
+    pos += cdSize;
+  }
+
+  const newCdOffset = outOffset;
+  let newCdSize = 0;
+  for (const c of cdChunks) newCdSize += c.length;
+
+  const eocd = new Uint8Array(22);
+  const eocdView = new DataView(eocd.buffer);
+  eocdView.setUint32(0, 0x06054b50, true);
+  eocdView.setUint16(4, 0, true);
+  eocdView.setUint16(6, 0, true);
+  eocdView.setUint16(8, entryCount, true);
+  eocdView.setUint16(10, entryCount, true);
+  eocdView.setUint32(12, newCdSize, true);
+  eocdView.setUint32(16, newCdOffset, true);
+  eocdView.setUint16(20, 0, true);
+
+  const totalLen = newCdOffset + newCdSize + 22;
+  const out = new Uint8Array(totalLen);
+  let cursor = 0;
+  for (const chunk of localChunks) {
+    out.set(chunk, cursor);
+    cursor += chunk.length;
+  }
+  for (const chunk of cdChunks) {
+    out.set(chunk, cursor);
+    cursor += chunk.length;
+  }
+  out.set(eocd, cursor);
+  return out.buffer;
+}
+
+async function resolveDoomBundleUrl() {
+  if (patchedBundleUrl) return patchedBundleUrl;
+  try {
+    const resp = await fetch(DOOM_BUNDLE_URL);
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const buf = await resp.arrayBuffer();
+    const cfgBytes = new TextEncoder().encode(PATCHED_DEFAULT_CFG);
+    const patchedBuf = replaceFileInZip(buf, 'DEFAULT.CFG', cfgBytes);
+    patchedBundleUrl = URL.createObjectURL(new Blob([patchedBuf], { type: 'application/octet-stream' }));
+    isBundlePatched = true;
+    return patchedBundleUrl;
+  } catch {
+    isBundlePatched = false;
+    return DOOM_BUNDLE_URL;
+  }
+}
 
 // Analog states
 const heldMoveKeys = new Set();
@@ -165,8 +361,10 @@ function initMoveStick() {
   function syncMoveFromNorm(nx, ny) {
     const dead = 0.24;
     const desired = new Set();
-    if (ny < -dead) desired.add(KBD.W);
-    if (ny > dead) desired.add(KBD.S);
+    const fwdKey = isBundlePatched ? KBD.UP : KBD.W;
+    const backKey = isBundlePatched ? KBD.DOWN : KBD.S;
+    if (ny < -dead) desired.add(fwdKey);
+    if (ny > dead) desired.add(backKey);
     if (nx < -dead) desired.add(KBD.A);
     if (nx > dead) desired.add(KBD.D);
 
@@ -569,14 +767,14 @@ async function launchDoom() {
     }
     host.innerHTML = '';
 
-    const DosFn = await waitForJsDos();
+    const [DosFn, bundleUrl] = await Promise.all([waitForJsDos(), resolveDoomBundleUrl()]);
     if (splash) splash.hidden = true;
 
     // Start in Menu mode on mobile so user navigates New Game -> Episode -> Skill cleanly
     setTouchMode('menu');
 
     dosInstance = DosFn(host, {
-      url: DOOM_BUNDLE_URL,
+      url: bundleUrl,
       autoStart: true,
       theme: 'dark',
       noCloud: true,
@@ -717,35 +915,90 @@ document.addEventListener('DOMContentLoaded', () => {
   if (startBtn) startBtn.addEventListener('click', handleStart);
   if (splash) splash.addEventListener('click', handleStart);
 
-  window.addEventListener('keydown', (e) => {
-    const cheatsModal = document.getElementById('doom-cheats-modal');
-    if (cheatsModal && !cheatsModal.hidden) {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        cheatsModal.hidden = true;
+  // Capture-phase desktop key remaps (before js-dos receives them):
+  // - E -> Use/Open (Space = KBD 32)
+  // - W/S -> ArrowUp/ArrowDown when bundle is patched (fixes S jumping to "Save Game" in DOOM menu!)
+  // - Left Shift -> Right Shift (KBD 344) so either Shift runs
+  window.addEventListener(
+    'keydown',
+    (e) => {
+      const cheatsModal = document.getElementById('doom-cheats-modal');
+      if (cheatsModal && !cheatsModal.hidden) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          cheatsModal.hidden = true;
+        }
+        return;
       }
-      return;
-    }
-    if (e.key === 'Enter' && splash && !splash.hidden) {
-      e.preventDefault();
-      handleStart();
-      return;
-    }
-    if (e.key === 'F10') {
-      e.preventDefault();
-      toggleFullscreen();
-      return;
-    }
-    if (e.code === 'ShiftLeft' && dosCi) {
-      sendDosKeys(true, [KBD.RIGHT_SHIFT], 'Shift', 'ShiftRight', 16);
-    }
-  });
+      if (e.key === 'Enter' && splash && !splash.hidden) {
+        e.preventDefault();
+        handleStart();
+        return;
+      }
+      if (e.key === 'F10') {
+        e.preventDefault();
+        toggleFullscreen();
+        return;
+      }
 
-  window.addEventListener('keyup', (e) => {
-    if (e.code === 'ShiftLeft' && dosCi && !runLocked) {
-      sendDosKeys(false, [KBD.RIGHT_SHIFT], 'Shift', 'ShiftRight', 16);
-    }
-  });
+      if (!dosCi || isMobileOrTouch()) return;
+
+      if (e.code === 'KeyE') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (!e.repeat) sendKbd(KBD.SPACE, true);
+        return;
+      }
+      if (isBundlePatched && e.code === 'KeyW') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (!e.repeat) sendKbd(KBD.UP, true);
+        return;
+      }
+      if (isBundlePatched && e.code === 'KeyS') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (!e.repeat) sendKbd(KBD.DOWN, true);
+        return;
+      }
+      if (e.code === 'ShiftLeft') {
+        if (!e.repeat) sendKbd(KBD.RIGHT_SHIFT, true);
+      }
+    },
+    true
+  );
+
+  window.addEventListener(
+    'keyup',
+    (e) => {
+      const cheatsModal = document.getElementById('doom-cheats-modal');
+      if (cheatsModal && !cheatsModal.hidden) return;
+      if (!dosCi || isMobileOrTouch()) return;
+
+      if (e.code === 'KeyE') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        sendKbd(KBD.SPACE, false);
+        return;
+      }
+      if (isBundlePatched && e.code === 'KeyW') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        sendKbd(KBD.UP, false);
+        return;
+      }
+      if (isBundlePatched && e.code === 'KeyS') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        sendKbd(KBD.DOWN, false);
+        return;
+      }
+      if (e.code === 'ShiftLeft' && !runLocked) {
+        sendKbd(KBD.RIGHT_SHIFT, false);
+      }
+    },
+    true
+  );
 
   if (resetBtn) resetBtn.addEventListener('click', () => launchDoom());
   if (fsBtn) fsBtn.addEventListener('click', toggleFullscreen);

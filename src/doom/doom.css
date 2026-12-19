@@ -602,30 +602,48 @@ body {
   color: #ffffff !important;
 }
 
-/* ── Desktop single-line footer ── */
+/* ── Desktop footer (hidden on mobile) ── */
 .foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 8px 16px;
-  padding: 8px 16px;
+  gap: 10px 24px;
+  padding: 10px 20px;
   border-top: 1px solid #1f1f1f;
-  color: #666666;
-  font-size: 11px;
+  color: #707070;
+  font-size: 11.5px;
   flex-shrink: 0;
 }
 
 .foot-controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 14px;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+.ctrl-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.ctrl-item kbd {
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #cfcfcf;
+  background: #0f0f0f;
+  border: 1px solid #2e2e2e;
+  padding: 1px 5px;
 }
 
 .foot-settings {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
 }
 
 .sens-control {
