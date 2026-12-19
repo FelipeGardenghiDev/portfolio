@@ -1796,6 +1796,18 @@
   font-weight: 500;
 }
 
+.epk-inline-link {
+  color: var(--epk-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.epk-inline-link:hover {
+  opacity: 0.78;
+}
+
 .epk-body-muted {
   font-family: var(--epk-font-body);
   font-size: 0.85rem;
