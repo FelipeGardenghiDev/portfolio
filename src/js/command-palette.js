@@ -167,14 +167,14 @@ function getItems() {
     {
       group: isEn ? 'System Actions' : 'Ações Rápidas',
       title: isEn ? 'Download Resume (PDF)' : 'Baixar Currículo em PDF',
-      subtitle: 'felipe-gardenghi-cv.pdf',
+      subtitle: 'felipe-gardenghi-dev.pdf',
       badge: 'Download',
       icon: '📥',
       keywords: 'download baixar pdf cv curriculo',
       run: () => {
         const link = document.createElement('a');
-        link.href = '/resume/felipe-gardenghi-cv.pdf';
-        link.download = 'felipe-gardenghi-cv.pdf';
+        link.href = '/resume/felipe-gardenghi-dev.pdf';
+        link.download = 'felipe-gardenghi-dev.pdf';
         link.click();
       }
     },

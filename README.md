@@ -51,7 +51,7 @@ portfolio/
 │   ├── site.webmanifest        # Web App Manifest PWA
 │   ├── .nojekyll              # Desativa o processamento padrão do Jekyll no GitHub Pages
 │   └── resume/
-│       └── felipe-gardenghi-cv.pdf  # Currículo em PDF oficial (Desenvolvedor Full-Stack)
+│       └── felipe-gardenghi-dev.pdf  # Currículo em PDF oficial (Desenvolvedor Full-Stack)
 ├── src/
 │   ├── js/
 │   │   ├── navbar.js           # Scroll-spy (IntersectionObserver) e gaveta mobile

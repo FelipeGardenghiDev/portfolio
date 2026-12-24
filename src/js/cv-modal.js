@@ -325,8 +325,8 @@ function resolveResumeAssets(profile, langKey) {
       };
     }
     return {
-      pdfHref: '/resume/felipe-gardenghi-cv.pdf',
-      pdfDownload: 'felipe-gardenghi-cv.pdf',
+      pdfHref: '/resume/felipe-gardenghi-dev.pdf',
+      pdfDownload: 'felipe-gardenghi-dev.pdf',
       p1Webp: '/resume/page-1.webp',
       p1Png: '/resume/page-1.png',
     };

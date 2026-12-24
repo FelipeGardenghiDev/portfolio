@@ -1204,13 +1204,11 @@ def render_pdf(browser_cmd, html_content, output_pdf):
     return doc
 
 
-def export_preview(doc, png_pub, webp_pub, root_png=None):
+def export_preview(doc, png_pub, webp_pub):
     if not doc:
         return
     pix = doc[0].get_pixmap(dpi=155)
     pix.save(png_pub)
-    if root_png:
-        pix.save(root_png)
     with Image.open(png_pub) as im:
         im.convert('RGB').save(webp_pub, format='WEBP', quality=88, method=6)
 
@@ -1220,43 +1218,21 @@ if __name__ == '__main__':
     resume_pub = os.path.join(BASE_DIR, 'public', 'resume')
     os.makedirs(resume_pub, exist_ok=True)
 
-    # Naming map: PT keeps legacy canonical paths; EN/ES/DE use clean {profile}-{lang} paths
+    # Single source of truth: all 12 PDFs and WebP/PNG previews live strictly in public/resume/
     TARGETS = {
-        ('dev', 'pt'): ('felipe-gardenghi-cv.pdf', 'page-1', 'new_dev_page-1.png'),
-        ('dados', 'pt'): ('felipe-gardenghi-dados.pdf', 'dados-page-1', 'new_dados_page-1.png'),
-        ('suporte', 'pt'): ('felipe-gardenghi-suporte.pdf', 'suporte-page-1', 'new_suporte_page-1.png'),
+        ('dev', 'pt'): ('felipe-gardenghi-dev.pdf', 'page-1'),
+        ('dados', 'pt'): ('felipe-gardenghi-dados.pdf', 'dados-page-1'),
+        ('suporte', 'pt'): ('felipe-gardenghi-suporte.pdf', 'suporte-page-1'),
     }
     for prof in ['dev', 'dados', 'suporte']:
         for lg in ['en', 'es', 'de']:
-            TARGETS[(prof, lg)] = (f'felipe-gardenghi-{prof}-{lg}.pdf', f'{prof}-{lg}-page-1', None)
+            TARGETS[(prof, lg)] = (f'felipe-gardenghi-{prof}-{lg}.pdf', f'{prof}-{lg}-page-1')
 
-    for (prof, lg), (pdf_name, img_stem, root_png_name) in TARGETS.items():
+    for (prof, lg), (pdf_name, img_stem) in TARGETS.items():
         pdf_path = os.path.join(resume_pub, pdf_name)
         doc = render_pdf(browser_cmd, render_cv_html(prof, lg), pdf_path)
         png_pub = os.path.join(resume_pub, f'{img_stem}.png')
         webp_pub = os.path.join(resume_pub, f'{img_stem}.webp')
-        root_png = os.path.join(BASE_DIR, root_png_name) if root_png_name else None
-        export_preview(doc, png_pub, webp_pub, root_png)
+        export_preview(doc, png_pub, webp_pub)
 
-    # Sync PT root copies for convenience & /cv route compatibility
-    pt_copies = [
-        (os.path.join(resume_pub, 'felipe-gardenghi-cv.pdf'), [
-            os.path.join(BASE_DIR, 'CURRICULO - FELIPE GARDENGHI - DESENVOLVEDOR.pdf'),
-            os.path.join(BASE_DIR, 'felipe-gardenghi-cv.pdf'),
-            os.path.join(BASE_DIR, 'public', 'felipe-gardenghi-cv.pdf'),
-            os.path.join(BASE_DIR, 'resume', 'felipe-gardenghi-cv.pdf'),
-        ]),
-        (os.path.join(resume_pub, 'felipe-gardenghi-dados.pdf'), [
-            os.path.join(BASE_DIR, 'CURRICULO - FELIPE GARDENGHI - DADOS.pdf'),
-        ]),
-        (os.path.join(resume_pub, 'felipe-gardenghi-suporte.pdf'), [
-            os.path.join(BASE_DIR, 'CURRICULO - FELIPE GARDENGHI - SUPORTE TÉCNICO.pdf'),
-        ]),
-    ]
-    for src, dests in pt_copies:
-        data = open(src, 'rb').read()
-        for d in dests:
-            os.makedirs(os.path.dirname(d), exist_ok=True)
-            with open(d, 'wb') as f:
-                f.write(data)
-    print("\n🎉 All 12 one-page CVs (3 profiles × 4 languages) generated & verified!")
+    print("\n🎉 All 12 one-page CVs (3 profiles × 4 languages) generated & verified in public/resume/!")

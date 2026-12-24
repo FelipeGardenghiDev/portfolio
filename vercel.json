@@ -87,12 +87,16 @@
       "destination": "/doom/index.html"
     },
     {
-      "source": "/resume/felipe-gardenghi-cv.pdf",
-      "destination": "/felipe-gardenghi-cv.pdf"
+      "source": "/cv",
+      "destination": "/resume/felipe-gardenghi-dev.pdf"
     },
     {
-      "source": "/cv",
-      "destination": "/felipe-gardenghi-cv.pdf"
+      "source": "/felipe-gardenghi-cv.pdf",
+      "destination": "/resume/felipe-gardenghi-dev.pdf"
+    },
+    {
+      "source": "/resume/felipe-gardenghi-cv.pdf",
+      "destination": "/resume/felipe-gardenghi-dev.pdf"
     }
   ]
 }

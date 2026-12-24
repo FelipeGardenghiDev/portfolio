@@ -35,7 +35,7 @@ console.log('📦 1. Verifying Public Production Assets...');
 
 test('All 12 Curriculum Vitae PDFs exist (Dev, Data & Support × PT/EN/ES/DE)', () => {
   const pdfFiles = [
-    'felipe-gardenghi-cv.pdf',
+    'felipe-gardenghi-dev.pdf',
     'felipe-gardenghi-dados.pdf',
     'felipe-gardenghi-suporte.pdf',
     'felipe-gardenghi-dev-en.pdf',
