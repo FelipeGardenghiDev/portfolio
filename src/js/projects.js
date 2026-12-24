@@ -35,14 +35,14 @@ export const PROJECTS_DATA = [
     fullSolution: {
       pt: [
         '<strong>Desenvolvimento Full-Stack & Impacto (-70%):</strong> Desenvolveu e implantou em produção aplicação web intranet em PHP (OCI8 parametrizado), JavaScript e Oracle PL/SQL, eliminando planilhas manuais e reduzindo em <strong>~70% o tempo de consolidação gerencial</strong> da controladoria.',
-        '<strong>Automação de Banco de Dados (~6h/semana poupadas):</strong> Implementou Triggers, Procedures e consultas otimizadas em Oracle 12c e MySQL, automatizando rotinas transacionais e economizando <strong>~6h/semana</strong> de retrabalho operacional com integridade garantida.',
+        '<strong>Automação de Banco de Dados (~6h/semana poupadas):</strong> Implementou Triggers, Procedures e consultas otimizadas em Oracle 19c e MySQL, automatizando rotinas transacionais e economizando <strong>~6h/semana</strong> de retrabalho operacional com integridade garantida.',
         '<strong>Integração ERP TOTVS Protheus:</strong> Conexão direta com a base do ERP para captura, conciliação contábil e acompanhamento de fluxo de caixa diário e mensal em tempo real.',
         '<strong>Impacto de Estoque (Recorde 2025):</strong> Criou relatórios contábeis e de conciliação de estoque decisivos para concluir o <strong>inventário físico corporativo de 2025 em tempo recorde</strong>.',
         '<strong>Sustentação N1/N2 (&gt;85% FCR):</strong> Atuação contínua em suporte técnico, documentação de POPs e sustentação em produção mantendo <strong>&gt;85% de resolução no 1º contato</strong> dentro do SLA.'
       ],
       en: [
         '<strong>Full-Stack Engineering (-70% Reporting Time):</strong> Built and shipped a production intranet web application (parameterized PHP OCI8, JavaScript, Oracle PL/SQL) replacing manual spreadsheets and cutting executive reporting consolidation time by <strong>~70%</strong>.',
-        '<strong>Database Automation (~6h/week Saved):</strong> Authored Oracle 12c and MySQL triggers, stored procedures, and tuned SQL queries, automating transactional checks and saving <strong>~6 hours/week</strong> in manual operational rework.',
+        '<strong>Database Automation (~6h/week Saved):</strong> Authored Oracle 19c and MySQL triggers, stored procedures, and tuned SQL queries, automating transactional checks and saving <strong>~6 hours/week</strong> in manual operational rework.',
         '<strong>TOTVS Protheus ERP Integration:</strong> Direct database integration for real-time accounting reconciliation and daily/monthly cash flow forecasting.',
         '<strong>Record 2025 Corporate Inventory:</strong> Engineered accounting and stock audit reports pivotal to completing the <strong>2025 annual corporate inventory in record time</strong>.',
         '<strong>L1/L2 Production Support (&gt;85% FCR):</strong> Ongoing troubleshooting, SOP documentation, and user training maintaining <strong>&gt;85% first-contact resolution</strong> within SLA.'

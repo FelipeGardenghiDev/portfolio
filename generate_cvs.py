@@ -203,7 +203,7 @@ CV_DATA = {
                     '12/2024 – 12/2026 (2 anos)',
                     [
                         'Desenvolveu e implantou em produção dashboard financeiro em intranet (PHP OCI8 parametrizado, JS, Oracle PL/SQL) integrado ao ERP <strong>TOTVS Protheus</strong>, eliminando planilhas manuais e reduzindo em <strong>~70% o tempo de consolidação gerencial</strong> da controladoria.',
-                        'Implementou triggers, procedures e consultas otimizadas em Oracle 12c e MySQL, automatizando rotinas transacionais e economizando <strong>~6h/semana</strong> de retrabalho operacional com integridade garantida.',
+                        'Implementou triggers, procedures e consultas otimizadas em Oracle 19c e MySQL, automatizando rotinas transacionais e economizando <strong>~6h/semana</strong> de retrabalho operacional com integridade garantida.',
                         'Criou relatórios contábeis e de conciliação de estoque decisivos para concluir o <strong>inventário corporativo de 2025 em tempo recorde</strong>, além de atuar em sustentação N2 e documentação técnica.',
                     ],
                 ),
@@ -280,7 +280,7 @@ CV_DATA = {
                     '12/2024 – 12/2026 (2 years)',
                     [
                         'Built and shipped a production intranet financial dashboard (parameterized PHP OCI8, JS, Oracle PL/SQL) integrated with <strong>TOTVS Protheus ERP</strong>, replacing manual spreadsheets and cutting executive reporting consolidation time by <strong>~70%</strong>.',
-                        'Authored PL/SQL triggers, stored procedures, and tuned Oracle 12c/MySQL queries, automating transactional routines and saving <strong>~6 hours/week</strong> in manual operational rework.',
+                        'Authored PL/SQL triggers, stored procedures, and tuned Oracle 19c/MySQL queries, automating transactional routines and saving <strong>~6 hours/week</strong> in manual operational rework.',
                         'Engineered accounting and inventory reconciliation reports pivotal to completing the <strong>2025 annual corporate inventory in record time</strong>, alongside L2 troubleshooting and technical documentation.',
                     ],
                 ),
@@ -357,7 +357,7 @@ CV_DATA = {
                     '12/2024 – 12/2026 (2 años)',
                     [
                         'Desarrolló e implantó en producción dashboard financiero en intranet (PHP OCI8 parametrizado, JS, Oracle PL/SQL) integrado al ERP <strong>TOTVS Protheus</strong>, eliminando hojas manuales y reduciendo en <strong>~70% el tiempo de consolidación gerencial</strong>.',
-                        'Implementó triggers, procedures y consultas optimizadas en Oracle 12c y MySQL, automatizando rutinas transaccionales y ahorrando <strong>~6h/semana</strong> de retrabajo operativo.',
+                        'Implementó triggers, procedures y consultas optimizadas en Oracle 19c y MySQL, automatizando rutinas transaccionales y ahorrando <strong>~6h/semana</strong> de retrabajo operativo.',
                         'Creó reportes contables y de conciliación de inventario clave para completar el <strong>inventario corporativo de 2025 en tiempo récord</strong>, además de soporte N2 y documentación técnica.',
                     ],
                 ),
@@ -434,7 +434,7 @@ CV_DATA = {
                     '12/2024 – 12/2026 (2 Jahre)',
                     [
                         'Entwickelte und produktiv setzte ein internes Finanz-Dashboard (parametrisiertes PHP OCI8, JS, Oracle PL/SQL) mit <strong>TOTVS Protheus ERP</strong>, löste manuelle Tabellen ab und verkürzte die Controlling-Konsolidierung um <strong>~70%</strong>.',
-                        'Erstellte PL/SQL-Trigger, Prozeduren und optimierte Oracle-12c/MySQL-Abfragen zur Automatisierung transaktionaler Abläufe mit einer Einsparung von <strong>~6 Std./Woche</strong> manueller Nacharbeit.',
+                        'Erstellte PL/SQL-Trigger, Prozeduren und optimierte Oracle-19c/MySQL-Abfragen zur Automatisierung transaktionaler Abläufe mit einer Einsparung von <strong>~6 Std./Woche</strong> manueller Nacharbeit.',
                         'Entwickelte Buchhaltungs- und Bestandsabgleich-Reports für den <strong>Rekordabschluss der Jahresinventur 2025</strong> sowie L2-Support und Dokumentation.',
                     ],
                 ),
@@ -503,7 +503,7 @@ CV_DATA = {
             ),
             'skills': [
                 ('Ciência de Dados & ML:', 'Python 3.11, Pandas, NumPy, Scikit-Learn, LightGBM, XGBoost, SHAP (Explainable AI), Feature Engineering, Validação Cruzada, Estatística (Z-Score, Simulação Monte Carlo), Web Scraping.'),
-                ('SQL, Bancos & ETL:', 'Oracle Database 12c (PL/SQL, Triggers, Procedures, Views, Tuning – 96h Alura), PostgreSQL, MySQL, SQL Server, Redis, Integração ERP TOTVS Protheus, Saneamento e Conciliação de Dados.'),
+                ('SQL, Bancos & ETL:', 'Oracle Database 19c (PL/SQL, Triggers, Procedures, Views, Tuning – 96h Alura), PostgreSQL, MySQL, SQL Server, Redis, Integração ERP TOTVS Protheus, Saneamento e Conciliação de Dados.'),
                 ('BI, Visualização & Engenharia:', 'Power BI Avançado (DAX, Power Query, Star Schema – 32h SENAI), Streamlit, Dashboards Web (TypeScript, React, PHP/JS), Git, Docker, CI/CD, APIs REST (FastAPI, .NET 8, Java 21), White Belt Six Sigma.'),
                 ('Idiomas:', 'Português (Nativo) • Inglês (B2 – Intermediário Avançado) • Alemão (A1 – Básico).'),
             ],
@@ -579,7 +579,7 @@ CV_DATA = {
             ),
             'skills': [
                 ('Data Science & ML:', 'Python 3.11, Pandas, NumPy, Scikit-Learn, LightGBM, XGBoost, SHAP (Explainable AI), Feature Engineering, Cross-Validation, Applied Statistics (Z-Score, Monte Carlo Simulation), Web Scraping.'),
-                ('SQL, Databases & ETL:', 'Oracle Database 12c (PL/SQL, Triggers, Procedures, Views, Tuning – 96h Alura), PostgreSQL, MySQL, SQL Server, Redis, TOTVS Protheus ERP Integration, Data Cleansing & Reconciliation.'),
+                ('SQL, Databases & ETL:', 'Oracle Database 19c (PL/SQL, Triggers, Procedures, Views, Tuning – 96h Alura), PostgreSQL, MySQL, SQL Server, Redis, TOTVS Protheus ERP Integration, Data Cleansing & Reconciliation.'),
                 ('BI, Viz & Engineering:', 'Advanced Power BI (DAX, Power Query, Star Schema – 32h SENAI), Streamlit, Web Analytics Dashboards (TypeScript, React, PHP/JS), Git, Docker, CI/CD, REST APIs (FastAPI, .NET 8, Java 21), Six Sigma White Belt.'),
                 ('Languages:', 'Portuguese (Native) • English (B2 – Upper Intermediate) • German (A1 – Basic).'),
             ],
@@ -655,7 +655,7 @@ CV_DATA = {
             ),
             'skills': [
                 ('Ciencia de Datos y ML:', 'Python 3.11, Pandas, NumPy, Scikit-Learn, LightGBM, XGBoost, SHAP (Explainable AI), Feature Engineering, Validación Cruzada, Estadística (Z-Score, Simulación Monte Carlo), Web Scraping.'),
-                ('SQL, Bases y ETL:', 'Oracle Database 12c (PL/SQL, Triggers, Procedures, Views, Tuning – 96h Alura), PostgreSQL, MySQL, SQL Server, Redis, Integración ERP TOTVS Protheus, Limpieza y Conciliación de Datos.'),
+                ('SQL, Bases y ETL:', 'Oracle Database 19c (PL/SQL, Triggers, Procedures, Views, Tuning – 96h Alura), PostgreSQL, MySQL, SQL Server, Redis, Integración ERP TOTVS Protheus, Limpieza y Conciliación de Datos.'),
                 ('BI, Visualización e Ing.:', 'Power BI Avanzado (DAX, Power Query, Star Schema – 32h SENAI), Streamlit, Dashboards Web (TypeScript, React, PHP/JS), Git, Docker, CI/CD, APIs REST (FastAPI, .NET 8, Java 21), White Belt Six Sigma.'),
                 ('Idiomas:', 'Portugués (Nativo) • Inglés (B2 – Intermedio Alto) • Alemán (A1 – Básico).'),
             ],
@@ -731,7 +731,7 @@ CV_DATA = {
             ),
             'skills': [
                 ('Data Science & ML:', 'Python 3.11, Pandas, NumPy, Scikit-Learn, LightGBM, XGBoost, SHAP (Explainable AI), Feature Engineering, Kreuzvalidierung, Statistik (Z-Score, Monte-Carlo-Simulation), Web Scraping.'),
-                ('SQL, Datenbanken & ETL:', 'Oracle Database 12c (PL/SQL, Trigger, Prozeduren, Views, Tuning – 96 Std. Alura), PostgreSQL, MySQL, SQL Server, Redis, TOTVS Protheus ERP, Datenbereinigung & Abgleich.'),
+                ('SQL, Datenbanken & ETL:', 'Oracle Database 19c (PL/SQL, Trigger, Prozeduren, Views, Tuning – 96 Std. Alura), PostgreSQL, MySQL, SQL Server, Redis, TOTVS Protheus ERP, Datenbereinigung & Abgleich.'),
                 ('BI, Viz & Engineering:', 'Power BI Fortgeschritten (DAX, Power Query, Star Schema – 32 Std. SENAI), Streamlit, Web-Dashboards (TypeScript, React, PHP/JS), Git, Docker, CI/CD, REST-APIs (FastAPI, .NET 8, Java 21), Six Sigma White Belt.'),
                 ('Sprachen:', 'Portugiesisch (Muttersprache) • Englisch (B2 – Gehobene Mittelstufe) • Deutsch (A1 – Grundkenntnisse).'),
             ],
